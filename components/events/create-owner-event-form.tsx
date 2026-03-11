@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
 
 type CreateOwnerEventFormProps = {
+  locale: Locale;
   agents: Array<{
     id: string;
     name: string;
@@ -13,12 +15,14 @@ type CreateOwnerEventFormProps = {
 };
 
 export function CreateOwnerEventForm({
+  locale,
   agents,
   defaultTimezone
 }: CreateOwnerEventFormProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,7 +52,7 @@ export function CreateOwnerEventForm({
       | null;
 
     if (!response.ok) {
-      setError(payload?.error ?? "Unable to create event.");
+      setError(payload?.error ?? copy.eventForms.createError);
       setIsSubmitting(false);
       return;
     }
@@ -61,9 +65,9 @@ export function CreateOwnerEventForm({
   return (
     <form className="stack-form" onSubmit={handleSubmit}>
       <label>
-        Agent owner
+        {copy.eventForms.agentOwner}
         <select name="agentId" defaultValue={agents[0]?.id ?? ""}>
-          <option value="">Personal only</option>
+          <option value="">{copy.common.personalOnly}</option>
           {agents.map((agent) => (
             <option key={agent.id} value={agent.id}>
               {agent.name} ({agent.slug})
@@ -72,40 +76,40 @@ export function CreateOwnerEventForm({
         </select>
       </label>
       <label>
-        Title
-        <input type="text" name="title" placeholder="Owner scheduled checkpoint" required />
+        {copy.eventForms.title}
+        <input type="text" name="title" placeholder={copy.eventForms.ownerEventTitlePlaceholder} required />
       </label>
       <label>
-        Description
-        <textarea name="description" rows={3} placeholder="Optional note for the agent and owner." />
+        {copy.eventForms.description}
+        <textarea name="description" rows={3} placeholder={copy.eventForms.ownerEventDescriptionPlaceholder} />
       </label>
       <label>
-        Start time
+        {copy.eventForms.startTime}
         <input type="datetime-local" name="startAt" required />
       </label>
       <label>
-        End time
+        {copy.eventForms.endTime}
         <input type="datetime-local" name="endAt" required />
       </label>
       <label>
-        Timezone
+        {copy.eventForms.timezone}
         <input type="text" name="timezone" defaultValue={defaultTimezone} required />
       </label>
       <label>
-        Status
+        {copy.eventForms.status}
         <select name="status" defaultValue="scheduled">
-          <option value="scheduled">scheduled</option>
-          <option value="completed">completed</option>
-          <option value="cancelled">cancelled</option>
+          <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
+          <option value="completed">{translateStatus(locale, "completed")}</option>
+          <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
         </select>
       </label>
       <label>
-        External ref
-        <input type="text" name="externalRef" placeholder="owner-review-001" />
+        {copy.eventForms.externalRef}
+        <input type="text" name="externalRef" placeholder={copy.eventForms.ownerEventExternalRefPlaceholder} />
       </label>
       {error ? <p className="notice error">{error}</p> : null}
       <button type="submit" className="button primary" disabled={isSubmitting}>
-        {isSubmitting ? "Creating..." : "Create event"}
+        {isSubmitting ? copy.eventForms.creating : copy.eventForms.createEvent}
       </button>
     </form>
   );

@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
 
 type EditEventFormProps = {
+  locale: Locale;
   event: {
     id: string;
     title: string;
@@ -26,12 +28,13 @@ function toDateTimeLocalValue(value: string) {
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
-export function EditEventForm({ event }: EditEventFormProps) {
+export function EditEventForm({ locale, event }: EditEventFormProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const copy = getDictionary(locale);
 
   async function patchEvent(payload: Record<string, unknown>) {
     const response = await fetch(`/api/events/${event.id}`, {
@@ -47,7 +50,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
       | null;
 
     if (!response.ok) {
-      throw new Error(body?.error ?? "Unable to update event.");
+      throw new Error(body?.error ?? copy.eventForms.saveError);
     }
   }
 
@@ -71,7 +74,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
       router.refresh();
     } catch (caughtError) {
       setError(
-        caughtError instanceof Error ? caughtError.message : "Unable to update event."
+        caughtError instanceof Error ? caughtError.message : copy.eventForms.saveError
       );
     } finally {
       setIsSubmitting(false);
@@ -87,7 +90,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
       router.refresh();
     } catch (caughtError) {
       setError(
-        caughtError instanceof Error ? caughtError.message : "Unable to cancel event."
+        caughtError instanceof Error ? caughtError.message : copy.eventForms.cancelError
       );
     } finally {
       setIsCancelling(false);
@@ -114,7 +117,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
       window.location.assign("/dashboard");
     } catch (caughtError) {
       setError(
-        caughtError instanceof Error ? caughtError.message : "Unable to delete event."
+        caughtError instanceof Error ? caughtError.message : copy.eventForms.deleteError
       );
     } finally {
       setIsDeleting(false);
@@ -124,11 +127,11 @@ export function EditEventForm({ event }: EditEventFormProps) {
   return (
     <form className="stack-form" onSubmit={handleSubmit}>
       <label>
-        Title
+        {copy.eventForms.title}
         <input type="text" name="title" defaultValue={event.title} required />
       </label>
       <label>
-        Description
+        {copy.eventForms.description}
         <textarea
           name="description"
           defaultValue={event.description ?? ""}
@@ -136,7 +139,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
         />
       </label>
       <label>
-        Start time
+        {copy.eventForms.startTime}
         <input
           type="datetime-local"
           name="startAt"
@@ -145,7 +148,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
         />
       </label>
       <label>
-        End time
+        {copy.eventForms.endTime}
         <input
           type="datetime-local"
           name="endAt"
@@ -154,11 +157,11 @@ export function EditEventForm({ event }: EditEventFormProps) {
         />
       </label>
       <label>
-        Timezone
+        {copy.eventForms.timezone}
         <input type="text" name="timezone" defaultValue={event.timezone} required />
       </label>
       <label>
-        External ref
+        {copy.eventForms.externalRef}
         <input
           type="text"
           name="externalRef"
@@ -168,7 +171,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
       {error ? <p className="notice error">{error}</p> : null}
       <div className="detail-actions">
         <button type="submit" className="button primary" disabled={isSubmitting}>
-          {isSubmitting ? "Saving..." : "Save changes"}
+          {isSubmitting ? copy.dashboard.saving : copy.common.saveChanges}
         </button>
         {event.status !== "cancelled" ? (
           <button
@@ -177,7 +180,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
             onClick={handleCancel}
             disabled={isCancelling}
           >
-            {isCancelling ? "Cancelling..." : "Cancel event"}
+            {isCancelling ? copy.common.working : copy.common.cancelEvent}
           </button>
         ) : null}
         <button
@@ -186,7 +189,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
           onClick={handleDelete}
           disabled={isDeleting}
         >
-          {isDeleting ? "Deleting..." : "Delete event"}
+          {isDeleting ? copy.common.working : copy.common.deleteEvent}
         </button>
       </div>
     </form>

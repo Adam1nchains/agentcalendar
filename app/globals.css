@@ -47,11 +47,44 @@ main {
   margin: 0 auto;
 }
 
+.language-switcher {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.language-chip {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-chip.is-active {
+  border-color: rgba(37, 99, 235, 0.18);
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent-strong);
+}
+
 .shell,
 .dashboard-shell,
 .auth-shell,
 .detail-shell {
-  padding: 40px 0 72px;
+  padding: 76px 0 72px;
 }
 
 .hero,
@@ -1082,6 +1115,16 @@ main {
 @media (max-width: 640px) {
   main {
     width: min(100%, calc(100% - 20px));
+  }
+
+  .language-switcher {
+    top: 12px;
+    right: 12px;
+  }
+
+  .language-chip {
+    min-height: 32px;
+    padding: 0 8px;
   }
 
   .shell,

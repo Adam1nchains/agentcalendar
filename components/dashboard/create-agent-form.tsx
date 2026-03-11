@@ -2,11 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
-export function CreateAgentForm() {
+type CreateAgentFormProps = {
+  locale: Locale;
+};
+
+export function CreateAgentForm({ locale }: CreateAgentFormProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,7 +38,7 @@ export function CreateAgentForm() {
     setIsSubmitting(false);
 
     if (!response.ok) {
-      setError(payload?.error ?? "Unable to create agent.");
+      setError(payload?.error ?? copy.dashboard.createAgentError);
       return;
     }
 
@@ -43,7 +49,7 @@ export function CreateAgentForm() {
   return (
     <form className="stack-form" onSubmit={handleSubmit}>
       <label>
-        Agent name
+        {copy.dashboard.agentName}
         <input
           type="text"
           name="name"
@@ -55,7 +61,7 @@ export function CreateAgentForm() {
       </label>
       {error ? <p className="notice error">{error}</p> : null}
       <button type="submit" className="button primary" disabled={isSubmitting}>
-        {isSubmitting ? "Creating..." : "Create agent"}
+        {isSubmitting ? copy.dashboard.creating : copy.dashboard.createAgent}
       </button>
     </form>
   );

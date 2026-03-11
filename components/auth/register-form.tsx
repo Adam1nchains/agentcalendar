@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
-export function RegisterForm() {
+type RegisterFormProps = {
+  locale: Locale;
+};
+
+export function RegisterForm({ locale }: RegisterFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,7 +43,7 @@ export function RegisterForm() {
 
     if (!response.ok) {
       setIsSubmitting(false);
-      setError(payload?.error ?? "Unable to create account.");
+      setError(payload?.error ?? copy.register.createError);
       return;
     }
 
@@ -51,28 +57,28 @@ export function RegisterForm() {
       {error ? <p className="notice error">{error}</p> : null}
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>
-          Email
+          {copy.register.email}
           <input
             type="email"
             name="email"
-            placeholder="owner@agentcalendar.net"
+            placeholder={copy.register.emailPlaceholder}
             autoComplete="email"
             required
           />
         </label>
         <label>
-          Password
+          {copy.register.password}
           <input
             type="password"
             name="password"
-            placeholder="Use 12+ characters"
+            placeholder={copy.register.passwordPlaceholder}
             autoComplete="new-password"
             minLength={12}
             required
           />
         </label>
         <label>
-          Workspace timezone
+          {copy.register.timezone}
           <input
             type="text"
             name="timezone"
@@ -82,17 +88,14 @@ export function RegisterForm() {
           />
         </label>
         <button type="submit" className="button primary" disabled={isSubmitting}>
-          {isSubmitting ? "Creating account..." : "Create account"}
+          {isSubmitting ? copy.register.submitLoading : copy.register.submit}
         </button>
       </form>
-      <p className="inline-note">
-        Password accounts ship first. Google one-tap can be layered onto this
-        user model later.
-      </p>
+      <p className="inline-note">{copy.register.note}</p>
       <p className="switch-link">
-        Already registered?{" "}
+        {copy.register.alreadyRegistered}{" "}
         <Link href="/login" className="text-link inline">
-          Sign in
+          {copy.register.signIn}
         </Link>
       </p>
     </>

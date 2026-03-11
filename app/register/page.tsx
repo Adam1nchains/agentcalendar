@@ -1,33 +1,34 @@
 import Link from "next/link";
 import { RegisterForm } from "@/components/auth/register-form";
 import { isPublicRegistrationEnabled } from "@/lib/config";
+import { getCurrentLocale } from "@/lib/i18n-server";
+import { getDictionary } from "@/lib/i18n";
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
   const registrationEnabled = isPublicRegistrationEnabled();
+  const locale = await getCurrentLocale();
+  const copy = getDictionary(locale);
 
   return (
     <main className="auth-shell">
       <section className="auth-card">
-        <p className="eyebrow">Human onboarding</p>
-        <h1>{registrationEnabled ? "Create your workspace" : "Closed beta access"}</h1>
+        <p className="eyebrow">{copy.register.eyebrow}</p>
+        <h1>{registrationEnabled ? copy.register.titleOpen : copy.register.titleClosed}</h1>
         {registrationEnabled ? (
-          <RegisterForm />
+          <RegisterForm locale={locale} />
         ) : (
           <>
-            <p className="notice">
-              Public registration is disabled right now. Use a pre-issued owner
-              account for closed testing.
-            </p>
+            <p className="notice">{copy.register.closedNote}</p>
             <p className="switch-link">
-              Already have a test account?{" "}
+              {copy.register.alreadyHaveTestAccount}{" "}
               <Link href="/login" className="text-link inline">
-                Sign in
+                {copy.register.signIn}
               </Link>
             </p>
           </>
         )}
         <Link href="/" className="text-link">
-          Back to home
+          {copy.common.backToHome}
         </Link>
       </section>
     </main>

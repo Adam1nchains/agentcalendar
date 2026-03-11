@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type CreateApiKeyFormProps = {
+  locale: Locale;
   agentId: string;
   agentName: string;
   initialName?: string;
@@ -16,6 +18,7 @@ type CreatedKey = {
 };
 
 export function CreateApiKeyForm({
+  locale,
   agentId,
   agentName,
   initialName = "Primary integration key"
@@ -24,6 +27,7 @@ export function CreateApiKeyForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdKey, setCreatedKey] = useState<CreatedKey | null>(null);
+  const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,7 +57,7 @@ export function CreateApiKeyForm({
     setIsSubmitting(false);
 
     if (!response.ok || !payload?.apiKey) {
-      setError(payload?.error ?? "Unable to issue API key.");
+      setError(payload?.error ?? copy.dashboard.issueApiKeyError);
       return;
     }
 
@@ -65,12 +69,12 @@ export function CreateApiKeyForm({
   return (
     <form className="stack-form compact" onSubmit={handleSubmit}>
       <label>
-        New key for {agentName}
+        {copy.dashboard.newKeyFor(agentName)}
         <input
           type="text"
           name="name"
           defaultValue={initialName}
-          placeholder="Primary integration key"
+          placeholder={copy.dashboard.primaryIntegrationKey}
           minLength={2}
           maxLength={50}
           required
@@ -79,19 +83,14 @@ export function CreateApiKeyForm({
       {error ? <p className="notice error">{error}</p> : null}
       {createdKey ? (
         <div className="key-reveal">
-          <strong>Copy this key now.</strong>
+          <strong>{copy.dashboard.copyNow}</strong>
           <code>{createdKey.value}</code>
-          <p>
-            Prefix stored in database: <strong>{createdKey.keyPrefix}</strong>
-          </p>
-          <p>
-            Next step: update the agent runtime with this new key, then revoke
-            any older keys still in circulation.
-          </p>
+          <p>{copy.dashboard.prefixStored(createdKey.keyPrefix)}</p>
+          <p>{copy.dashboard.keyNextStep}</p>
         </div>
       ) : null}
       <button type="submit" className="button secondary" disabled={isSubmitting}>
-        {isSubmitting ? "Issuing..." : "Issue API key"}
+        {isSubmitting ? copy.dashboard.issuing : copy.dashboard.issueApiKey}
       </button>
     </form>
   );
