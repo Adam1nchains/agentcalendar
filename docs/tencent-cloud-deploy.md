@@ -163,6 +163,41 @@ Use two public hostnames:
 Application middleware should reject non-agent routes when the request comes
 through `api.agentcalendar.net`.
 
+## Current Verified Live Shape
+
+This deployment shape has now been validated in practice:
+
+- server: Tencent Cloud Ubuntu 24.04
+- app runtime: Docker Compose
+- tunnel connector: `cloudflared` systemd service
+- human hostname: `beta.agentcalendar.net`
+- agent hostname: `api.agentcalendar.net`
+
+Verified behavior:
+
+1. `beta.agentcalendar.net`
+   - requires Cloudflare Access first
+   - then reaches the AgentCalendar login page
+
+2. `api.agentcalendar.net`
+   - `GET /` returns `404`
+   - `GET /api/agent/events` without API key returns `401`
+   - agent CLI can create live events successfully
+
+3. Owner dashboard
+   - shows events written through the live API hostname
+
+## Important Tunnel Note
+
+For this deployment, the tunnel origin service must point to:
+
+```text
+http://localhost:3000
+```
+
+Do not point the tunnel back to the server's own public IP, or you may get
+`502 Bad Gateway` due to origin loopback/routing failure.
+
 ## Why Not Bind The Domain First
 
 Do not bind `agentcalendar.net` before IP deployment works.

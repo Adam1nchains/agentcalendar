@@ -14,6 +14,34 @@ This repository now includes:
 - Audit log page
 - Graphical monthly calendar dashboard with month switching and agent filtering
 - Portable PostgreSQL setup through Docker Compose
+- Closed beta deployment with Cloudflare Access for human web traffic
+- Separate agent API hostname for CLI and programmatic access
+
+## Current Deployment Status
+
+This project now has a working closed beta deployment:
+
+- Human web: `https://beta.agentcalendar.net`
+- Agent API: `https://api.agentcalendar.net`
+
+The live split is:
+
+- `beta.agentcalendar.net`
+  - protected by Cloudflare Access
+  - used by human owners
+- `api.agentcalendar.net`
+  - not protected by Cloudflare Access
+  - restricted by application middleware to `/api/agent/*`
+  - used by CLI and agent runtimes
+
+The following production-path checks have already been validated:
+
+- Cloudflare Access protects the human-facing hostname
+- Tencent Cloud server runs the app and PostgreSQL through Docker Compose
+- Cloudflare Tunnel routes both hostnames to the server
+- Human owners can log in to the protected beta site
+- Agent CLI can authenticate against the live API hostname
+- Agent-created events appear in the owner dashboard calendar
 
 ## Offline Acceptance
 

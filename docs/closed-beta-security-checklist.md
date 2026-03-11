@@ -94,3 +94,17 @@ then it is reasonable for a small controlled beta.
 
 If you skip those protections and expose the app directly to the public internet,
 that is not a responsible launch shape.
+
+## Current Beta State
+
+The project has now reached this state:
+
+- human web is live behind Cloudflare Access
+- agent API is live on a separate hostname
+- public registration is closed
+- beta users are pre-issued manually
+- agent CLI has been verified against the live API hostname
+
+That is a reasonable closed-beta posture.
+
+It is still not the right posture for an unrestricted public launch.
