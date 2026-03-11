@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "product": "AgentCalendar",
+  "interfaces": {
+    "http": {
+      "basePath": "/api/agent/events",
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "format": "Bearer <api_key>"
+      },
+      "operations": [
+        {
+          "name": "list_events",
+          "method": "GET",
+          "path": "/api/agent/events",
+          "query": ["from", "to", "externalRef"]
+        },
+        {
+          "name": "get_event",
+          "method": "GET",
+          "path": "/api/agent/events/{eventId}"
+        },
+        {
+          "name": "create_event",
+          "method": "POST",
+          "path": "/api/agent/events"
+        },
+        {
+          "name": "update_event",
+          "method": "PATCH",
+          "path": "/api/agent/events/{eventId}"
+        },
+        {
+          "name": "delete_event",
+          "method": "DELETE",
+          "path": "/api/agent/events/{eventId}"
+        },
+        {
+          "name": "upsert_event",
+          "method": "POST",
+          "path": "/api/agent/events/upsert",
+          "requires": ["externalRef", "title", "startAt", "endAt"]
+        }
+      ],
+      "fields": {
+        "title": "string",
+        "description": "string|null",
+        "startAt": "ISO-8601 datetime with timezone or Z",
+        "endAt": "ISO-8601 datetime with timezone or Z",
+        "timezone": "IANA timezone string",
+        "externalRef": "string|null",
+        "status": "scheduled|completed|cancelled",
+        "metadata": "object|null"
+      }
+    },
+    "cli": {
+      "binary": "agentcalendar",
+      "env": {
+        "AGENTCALENDAR_BASE_URL": "http://localhost:3000",
+        "AGENTCALENDAR_API_KEY": "required"
+      },
+      "commands": [
+        "agentcalendar help --json",
+        "agentcalendar events list [--from ISO] [--to ISO] [--external-ref REF] [--json]",
+        "agentcalendar events get <event-id> [--json]",
+        "agentcalendar events create --title TEXT --start ISO --end ISO [options]",
+        "agentcalendar events update <event-id> [options]",
+        "agentcalendar events delete <event-id> [--json]",
+        "agentcalendar events complete <event-id> [--json]",
+        "agentcalendar events cancel <event-id> [--json]",
+        "agentcalendar events upsert --external-ref REF --title TEXT --start ISO --end ISO [options]"
+      ]
+    }
+  }
+}
