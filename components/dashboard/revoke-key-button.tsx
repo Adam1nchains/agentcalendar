@@ -34,7 +34,7 @@ export function RevokeKeyButton({ locale, agentId, keyId }: RevokeKeyButtonProps
   return (
     <button
       type="button"
-      className="button ghost"
+      className="button ghost button-compact"
       onClick={handleClick}
       disabled={isSubmitting}
     >

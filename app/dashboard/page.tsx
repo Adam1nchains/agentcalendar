@@ -7,6 +7,7 @@ import { CreateAgentForm } from "@/components/dashboard/create-agent-form";
 import { CreateApiKeyForm } from "@/components/dashboard/create-api-key-form";
 import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
 import { RevokeKeyButton } from "@/components/dashboard/revoke-key-button";
+import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
 import {
@@ -21,7 +22,7 @@ type DashboardPageProps = {
     agent?: string;
     status?: string;
     month?: string;
-    filterAgent?: string;
+    filterAgents?: string;
   }>;
 };
 
@@ -116,7 +117,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const intlLocale = getIntlLocale(locale);
   const now = new Date();
   const anchor = parseMonthKey(params?.month, now);
-  const selectedAgentId = params?.filterAgent ?? "";
+  const selectedAgentIds = (params?.filterAgents ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
   const { monthStart, gridStart, gridEnd, days } = buildCalendarDays(anchor);
   const monthLabel = new Intl.DateTimeFormat(intlLocale, {
     month: "long",
@@ -128,11 +132,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const monthParam = formatMonthKey(monthStart);
   const currentMonth = formatMonthKey(new Date(now.getFullYear(), now.getMonth(), 1));
   const makeDashboardHref = (
-    overrides: Partial<Record<"month" | "filterAgent", string>>
+    overrides: Partial<Record<"month", string>>
   ): Route => {
     const nextParams = new URLSearchParams();
     const nextMonthParam = overrides.month ?? monthParam;
-    const nextFilterAgent = overrides.filterAgent ?? selectedAgentId;
 
     if (params?.agent) {
       nextParams.set("agent", params.agent);
@@ -146,8 +149,8 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       nextParams.set("month", nextMonthParam);
     }
 
-    if (nextFilterAgent) {
-      nextParams.set("filterAgent", nextFilterAgent);
+    if (selectedAgentIds.length) {
+      nextParams.set("filterAgents", selectedAgentIds.join(","));
     }
 
     const query = nextParams.toString();
@@ -156,7 +159,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const eventWhere = {
     userId: session.user.id,
     deletedAt: null as null,
-    ...(selectedAgentId ? { agentId: selectedAgentId } : {})
+    ...(selectedAgentIds.length ? { agentId: { in: selectedAgentIds } } : {})
   };
 
   const [agents, calendarEvents, upcomingEvents, recentChanges, closedEvents] =
@@ -281,8 +284,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       })
     ]);
 
-  const selectedAgent =
-    agents.find((agent) => agent.id === selectedAgentId) ?? null;
+  const selectedAgents = agents.filter((agent) => selectedAgentIds.includes(agent.id));
 
   return (
     <main className="dashboard-shell dashboard-stage">
@@ -332,34 +334,18 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                   <h2>{copy.dashboard.agentFilter}</h2>
                 </div>
               </div>
-              <div className="filter-chip-row">
-                <Link
-                  href={makeDashboardHref({ filterAgent: "" })}
-                  className={
-                    selectedAgentId
-                      ? "filter-chip"
-                      : "filter-chip is-active"
-                  }
-                >
-                  {copy.dashboard.allAgents}
-                </Link>
-                {agents.map((agent) => (
-                  <Link
-                    key={agent.id}
-                    href={makeDashboardHref({ filterAgent: agent.id })}
-                    className={
-                      selectedAgentId === agent.id
-                        ? "filter-chip is-active"
-                        : "filter-chip"
-                    }
-                  >
-                    {agent.name}
-                  </Link>
-                ))}
-              </div>
+              <AgentFilterPanel
+                locale={locale}
+                agents={agents.map((agent) => ({ id: agent.id, name: agent.name }))}
+                selectedAgentIds={selectedAgentIds}
+              />
               <p className="empty-state">
-                {selectedAgent
-                  ? copy.dashboard.viewingOnly(selectedAgent.name)
+                {selectedAgents.length === 1
+                  ? copy.dashboard.viewingOnly(selectedAgents[0].name)
+                  : selectedAgents.length > 1
+                    ? (locale === "zh"
+                        ? `当前查看 ${selectedAgents.length} 个 agent 的组合日程。`
+                        : `Viewing the combined schedule for ${selectedAgents.length} agents.`)
                   : copy.dashboard.viewingAll}
               </p>
             </div>
@@ -551,11 +537,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               slug: agent.slug
             }))}
             defaultTimezone={session.user.timezone}
-            selectedAgentId={selectedAgentId}
+            selectedAgentId={selectedAgentIds[0] ?? ""}
             locale={locale}
             caption={
-              selectedAgent
-                ? copy.dashboard.calendarCaptionOne(selectedAgent.name)
+              selectedAgents.length === 1
+                ? copy.dashboard.calendarCaptionOne(selectedAgents[0].name)
+                : selectedAgents.length > 1
+                  ? (locale === "zh"
+                      ? "每个格子展示当前选中 agent 已提交的组合日程。"
+                      : "Each tile shows the combined schedule committed by the selected agents.")
                 : copy.dashboard.calendarCaptionAll
             }
             monthLabel={monthLabel}
