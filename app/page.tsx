@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getUserSession } from "@/lib/auth";
+import { isPublicRegistrationEnabled } from "@/lib/config";
 
 const featureCards = [
   {
@@ -24,6 +25,7 @@ const checkpoints = [
 
 export default async function HomePage() {
   const session = await getUserSession();
+  const registrationEnabled = isPublicRegistrationEnabled();
 
   return (
     <main className="shell home-shell">
@@ -47,15 +49,22 @@ export default async function HomePage() {
               </>
             ) : (
               <>
-                <Link href="/register" className="button primary">
-                  Create owner account
-                </Link>
-                <Link href="/login" className="button secondary">
+                <Link href="/login" className="button primary">
                   Human login
                 </Link>
+                {registrationEnabled ? (
+                  <Link href="/register" className="button secondary">
+                    Create owner account
+                  </Link>
+                ) : null}
               </>
             )}
           </div>
+          {!session?.user && !registrationEnabled ? (
+            <p className="inline-note">
+              Closed beta mode is enabled. New owner accounts are issued manually.
+            </p>
+          ) : null}
         </div>
 
         <div className="hero-preview">

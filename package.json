@@ -14,6 +14,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "demo:seed": "node scripts/seed-demo.cjs",
+    "beta:seed-users": "node scripts/seed-closed-beta-users.cjs",
     "demo:run": "./scripts/run-offline-demo.sh",
     "cli": "node ./bin/agentcalendar.mjs"
   },

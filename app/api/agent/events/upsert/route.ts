@@ -4,12 +4,30 @@ import { prisma } from "@/lib/prisma";
 import { authenticateAgentRequest } from "@/lib/agent-auth";
 import { createAuditLog } from "@/lib/audit";
 import { agentEventCreateSchema } from "@/lib/events";
+import { getAgentApiRateLimitConfig } from "@/lib/config";
+import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const rateLimit = applyRateLimit({
+    key: "agent-events-upsert",
+    request,
+    ...getAgentApiRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded." },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const agentContext = await authenticateAgentRequest(request);
 
   if (!agentContext) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const body = await request.json().catch(() => null);
@@ -18,14 +36,14 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message ?? "Invalid event payload." },
-      { status: 400 }
+      { status: 400, headers: rateLimitHeaders(rateLimit) }
     );
   }
 
   if (!parsed.data.externalRef) {
     return NextResponse.json(
       { error: "externalRef is required for upsert." },
-      { status: 400 }
+      { status: 400, headers: rateLimitHeaders(rateLimit) }
     );
   }
 
@@ -75,7 +93,10 @@ export async function POST(request: Request) {
       }
     });
 
-    return NextResponse.json({ event, mode: "updated" });
+    return NextResponse.json(
+      { event, mode: "updated" },
+      { headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const event = await prisma.event.create({
@@ -113,5 +134,8 @@ export async function POST(request: Request) {
     }
   });
 
-  return NextResponse.json({ event, mode: "created" }, { status: 201 });
+  return NextResponse.json(
+    { event, mode: "created" },
+    { status: 201, headers: rateLimitHeaders(rateLimit) }
+  );
 }

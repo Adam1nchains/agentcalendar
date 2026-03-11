@@ -1,0 +1,96 @@
+# Closed Beta Security Checklist
+
+This is the minimum security bar for putting the current MVP online for a small closed beta.
+
+## Status Judgment
+
+Current target:
+
+- small private beta
+- pre-issued owner accounts
+- public registration closed
+
+Current non-target:
+
+- open public launch
+- anonymous traffic at scale
+- high-risk production environment
+
+## Minimum Requirements Before Exposure
+
+1. Public registration disabled
+2. Only pre-issued test accounts allowed
+3. HTTPS enabled
+4. Site access protected by an outer gate
+5. Strong `NEXTAUTH_SECRET`
+6. Database backups working
+7. Basic app-level rate limiting enabled
+
+## Outer Gate
+
+Use at least one of these before letting the internet reach the app:
+
+1. Cloudflare Access
+2. reverse proxy basic auth
+3. strict source IP allowlist
+
+For your case, Cloudflare Access is the preferred path.
+
+## Account Rules
+
+- do not reuse demo credentials in real internet testing
+- issue only a small number of test accounts
+- rotate or delete beta accounts after the test phase
+- do not put plaintext passwords into the repository
+
+## Required Environment Rules
+
+- `ALLOW_PUBLIC_REGISTRATION="false"`
+- strong random `NEXTAUTH_SECRET`
+- do not expose `.env`
+- do not reuse local development secrets on the server
+
+## App-Level Protections Now Present
+
+- password hashes stored instead of plaintext
+- signed httpOnly session cookie
+- API keys stored by hash
+- agent keys can be revoked
+- public registration can be disabled
+- login and agent API rate limiting
+
+## Still Not Enough For Public Launch
+
+This MVP still does not qualify as hardened public infrastructure.
+
+Reasons:
+
+- rate limiting is in-memory and single-instance only
+- no WAF policy has been configured yet
+- no account lockout flow
+- no SIEM or alerting
+- no advanced abuse detection
+
+## Minimum Launch Sequence
+
+1. deploy by server IP first
+2. verify login works over HTTPS
+3. verify registration is closed
+4. verify only the issued beta users can sign in
+5. add outer gate
+6. only then invite testers
+
+## Practical Conclusion
+
+If you deploy this MVP with:
+
+- closed registration
+- Cloudflare Access
+- HTTPS
+- strong secrets
+- limited beta accounts
+
+then it is reasonable for a small controlled beta.
+
+If you skip those protections and expose the app directly to the public internet,
+that is not a responsible launch shape.

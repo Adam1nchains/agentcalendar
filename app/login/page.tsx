@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/auth/login-form";
+import { isPublicRegistrationEnabled } from "@/lib/config";
 
 type LoginPageProps = {
   searchParams?: Promise<{
@@ -10,6 +11,7 @@ type LoginPageProps = {
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
+  const registrationEnabled = isPublicRegistrationEnabled();
 
   return (
     <main className="auth-shell">
@@ -19,6 +21,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <LoginForm
           error={params?.error}
           registered={params?.registered === "1"}
+          allowRegistration={registrationEnabled}
         />
         <Link href="/" className="text-link">
           Back to home

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
+import { getLoginRateLimitConfig, isPublicRegistrationEnabled } from "@/lib/config";
+import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 const registerSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -10,13 +12,42 @@ const registerSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const rateLimit = applyRateLimit({
+    key: "register",
+    request,
+    ...getLoginRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Too many registration attempts. Please try again shortly." },
+      {
+        status: 429,
+        headers: rateLimitHeaders(rateLimit)
+      }
+    );
+  }
+
+  if (!isPublicRegistrationEnabled()) {
+    return NextResponse.json(
+      { error: "Public registration is currently closed." },
+      {
+        status: 403,
+        headers: rateLimitHeaders(rateLimit)
+      }
+    );
+  }
+
   const body = await request.json().catch(() => null);
   const parsed = registerSchema.safeParse(body);
 
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Please provide a valid email, password, and timezone." },
-      { status: 400 }
+      {
+        status: 400,
+        headers: rateLimitHeaders(rateLimit)
+      }
     );
   }
 
@@ -27,7 +58,10 @@ export async function POST(request: Request) {
   if (existingUser) {
     return NextResponse.json(
       { error: "An account with this email already exists." },
-      { status: 409 }
+      {
+        status: 409,
+        headers: rateLimitHeaders(rateLimit)
+      }
     );
   }
 
@@ -46,5 +80,8 @@ export async function POST(request: Request) {
     }
   });
 
-  return NextResponse.json({ user }, { status: 201 });
+  return NextResponse.json(
+    { user },
+    { status: 201, headers: rateLimitHeaders(rateLimit) }
+  );
 }

@@ -8,9 +8,14 @@ const errorMessages: Record<string, string> = {
 type LoginFormProps = {
   error?: string;
   registered?: boolean;
+  allowRegistration?: boolean;
 };
 
-export function LoginForm({ error, registered = false }: LoginFormProps) {
+export function LoginForm({
+  error,
+  registered = false,
+  allowRegistration = false
+}: LoginFormProps) {
   return (
     <>
       {registered ? (
@@ -53,9 +58,19 @@ export function LoginForm({ error, registered = false }: LoginFormProps) {
       <p className="inline-note">
         Google sign-in will be added later without replacing this account model.
       </p>
-      <p className="switch-link">
-        Need an account? <Link href="/register" className="text-link inline">Create one</Link>
-      </p>
+      {allowRegistration ? (
+        <p className="switch-link">
+          Need an account?{" "}
+          <Link href="/register" className="text-link inline">
+            Create one
+          </Link>
+        </p>
+      ) : (
+        <p className="switch-link">
+          Closed beta mode is enabled. Ask the owner for a pre-issued test
+          account.
+        </p>
+      )}
     </>
   );
 }

@@ -1,0 +1,203 @@
+# Tencent Cloud Deployment Plan
+
+This is the first deployment plan for the current MVP.
+
+Target environment:
+
+- Tencent Cloud server in Singapore
+- 2 vCPU / 4 GB RAM
+- Single machine deployment
+- Cloudflare-managed domain later
+
+## Deployment Goal
+
+For the first server deployment, the goal is not full public launch.
+
+The goal is:
+
+1. Run the app reliably on the server
+2. Keep deployment portable
+3. Keep rollback simple
+4. Protect the site before opening it publicly
+
+## Recommended First Shape
+
+Use one Linux server with:
+
+- Docker Engine
+- Docker Compose
+- AgentCalendar app container
+- PostgreSQL container
+- Reverse proxy container later if needed
+
+For the first deployment, a single-machine Docker Compose setup is enough.
+
+## Suggested Rollout Order
+
+1. Prepare the server
+2. Install Docker and Docker Compose
+3. Pull or copy the repository to the server
+4. Create production `.env`
+5. Start `db`
+6. Run Prisma migrations
+7. Build and start the app
+8. Test using server IP first
+9. Only after that, bind `agentcalendar.net`
+10. Add HTTPS and external access protection
+
+## Server Preparation
+
+Recommended OS:
+
+- Ubuntu 22.04 LTS or 24.04 LTS
+
+Create a dedicated working directory:
+
+```bash
+mkdir -p ~/apps/agentcalendar
+cd ~/apps/agentcalendar
+```
+
+## Runtime Requirements
+
+Install:
+
+- `git`
+- `docker`
+- `docker compose`
+
+Node.js does not need to be installed on the server if you deploy with Docker only.
+
+## Production Environment File
+
+Create a production `.env`.
+
+Minimum required values:
+
+```env
+NEXTAUTH_URL=http://YOUR_SERVER_IP:3000
+NEXTAUTH_SECRET=REPLACE_WITH_A_LONG_RANDOM_SECRET
+APP_URL=http://YOUR_SERVER_IP:3000
+```
+
+Notes:
+
+- Replace `YOUR_SERVER_IP` with the real server public IP
+- Use a long random secret for `NEXTAUTH_SECRET`
+- Do not reuse the local demo secret in production
+
+## First Deployment Commands
+
+From the project root on the server:
+
+```bash
+docker compose up -d db
+docker compose run --rm app npm run prisma:deploy
+docker compose up -d app
+```
+
+Then test:
+
+```bash
+docker compose ps
+docker compose logs app --tail=100
+docker compose logs db --tail=100
+```
+
+Open:
+
+```text
+http://YOUR_SERVER_IP:3000
+```
+
+## Seed Data For First Demo
+
+If you want the same demo owner account on the server:
+
+```bash
+docker compose run --rm app npm run demo:seed
+```
+
+That will let you log in with:
+
+- `demo-owner@agentcalendar.local`
+- `AgentCalendarDemo2026!`
+
+For any internet-facing environment, replace this later with a real owner account.
+
+## Recommended Short-Term Protection
+
+Before public release, protect access in one of these ways:
+
+1. Cloudflare Access
+2. Reverse proxy basic auth
+3. Security group restriction to your own IP
+
+For the first external test, Cloudflare Access is the cleanest later option.
+
+## Why Not Bind The Domain First
+
+Do not bind `agentcalendar.net` before IP deployment works.
+
+Reason:
+
+- App issues
+- Docker issues
+- DNS issues
+- HTTPS issues
+- permission issues
+
+should not be debugged all at once.
+
+## Portability Rules
+
+To keep migration to a larger server simple:
+
+- keep app state out of local files
+- keep config in environment variables
+- keep database in Docker volume
+- keep schema changes in Prisma migrations
+- keep deployment command sequence documented
+
+## Backup Rules
+
+Code backup:
+
+- Git repository
+
+Database backup:
+
+- PostgreSQL dump before major deployments
+
+Basic dump example:
+
+```bash
+docker compose exec db pg_dump -U agentcalendar agentcalendar > agentcalendar-backup.sql
+```
+
+Restore example:
+
+```bash
+cat agentcalendar-backup.sql | docker compose exec -T db psql -U agentcalendar agentcalendar
+```
+
+## First Real Deployment Checklist
+
+1. Server OS ready
+2. Docker installed
+3. Repository copied to server
+4. `.env` created with production values
+5. `docker compose up -d db`
+6. `docker compose run --rm app npm run prisma:deploy`
+7. `docker compose up -d app`
+8. IP access works
+9. Demo or owner account login works
+10. Only then start domain binding and HTTPS
+
+## Next Step After This Document
+
+After you are ready, the next practical step is:
+
+1. prepare your Tencent Cloud server
+2. connect to it over SSH
+3. follow this document line by line

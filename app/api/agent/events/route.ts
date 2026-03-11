@@ -4,12 +4,30 @@ import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { authenticateAgentRequest } from "@/lib/agent-auth";
 import { agentEventCreateSchema } from "@/lib/events";
+import { getAgentApiRateLimitConfig } from "@/lib/config";
+import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 export async function GET(request: Request) {
+  const rateLimit = applyRateLimit({
+    key: "agent-events",
+    request,
+    ...getAgentApiRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded." },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const agentContext = await authenticateAgentRequest(request);
 
   if (!agentContext) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const { searchParams } = new URL(request.url);
@@ -37,14 +55,30 @@ export async function GET(request: Request) {
     }
   });
 
-  return NextResponse.json({ events });
+  return NextResponse.json({ events }, { headers: rateLimitHeaders(rateLimit) });
 }
 
 export async function POST(request: Request) {
+  const rateLimit = applyRateLimit({
+    key: "agent-events",
+    request,
+    ...getAgentApiRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded." },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const agentContext = await authenticateAgentRequest(request);
 
   if (!agentContext) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const body = await request.json().catch(() => null);
@@ -55,7 +89,7 @@ export async function POST(request: Request) {
       {
         error: parsed.error.issues[0]?.message ?? "Invalid event payload."
       },
-      { status: 400 }
+      { status: 400, headers: rateLimitHeaders(rateLimit) }
     );
   }
 
@@ -92,5 +126,8 @@ export async function POST(request: Request) {
     }
   });
 
-  return NextResponse.json({ event }, { status: 201 });
+  return NextResponse.json(
+    { event },
+    { status: 201, headers: rateLimitHeaders(rateLimit) }
+  );
 }
