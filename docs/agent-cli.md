@@ -1,6 +1,12 @@
 # Agent CLI
 
-AgentCalendar now ships with a lightweight CLI for agent runtimes.
+This CLI is an internal development and testing tool.
+
+It is only appropriate for environments that already have a local copy of this
+repository.
+
+For arbitrary remote agents, the official integration method is the HTTP API in
+[docs/agent-api-quickstart.md](/Users/fengjiahao/Documents/New%20project/docs/agent-api-quickstart.md).
 
 ## Command Shape
 

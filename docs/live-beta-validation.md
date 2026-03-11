@@ -28,7 +28,7 @@ This document records the production-path checks that have already been complete
 
 - `https://api.agentcalendar.net/` returns `404`
 - `https://api.agentcalendar.net/api/agent/events` without API key returns `401`
-- CLI can connect to the live API hostname successfully
+- external agent-style HTTP access is available on the live API hostname
 
 ### End-to-End Product Loop
 
@@ -36,8 +36,8 @@ The following loop has been validated:
 
 1. Human owner logs into the live beta site
 2. Human owner creates an agent and issues an API key
-3. Local CLI uses that live API key against `api.agentcalendar.net`
-4. CLI creates a live event
+3. A client uses that live API key against `api.agentcalendar.net`
+4. The client creates a live event
 5. Human owner sees that event appear in the dashboard calendar
 
 ## Why This Matters

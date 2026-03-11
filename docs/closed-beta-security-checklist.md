@@ -103,7 +103,7 @@ The project has now reached this state:
 - agent API is live on a separate hostname
 - public registration is closed
 - beta users are pre-issued manually
-- agent CLI has been verified against the live API hostname
+- agent-facing HTTP API has been verified on the live hostname
 
 That is a reasonable closed-beta posture.
 

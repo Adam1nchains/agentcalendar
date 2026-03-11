@@ -182,7 +182,7 @@ Verified behavior:
 2. `api.agentcalendar.net`
    - `GET /` returns `404`
    - `GET /api/agent/events` without API key returns `401`
-   - agent CLI can create live events successfully
+   - external agent-facing API calls can create live events successfully
 
 3. Owner dashboard
    - shows events written through the live API hostname
