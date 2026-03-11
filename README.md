@@ -36,6 +36,7 @@ Seeded demo account:
 - Password: `AgentCalendarDemo2026!`
 
 Detailed acceptance steps are in [docs/offline-acceptance.md](docs/offline-acceptance.md).
+Git basics for this repository are in [docs/git-basics.md](docs/git-basics.md).
 
 ## Local Prerequisites
 
