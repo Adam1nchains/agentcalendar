@@ -152,6 +152,27 @@ main {
   flex-wrap: wrap;
 }
 
+.dashboard-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.dashboard-logo-wrap {
+  flex: 0 0 auto;
+}
+
+.dashboard-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
 .actions {
   margin-top: 28px;
 }
@@ -1150,6 +1171,10 @@ main {
     flex-direction: column;
   }
 
+  .dashboard-title-group {
+    align-items: center;
+  }
+
   .preview-layout {
     grid-template-columns: 1fr;
   }
@@ -1204,6 +1229,15 @@ main {
   .dashboard-topbar h1,
   .detail-header h1 {
     font-size: clamp(2.2rem, 12vw, 4rem);
+  }
+
+  .dashboard-title-group {
+    gap: 14px;
+  }
+
+  .dashboard-logo {
+    width: 64px;
+    height: 64px;
   }
 
   .calendar-grid,

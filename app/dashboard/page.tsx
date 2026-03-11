@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Route } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireUserSession } from "@/lib/auth";
@@ -289,10 +290,22 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   return (
     <main className="dashboard-shell dashboard-stage">
       <section className="dashboard-topbar">
-        <div>
-          <p className="eyebrow">{copy.dashboard.eyebrow}</p>
-          <h1>{copy.dashboard.title}</h1>
-          <p className="lede">{copy.dashboard.signedInAs(session.user.email)}</p>
+        <div className="dashboard-title-group">
+          <div className="dashboard-logo-wrap">
+            <Image
+              src="/logo.jpg"
+              alt="AgentCalendar logo"
+              width={88}
+              height={88}
+              className="dashboard-logo"
+              priority
+            />
+          </div>
+          <div>
+            <p className="eyebrow">{copy.dashboard.eyebrow}</p>
+            <h1>{copy.dashboard.title}</h1>
+            <p className="lede">{copy.dashboard.signedInAs(session.user.email)}</p>
+          </div>
         </div>
         <div className="dashboard-actions">
           <Link href="/audit" className="button secondary">
