@@ -9,7 +9,7 @@ const dictionaries = {
       english: "EN",
       chinese: "中文",
       backToHome: "Back to home",
-      auditLog: "Audit log",
+      auditLog: "Audit Log",
       signOut: "Sign out",
       close: "Close",
       today: "Today",
@@ -33,7 +33,7 @@ const dictionaries = {
       lede:
         "A supervision layer where humans own the account, agents publish their intended work, and the calendar stays visible enough to act on.",
       openDashboard: "Open dashboard",
-      humanLogin: "Human login",
+      humanLogin: "Sign in",
       createOwnerAccount: "Create owner account",
       closedBetaNote:
         "Closed beta mode is enabled. New owner accounts are issued manually.",
@@ -102,7 +102,7 @@ const dictionaries = {
     },
     dashboard: {
       eyebrow: "Protected owner area",
-      title: "Agent calendar ops",
+      title: "Agent Calendar",
       signedInAs: (email: string) =>
         `Signed in as ${email}. Owners control access on the left, while the live calendar stays visible in the main field.`,
       ownerControls: "Owner controls",
@@ -325,7 +325,7 @@ const dictionaries = {
     },
     dashboard: {
       eyebrow: "受保护的主人区域",
-      title: "Agent Dashboard",
+      title: "Agent Calendar",
       signedInAs: (email: string) =>
         `当前登录账户：${email}。左侧负责管理权限和 agent，右侧主区域保持实时日历视图。`,
       ownerControls: "主人控制",

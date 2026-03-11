@@ -158,6 +158,22 @@ main {
   gap: 18px;
 }
 
+.dashboard-quickbar {
+  position: fixed;
+  top: 16px;
+  right: 152px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
 .dashboard-logo-wrap {
   flex: 0 0 auto;
 }
@@ -542,7 +558,6 @@ main {
   display: flex;
   gap: 20px;
   align-items: flex-start;
-  justify-content: space-between;
 }
 
 .dashboard-layout {
@@ -1175,6 +1190,10 @@ main {
     align-items: center;
   }
 
+  .dashboard-quickbar {
+    right: 140px;
+  }
+
   .preview-layout {
     grid-template-columns: 1fr;
   }
@@ -1210,6 +1229,13 @@ main {
   .language-switcher {
     top: 12px;
     right: 12px;
+  }
+
+  .dashboard-quickbar {
+    top: 56px;
+    right: 12px;
+    left: 12px;
+    justify-content: flex-end;
   }
 
   .language-chip {

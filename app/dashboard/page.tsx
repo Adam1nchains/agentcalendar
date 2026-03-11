@@ -307,14 +307,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             <p className="lede">{copy.dashboard.signedInAs(session.user.email)}</p>
           </div>
         </div>
-        <div className="dashboard-actions">
-          <Link href="/audit" className="button secondary">
-            {copy.common.auditLog}
-          </Link>
-          <div className="session-chip">{session.user.timezone}</div>
-          <SignOutButton locale={locale} />
-        </div>
       </section>
+
+      <div className="dashboard-quickbar">
+        <Link href="/audit" className="button secondary button-compact">
+          {copy.common.auditLog}
+        </Link>
+        <div className="session-chip">{session.user.timezone}</div>
+        <SignOutButton locale={locale} compact />
+      </div>
 
       <section className="dashboard-layout">
         <aside className="dashboard-sidebar">
