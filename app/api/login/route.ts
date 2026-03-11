@@ -9,6 +9,7 @@ import {
 } from "@/lib/session";
 import { getLoginRateLimitConfig } from "@/lib/config";
 import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
+import { getPublicUrl } from "@/lib/request-url";
 
 const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
   });
 
   if (!parsed.success) {
-    return NextResponse.redirect(new URL("/login?error=default", request.url), {
+    return NextResponse.redirect(getPublicUrl(request, "/login?error=default"), {
       headers: rateLimitHeaders(rateLimit)
     });
   }
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
 
   if (!user?.passwordHash) {
     return NextResponse.redirect(
-      new URL("/login?error=CredentialsSignin", request.url),
+      getPublicUrl(request, "/login?error=CredentialsSignin"),
       { headers: rateLimitHeaders(rateLimit) }
     );
   }
@@ -61,12 +62,15 @@ export async function POST(request: Request) {
 
   if (!valid) {
     return NextResponse.redirect(
-      new URL("/login?error=CredentialsSignin", request.url),
+      getPublicUrl(request, "/login?error=CredentialsSignin"),
       { headers: rateLimitHeaders(rateLimit) }
     );
   }
 
-  const targetUrl = new URL(parsed.data.callbackUrl || "/dashboard", request.url);
+  const targetUrl = getPublicUrl(
+    request,
+    parsed.data.callbackUrl || "/dashboard"
+  );
   const response = NextResponse.redirect(targetUrl, {
     headers: rateLimitHeaders(rateLimit)
   });

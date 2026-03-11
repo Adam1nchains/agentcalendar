@@ -45,6 +45,16 @@ For the first deployment, a single-machine Docker Compose setup is enough.
 9. Only after that, bind `agentcalendar.net`
 10. Add HTTPS and external access protection
 
+## Recommended Public Hostnames
+
+Split human traffic and agent traffic.
+
+- `beta.agentcalendar.net`: human-facing web app behind Cloudflare Access
+- `api.agentcalendar.net`: agent-facing API without Cloudflare Access
+
+The app can stay on one server and one container stack. The separation is at
+the hostname and routing layer.
+
 ## Server Preparation
 
 Recommended OS:
@@ -78,6 +88,7 @@ Minimum required values:
 NEXTAUTH_URL=http://YOUR_SERVER_IP:3000
 NEXTAUTH_SECRET=REPLACE_WITH_A_LONG_RANDOM_SECRET
 APP_URL=http://YOUR_SERVER_IP:3000
+AGENT_API_HOST=api.agentcalendar.net
 ```
 
 Notes:
@@ -85,6 +96,7 @@ Notes:
 - Replace `YOUR_SERVER_IP` with the real server public IP
 - Use a long random secret for `NEXTAUTH_SECRET`
 - Do not reuse the local demo secret in production
+- Set `AGENT_API_HOST` to the public hostname you will reserve for agent API traffic
 
 ## First Deployment Commands
 
@@ -134,6 +146,22 @@ Before public release, protect access in one of these ways:
 3. Security group restriction to your own IP
 
 For the first external test, Cloudflare Access is the cleanest later option.
+
+## Recommended Cloudflare Split
+
+Use two public hostnames:
+
+1. `beta.agentcalendar.net`
+   - protected by Cloudflare Access
+   - origin service: `http://localhost:3000`
+
+2. `api.agentcalendar.net`
+   - no human Access gate
+   - same origin service: `http://localhost:3000`
+   - used only for `/api/agent/*`
+
+Application middleware should reject non-agent routes when the request comes
+through `api.agentcalendar.net`.
 
 ## Why Not Bind The Domain First
 

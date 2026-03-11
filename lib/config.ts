@@ -6,6 +6,7 @@ const envSchema = z.object({
   NEXTAUTH_URL: z.string().url(),
   NEXTAUTH_SECRET: z.string().min(32),
   ALLOW_PUBLIC_REGISTRATION: z.enum(["true", "false"]).optional(),
+  AGENT_API_HOST: z.string().min(1).optional(),
   LOGIN_RATE_LIMIT_MAX: z.string().regex(/^\d+$/).optional(),
   LOGIN_RATE_LIMIT_WINDOW_MS: z.string().regex(/^\d+$/).optional(),
   AGENT_API_RATE_LIMIT_MAX: z.string().regex(/^\d+$/).optional(),
@@ -21,6 +22,7 @@ export function readEnv() {
     NEXTAUTH_URL: process.env.NEXTAUTH_URL,
     NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
     ALLOW_PUBLIC_REGISTRATION: process.env.ALLOW_PUBLIC_REGISTRATION,
+    AGENT_API_HOST: process.env.AGENT_API_HOST,
     LOGIN_RATE_LIMIT_MAX: process.env.LOGIN_RATE_LIMIT_MAX,
     LOGIN_RATE_LIMIT_WINDOW_MS: process.env.LOGIN_RATE_LIMIT_WINDOW_MS,
     AGENT_API_RATE_LIMIT_MAX: process.env.AGENT_API_RATE_LIMIT_MAX,
@@ -30,6 +32,10 @@ export function readEnv() {
 
 export function isPublicRegistrationEnabled() {
   return process.env.ALLOW_PUBLIC_REGISTRATION === "true";
+}
+
+export function getAgentApiHost() {
+  return process.env.AGENT_API_HOST?.trim().toLowerCase() || "";
 }
 
 function readNumberEnv(value: string | undefined, fallback: number) {
