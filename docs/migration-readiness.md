@@ -26,7 +26,7 @@ That is the right foundation. What matters now is operational discipline.
 ## Current Stable Anchor
 
 - Stable branch: `main`
-- Active development branch: `codex/next-iteration`
+- New work should branch from `main` and merge back after review
 - MVP tag: `v0.1.0-offline-mvp`
 
 ## Migration Assets In This Repository

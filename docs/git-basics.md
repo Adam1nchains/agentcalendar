@@ -5,7 +5,7 @@ This repository now has a stable MVP baseline and a separate development branch.
 ## Current Structure
 
 - Stable branch: `main`
-- Current development branch: `codex/next-iteration`
+- New work should be done on short-lived `codex/...` feature branches
 - Stable MVP tag: `v0.1.0-offline-mvp`
 
 ## Commands You Will Actually Use
@@ -60,7 +60,7 @@ git checkout main
 Return to the active development branch:
 
 ```bash
-git checkout codex/next-iteration
+git checkout -b codex/my-feature
 ```
 
 ## Recover The MVP Baseline
@@ -74,13 +74,13 @@ git checkout v0.1.0-offline-mvp
 If you want to continue normal development after that:
 
 ```bash
-git checkout codex/next-iteration
+git checkout -b codex/my-feature
 ```
 
 ## Safe Working Rule
 
-- Do new work on `codex/next-iteration`
-- Keep `main` as the stable branch
+- Do new work on short-lived `codex/...` branches
+- Keep `main` as the stable beta branch
 - Create a commit whenever a feature becomes stable
 - Create a new tag for major milestones
 

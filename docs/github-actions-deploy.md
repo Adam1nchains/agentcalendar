@@ -1,7 +1,7 @@
 # GitHub Actions Beta Deployment
 
 This project can deploy the beta environment automatically after a push to
-`codex/next-iteration`.
+`main`.
 
 ## Deployment Shape
 
@@ -77,7 +77,7 @@ This prevents overwriting server secrets and unnecessary build artifacts.
 
 Automatic deployment currently runs on:
 
-- push to `codex/next-iteration`
+- push to `main`
 
 You can also trigger the workflow manually from the GitHub Actions tab with
 `workflow_dispatch`.
@@ -85,7 +85,7 @@ You can also trigger the workflow manually from the GitHub Actions tab with
 ## Suggested Rollout
 
 1. Add the GitHub repository secrets
-2. Push a harmless small change to `codex/next-iteration`
+2. Push a harmless small change to `main`
 3. Watch the workflow logs
 4. Confirm `https://beta.agentcalendar.net` still opens correctly
 5. Confirm `https://api.agentcalendar.net/api/agent/events` still returns `401`

@@ -3,7 +3,7 @@ name: Deploy Beta
 on:
   push:
     branches:
-      - codex/next-iteration
+      - main
   workflow_dispatch:
 
 jobs:

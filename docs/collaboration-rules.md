@@ -5,8 +5,7 @@ safe, and predictable.
 
 ## Current Branch Model
 
-- `main`: stable baseline branch
-- `codex/next-iteration`: active beta development branch
+- `main`: stable beta branch and deployment branch
 
 Do not push risky or incomplete work directly to `main`.
 
@@ -15,12 +14,12 @@ Do not push risky or incomplete work directly to `main`.
 1. Pull the latest repository state
 2. Create a short-lived feature branch
 3. Make and test your changes locally
-4. Open a pull request into `codex/next-iteration`
+4. Open a pull request into `main`
 5. Merge only after the change is understandable and deployable
 
 ## Deployment Rule
 
-- Pushes to `codex/next-iteration` automatically deploy the beta environment
+- Pushes to `main` automatically deploy the beta environment
 - The beta server is deployed through GitHub Actions
 - Do not manually edit production files on the server unless there is an
   emergency
