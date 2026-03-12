@@ -27,6 +27,7 @@ export function CreateApiKeyForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdKey, setCreatedKey] = useState<CreatedKey | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "done">("idle");
   const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -63,11 +64,24 @@ export function CreateApiKeyForm({
 
     form.reset();
     setCreatedKey(payload.apiKey);
+    setCopyState("idle");
     router.refresh();
   }
 
+  async function handleCopy() {
+    if (!createdKey) return;
+
+    try {
+      await navigator.clipboard.writeText(createdKey.value);
+      setCopyState("done");
+      window.setTimeout(() => setCopyState("idle"), 1800);
+    } catch {
+      setError(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy it manually.");
+    }
+  }
+
   return (
-    <form className="stack-form compact" onSubmit={handleSubmit}>
+    <form className="stack-form compact api-key-form" onSubmit={handleSubmit}>
       <label>
         {copy.dashboard.newKeyFor(agentName)}
         <input
@@ -84,12 +98,17 @@ export function CreateApiKeyForm({
       {createdKey ? (
         <div className="key-reveal">
           <strong>{copy.dashboard.copyNow}</strong>
-          <code>{createdKey.value}</code>
+          <div className="key-reveal-row">
+            <code>{createdKey.value}</code>
+            <button type="button" className="button secondary button-compact" onClick={handleCopy}>
+              {copyState === "done" ? copy.dashboard.copied : copy.dashboard.copyAction}
+            </button>
+          </div>
           <p>{copy.dashboard.prefixStored(createdKey.keyPrefix)}</p>
           <p>{copy.dashboard.keyNextStep}</p>
         </div>
       ) : null}
-      <button type="submit" className="button secondary" disabled={isSubmitting}>
+      <button type="submit" className="button primary button-block" disabled={isSubmitting}>
         {isSubmitting ? copy.dashboard.issuing : copy.dashboard.issueApiKey}
       </button>
     </form>

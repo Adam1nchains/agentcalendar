@@ -439,74 +439,78 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               <div className="agent-stack rail-agent-stack">
                 {agents.map((agent) => (
                   <section key={agent.id} className="agent-card rail-agent-card">
-                    <div className="agent-topline">
-                      <div>
-                        <strong>{agent.name}</strong>
-                        <p className="agent-meta">
-                          {copy.dashboard.agentMeta(
-                            agent.slug,
-                            agent._count.events,
-                            agent._count.apiKeys
-                          )}
-                        </p>
-                      </div>
-                      <div className="agent-controls">
-                        <span
-                          className={
-                            agent.status === "active" ? "badge" : "badge warning"
-                          }
-                        >
-                          {translateStatus(locale, agent.status)}
-                        </span>
-                        <ToggleAgentButton locale={locale} agentId={agent.id} status={agent.status} />
-                      </div>
-                    </div>
-
-                    {params?.agent === agent.id && params?.status === "enabled" ? (
-                      <p className="notice success inline-notice">{copy.dashboard.reenabled}</p>
-                    ) : null}
-
-                    {agent.apiKeys.length ? (
-                      <div className="key-list compact-key-list">
-                        {agent.apiKeys.map((apiKey) => (
-                          <div key={apiKey.id} className="key-row compact-key-row">
-                            <div>
-                              <strong>{apiKey.name}</strong>
-                              <p>{apiKey.keyPrefix}...</p>
-                            </div>
-                            <div className="key-actions">
-                              <span className="session-chip">
-                                {new Intl.DateTimeFormat(intlLocale, {
-                                  month: "short",
-                                  day: "numeric"
-                                }).format(apiKey.createdAt)}
-                              </span>
-                              <RevokeKeyButton locale={locale} agentId={agent.id} keyId={apiKey.id} />
-                            </div>
+                    <div className="agent-surface">
+                      <div className="agent-topline">
+                        <div className="agent-summary">
+                          <div className="agent-name-row">
+                            <strong>{agent.name}</strong>
+                            <span
+                              className={
+                                agent.status === "active" ? "badge" : "badge warning"
+                              }
+                            >
+                              {translateStatus(locale, agent.status)}
+                            </span>
                           </div>
-                        ))}
+                          <p className="agent-meta">
+                            {copy.dashboard.agentMeta(
+                              agent.slug,
+                              agent._count.events,
+                              agent._count.apiKeys
+                            )}
+                          </p>
+                        </div>
+                        <div className="agent-controls">
+                          <ToggleAgentButton locale={locale} agentId={agent.id} status={agent.status} />
+                        </div>
                       </div>
-                    ) : (
-                      <div className="recovery-box">
-                        <strong>{copy.dashboard.noActiveKeys}</strong>
-                        <p className="empty-state">{copy.dashboard.issueFreshKey}</p>
-                      </div>
-                    )}
 
-                    {agent.status === "active" ? (
-                      <CreateApiKeyForm
-                        locale={locale}
-                        agentId={agent.id}
-                        agentName={agent.name}
-                        initialName={
-                          agent.apiKeys.length === 0
-                            ? copy.dashboard.recoveryIntegrationKey
-                            : copy.dashboard.primaryIntegrationKey
-                        }
-                      />
-                    ) : (
-                      <p className="empty-state">{copy.dashboard.disabledAgentNote}</p>
-                    )}
+                      {params?.agent === agent.id && params?.status === "enabled" ? (
+                        <p className="notice success inline-notice">{copy.dashboard.reenabled}</p>
+                      ) : null}
+
+                      {agent.apiKeys.length ? (
+                        <div className="key-list compact-key-list">
+                          {agent.apiKeys.map((apiKey) => (
+                            <div key={apiKey.id} className="key-row compact-key-row">
+                              <div className="key-summary">
+                                <strong>{apiKey.name}</strong>
+                                <p>{apiKey.keyPrefix}...</p>
+                              </div>
+                              <div className="key-actions">
+                                <span className="session-chip session-chip-muted">
+                                  {new Intl.DateTimeFormat(intlLocale, {
+                                    month: "short",
+                                    day: "numeric"
+                                  }).format(apiKey.createdAt)}
+                                </span>
+                                <RevokeKeyButton locale={locale} agentId={agent.id} keyId={apiKey.id} />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="recovery-box">
+                          <strong>{copy.dashboard.noActiveKeys}</strong>
+                          <p className="empty-state">{copy.dashboard.issueFreshKey}</p>
+                        </div>
+                      )}
+
+                      {agent.status === "active" ? (
+                        <CreateApiKeyForm
+                          locale={locale}
+                          agentId={agent.id}
+                          agentName={agent.name}
+                          initialName={
+                            agent.apiKeys.length === 0
+                              ? copy.dashboard.recoveryIntegrationKey
+                              : copy.dashboard.primaryIntegrationKey
+                          }
+                        />
+                      ) : (
+                        <p className="empty-state section-gap-tight">{copy.dashboard.disabledAgentNote}</p>
+                      )}
+                    </div>
                   </section>
                 ))}
               </div>

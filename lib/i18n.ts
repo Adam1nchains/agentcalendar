@@ -159,6 +159,8 @@ const dictionaries = {
       createAgentError: "Unable to create agent.",
       newKeyFor: (name: string) => `New key for ${name}`,
       copyNow: "Copy this key now.",
+      copyAction: "Copy",
+      copied: "Copied",
       prefixStored: (prefix: string) => `Prefix stored in database: ${prefix}`,
       keyNextStep:
         "Next step: update the agent runtime with this new key, then revoke any older keys still in circulation.",
@@ -375,6 +377,8 @@ const dictionaries = {
       createAgentError: "暂时无法创建 agent。",
       newKeyFor: (name: string) => `为 ${name} 生成新 API key`,
       copyNow: "请立即复制这把 key。",
+      copyAction: "复制",
+      copied: "已复制",
       prefixStored: (prefix: string) => `数据库中保存的前缀：${prefix}`,
       keyNextStep: "下一步：把这把新 key 更新到 agent runtime，然后撤销仍在流通的旧 key。",
       issueApiKey: "创建 API key",
