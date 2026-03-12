@@ -23,6 +23,7 @@ Do not push risky or incomplete work directly to `main`.
 - The beta server is deployed through GitHub Actions
 - Do not manually edit production files on the server unless there is an
   emergency
+- Treat merges into `main` as deployable changes, not as scratch-space updates
 
 ## Server Access Rule
 
