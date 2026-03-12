@@ -26,7 +26,6 @@ jobs:
           overwrite: true
           strip_components: 0
           tar_dereference: true
-          exclude: ".git,.github,node_modules,.next,.env,backups"
 
       - name: Run remote deployment
         uses: appleboy/ssh-action@v1.2.0
