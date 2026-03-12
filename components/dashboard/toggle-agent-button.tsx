@@ -2,19 +2,23 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type ToggleAgentButtonProps = {
+  locale: Locale;
   agentId: string;
   status: "active" | "disabled";
 };
 
 export function ToggleAgentButton({
+  locale,
   agentId,
   status
 }: ToggleAgentButtonProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const nextStatus = status === "active" ? "disabled" : "active";
+  const copy = getDictionary(locale);
 
   async function handleClick() {
     setIsSubmitting(true);
@@ -45,15 +49,15 @@ export function ToggleAgentButton({
   return (
     <button
       type="button"
-      className="button secondary"
+      className="button secondary button-compact"
       onClick={handleClick}
       disabled={isSubmitting}
     >
       {isSubmitting
-        ? "Saving..."
+        ? copy.dashboard.saving
         : status === "active"
-          ? "Disable agent"
-          : "Enable agent"}
+          ? copy.dashboard.disableAgent
+          : copy.dashboard.enableAgent}
     </button>
   );
 }

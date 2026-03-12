@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUserSession } from "@/lib/auth";
 import { EditEventForm } from "@/components/events/edit-event-form";
+import { getCurrentLocale } from "@/lib/i18n-server";
+import { getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
 
 type EventDetailPageProps = {
   params: Promise<{
@@ -10,26 +12,29 @@ type EventDetailPageProps = {
   }>;
 };
 
-function formatDateTime(value: Date, timezone: string) {
-  return new Intl.DateTimeFormat("en-SG", {
+function formatDateTime(value: Date, timezone: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: timezone
   }).format(value);
 }
 
-function actorLabel(actorType: "human" | "agent", agentName?: string) {
+function actorLabel(actorType: "human" | "agent", agentName: string | undefined, ownerLabel: string, agentLabel: string) {
   if (actorType === "human") {
-    return "owner";
+    return ownerLabel;
   }
 
-  return agentName ?? "agent";
+  return agentName ?? agentLabel;
 }
 
 export default async function EventDetailPage({
   params
 }: EventDetailPageProps) {
   const session = await requireUserSession();
+  const locale = await getCurrentLocale();
+  const copy = getDictionary(locale);
+  const intlLocale = getIntlLocale(locale);
   const { eventId } = await params;
 
   const event = await prisma.event.findFirst({
@@ -76,81 +81,82 @@ export default async function EventDetailPage({
     <main className="detail-shell">
       <section className="detail-header">
         <div>
-          <p className="eyebrow">Event detail</p>
+          <p className="eyebrow">{copy.eventDetail.eyebrow}</p>
           <h1>{event.title}</h1>
           <p className="lede">
             {event.agent
-              ? `Agent ${event.agent.name} scheduled this item.`
-              : "This is a personal owner event without agent assignment."}{" "}
-            This page shows the complete event payload and the recent audit trail.
+              ? copy.eventDetail.scheduledByAgent(event.agent.name)
+              : copy.eventDetail.personalEvent}{" "}
+            {copy.eventDetail.payloadTrail}
           </p>
         </div>
         <div className="detail-actions">
           <Link href="/audit" className="button secondary">
-            Global audit log
+            {copy.eventDetail.globalAuditLog}
           </Link>
           <Link href="/dashboard" className="button secondary">
-            Back to dashboard
+            {copy.eventDetail.backToDashboard}
           </Link>
         </div>
       </section>
 
       <section className="detail-grid">
         <article className="panel">
-          <h2>Overview</h2>
+          <h2>{copy.eventDetail.overview}</h2>
           <dl className="detail-list">
             <div>
-              <dt>Status</dt>
+              <dt>{copy.eventDetail.status}</dt>
               <dd>
                 <span
                   className={
                     event.status === "scheduled" ? "badge" : "badge warning"
                   }
                 >
-                  {event.status}
+                  {translateStatus(locale, event.status)}
                 </span>
               </dd>
             </div>
             <div>
-              <dt>Agent</dt>
+              <dt>{copy.eventDetail.agent}</dt>
               <dd>
-                {event.agent ? `${event.agent.name} (${event.agent.slug})` : "Personal only"}
+                {event.agent ? `${event.agent.name} (${event.agent.slug})` : copy.common.personalOnly}
               </dd>
             </div>
             <div>
-              <dt>Starts</dt>
-              <dd>{formatDateTime(event.startAt, event.timezone)}</dd>
+              <dt>{copy.eventDetail.starts}</dt>
+              <dd>{formatDateTime(event.startAt, event.timezone, intlLocale)}</dd>
             </div>
             <div>
-              <dt>Ends</dt>
-              <dd>{formatDateTime(event.endAt, event.timezone)}</dd>
+              <dt>{copy.eventDetail.ends}</dt>
+              <dd>{formatDateTime(event.endAt, event.timezone, intlLocale)}</dd>
             </div>
             <div>
-              <dt>Timezone</dt>
+              <dt>{copy.eventDetail.timezone}</dt>
               <dd>{event.timezone}</dd>
             </div>
             <div>
-              <dt>External ref</dt>
-              <dd>{event.externalRef ?? "None"}</dd>
+              <dt>{copy.eventDetail.externalRef}</dt>
+              <dd>{event.externalRef ?? copy.eventDetail.none}</dd>
             </div>
             <div>
-              <dt>Source</dt>
+              <dt>{copy.eventDetail.source}</dt>
               <dd>{event.source}</dd>
             </div>
             <div>
-              <dt>Created</dt>
-              <dd>{formatDateTime(event.createdAt, event.timezone)}</dd>
+              <dt>{copy.eventDetail.created}</dt>
+              <dd>{formatDateTime(event.createdAt, event.timezone, intlLocale)}</dd>
             </div>
             <div>
-              <dt>Last updated</dt>
-              <dd>{formatDateTime(event.updatedAt, event.timezone)}</dd>
+              <dt>{copy.eventDetail.lastUpdated}</dt>
+              <dd>{formatDateTime(event.updatedAt, event.timezone, intlLocale)}</dd>
             </div>
           </dl>
         </article>
 
         <article className="panel">
-          <h2>Edit event</h2>
+          <h2>{copy.eventDetail.editEvent}</h2>
           <EditEventForm
+            locale={locale}
             event={{
               id: event.id,
               title: event.title,
@@ -163,20 +169,20 @@ export default async function EventDetailPage({
             }}
           />
 
-          <h2 className="section-gap">Metadata</h2>
+          <h2 className="section-gap">{copy.eventDetail.metadata}</h2>
           {event.metadataJson ? (
             <pre className="json-block">
               {JSON.stringify(event.metadataJson, null, 2)}
             </pre>
           ) : (
-            <p className="empty-state">No metadata attached.</p>
+            <p className="empty-state">{copy.eventDetail.noMetadata}</p>
           )}
         </article>
       </section>
 
       <section className="dashboard-grid single-column">
         <article className="panel">
-          <h2>Audit trail</h2>
+          <h2>{copy.eventDetail.auditTrail}</h2>
           {auditLogs.length ? (
             <div className="audit-stack">
               {auditLogs.map((log) => (
@@ -184,24 +190,24 @@ export default async function EventDetailPage({
                   <div>
                     <strong>{log.action}</strong>
                     <p>
-                      {actorLabel(log.actorType, log.agent?.name)} ·{" "}
-                      {formatDateTime(log.createdAt, event.timezone)}
+                      {actorLabel(log.actorType, log.agent?.name, copy.common.owner, "agent")} ·{" "}
+                      {formatDateTime(log.createdAt, event.timezone, intlLocale)}
                     </p>
                   </div>
                   <div className="audit-payload">
                     {log.payloadJson ? (
-                      <pre className="json-inline">
-                        {JSON.stringify(log.payloadJson, null, 2)}
-                      </pre>
-                    ) : (
-                      <span className="session-chip">no payload</span>
-                    )}
+                        <pre className="json-inline">
+                          {JSON.stringify(log.payloadJson, null, 2)}
+                        </pre>
+                      ) : (
+                      <span className="session-chip">{copy.eventDetail.noPayload}</span>
+                      )}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="empty-state">No audit entries found for this event.</p>
+            <p className="empty-state">{copy.eventDetail.noAuditForEvent}</p>
           )}
         </article>
       </section>

@@ -2,15 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type RevokeKeyButtonProps = {
+  locale: Locale;
   agentId: string;
   keyId: string;
 };
 
-export function RevokeKeyButton({ agentId, keyId }: RevokeKeyButtonProps) {
+export function RevokeKeyButton({ locale, agentId, keyId }: RevokeKeyButtonProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const copy = getDictionary(locale);
 
   async function handleClick() {
     setIsSubmitting(true);
@@ -31,11 +34,11 @@ export function RevokeKeyButton({ agentId, keyId }: RevokeKeyButtonProps) {
   return (
     <button
       type="button"
-      className="button ghost"
+      className="button ghost button-compact"
       onClick={handleClick}
       disabled={isSubmitting}
     >
-      {isSubmitting ? "Revoking..." : "Revoke"}
+      {isSubmitting ? copy.dashboard.revoking : copy.dashboard.revoke}
     </button>
   );
 }

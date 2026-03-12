@@ -1,22 +1,29 @@
 import Link from "next/link";
-
-const errorMessages: Record<string, string> = {
-  CredentialsSignin: "Email or password is incorrect.",
-  default: "Unable to sign in right now."
-};
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type LoginFormProps = {
+  locale: Locale;
   error?: string;
   registered?: boolean;
+  allowRegistration?: boolean;
 };
 
-export function LoginForm({ error, registered = false }: LoginFormProps) {
+export function LoginForm({
+  locale,
+  error,
+  registered = false,
+  allowRegistration = false
+}: LoginFormProps) {
+  const copy = getDictionary(locale);
+  const errorMessages: Record<string, string> = {
+    CredentialsSignin: copy.login.errorCredentials,
+    default: copy.login.errorDefault
+  };
+
   return (
     <>
       {registered ? (
-        <p className="notice success">
-          Account created. Sign in with the credentials you just set.
-        </p>
+        <p className="notice success">{copy.login.registrationSuccess}</p>
       ) : null}
       {error ? (
         <p className="notice error">
@@ -26,36 +33,41 @@ export function LoginForm({ error, registered = false }: LoginFormProps) {
       <form className="auth-form" method="post" action="/api/login">
         <input type="hidden" name="callbackUrl" value="/dashboard" />
         <label>
-          Email
+          {copy.login.email}
           <input
             type="email"
             name="email"
-            placeholder="owner@agentcalendar.net"
+            placeholder={copy.login.emailPlaceholder}
             autoComplete="email"
             required
           />
         </label>
         <label>
-          Password
+          {copy.login.password}
           <input
             type="password"
             name="password"
-            placeholder="At least 12 characters"
+            placeholder={copy.login.passwordPlaceholder}
             autoComplete="current-password"
             minLength={12}
             required
           />
         </label>
         <button type="submit" className="button primary">
-          Sign in
+          {copy.login.submit}
         </button>
       </form>
-      <p className="inline-note">
-        Google sign-in will be added later without replacing this account model.
-      </p>
-      <p className="switch-link">
-        Need an account? <Link href="/register" className="text-link inline">Create one</Link>
-      </p>
+      <p className="inline-note">{copy.login.googleNote}</p>
+      {allowRegistration ? (
+        <p className="switch-link">
+          {copy.login.registrationEnabledPrompt}{" "}
+          <Link href="/register" className="text-link inline">
+            {copy.login.createOne}
+          </Link>
+        </p>
+      ) : (
+        <p className="switch-link">{copy.login.closedBetaPrompt}</p>
+      )}
     </>
   );
 }

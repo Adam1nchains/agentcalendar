@@ -1,0 +1,55 @@
+# Live Beta Validation
+
+This document records the production-path checks that have already been completed.
+
+## Hostnames
+
+- Human web: `https://beta.agentcalendar.net`
+- Agent API: `https://api.agentcalendar.net`
+
+## Infrastructure
+
+- Server: Tencent Cloud light application server
+- OS: Ubuntu 24.04 LTS
+- Runtime: Docker Compose
+- Tunnel: Cloudflare Tunnel through `cloudflared`
+- Outer gate: Cloudflare Access on the human web hostname
+
+## Verified Results
+
+### Human Web
+
+- Access challenge appears before site entry
+- After Access approval, the site loads correctly
+- Human owner login works through the live hostname
+- Dashboard is reachable after login
+
+### Agent API
+
+- `https://api.agentcalendar.net/` returns `404`
+- `https://api.agentcalendar.net/api/agent/events` without API key returns `401`
+- external agent-style HTTP access is available on the live API hostname
+
+### End-to-End Product Loop
+
+The following loop has been validated:
+
+1. Human owner logs into the live beta site
+2. Human owner creates an agent and issues an API key
+3. A client uses that live API key against `api.agentcalendar.net`
+4. The client creates a live event
+5. Human owner sees that event appear in the dashboard calendar
+
+## Why This Matters
+
+This proves the core AgentCalendar product loop is already working online:
+
+- human supervision path works
+- agent scheduling path works
+- calendar visibility works
+
+## Remaining Recommended Follow-Up
+
+1. rotate the Cloudflare Tunnel token
+2. push the repository to a private GitHub remote
+3. document a short server operations checklist

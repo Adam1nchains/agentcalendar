@@ -5,6 +5,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
+import {
+  type Locale,
+  getDictionary,
+  getIntlLocale,
+  translateStatus
+} from "@/lib/i18n";
 
 type AgentOption = {
   id: string;
@@ -36,6 +42,7 @@ type CalendarDay = {
 };
 
 type CalendarOpsProps = {
+  locale: Locale;
   days: CalendarDay[];
   weekDays: string[];
   events: CalendarEvent[];
@@ -88,6 +95,7 @@ function startEndDraftFromDate(dateKey: string) {
 }
 
 export function CalendarOps({
+  locale,
   days,
   weekDays,
   events,
@@ -102,6 +110,8 @@ export function CalendarOps({
   currentMonthHref
 }: CalendarOpsProps) {
   const router = useRouter();
+  const copy = getDictionary(locale);
+  const intlLocale = getIntlLocale(locale);
   const [createDraft, setCreateDraft] = useState<CreateDraft | null>(null);
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -215,7 +225,7 @@ export function CalendarOps({
       closeModal();
       router.refresh();
     } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : "Unable to create event.");
+      setError(caughtError instanceof Error ? caughtError.message : copy.eventForms.createError);
       setIsSubmitting(false);
     }
   }
@@ -233,7 +243,7 @@ export function CalendarOps({
       closeModal();
       router.refresh();
     } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : "Unable to update event.");
+      setError(caughtError instanceof Error ? caughtError.message : copy.eventForms.saveError);
       setIsSubmitting(false);
     }
   }
@@ -249,7 +259,7 @@ export function CalendarOps({
       closeModal();
       router.refresh();
     } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : "Unable to delete event.");
+      setError(caughtError instanceof Error ? caughtError.message : copy.common.deleteEvent);
       setIsSubmitting(false);
     }
   }
@@ -259,27 +269,25 @@ export function CalendarOps({
       <article className="panel calendar-panel">
         <div className="calendar-header">
           <div className="calendar-heading">
-            <p className="eyebrow subtle">Visual schedule</p>
+            <p className="eyebrow subtle">{copy.dashboard.visualSchedule}</p>
             <div className="calendar-title-row">
-              <Link href={previousMonthHref} className="calendar-nav" aria-label="Previous month">
+              <Link href={previousMonthHref} className="calendar-nav" aria-label={copy.dashboard.monthNavPrevious}>
                 {"<"}
               </Link>
               <h2>{monthLabel}</h2>
-              <Link href={nextMonthHref} className="calendar-nav" aria-label="Next month">
+              <Link href={nextMonthHref} className="calendar-nav" aria-label={copy.dashboard.monthNavNext}>
                 {">"}
               </Link>
             </div>
           </div>
           <div className="calendar-header-side">
             <Link href={currentMonthHref} className="button secondary button-compact">
-              Today
+              {copy.common.today}
             </Link>
             <p className="calendar-caption">{caption}</p>
           </div>
         </div>
-        <p className="calendar-hint">
-          Double-click an empty day to create an event. Click or double-click an existing event to edit it in place.
-        </p>
+        <p className="calendar-hint">{copy.dashboard.calendarHint}</p>
         <div className="calendar-weekdays">
           {weekDays.map((label) => (
             <span key={label}>{label}</span>
@@ -323,19 +331,21 @@ export function CalendarOps({
                         }}
                       >
                         <span className="calendar-event-time">
-                          {new Intl.DateTimeFormat("en-SG", {
+                          {new Intl.DateTimeFormat(intlLocale, {
                             hour: "2-digit",
                             minute: "2-digit"
                           }).format(new Date(event.startAt))}
                         </span>
                         <strong>{event.title}</strong>
-                        <small>{event.agent?.name ?? "personal"}</small>
+                        <small>{event.agent?.name ?? copy.common.personal}</small>
                       </button>
                     ))}
-                    {dayEvents.length > 4 ? <span className="calendar-more">+{dayEvents.length - 4} more</span> : null}
+                    {dayEvents.length > 4 ? (
+                      <span className="calendar-more">{copy.dashboard.moreItems(dayEvents.length - 4)}</span>
+                    ) : null}
                   </div>
                 ) : (
-                  <p className="calendar-empty">Double-click to add</p>
+                  <p className="calendar-empty">{copy.dashboard.dayDoubleClick}</p>
                 )}
               </article>
             );
@@ -344,12 +354,12 @@ export function CalendarOps({
       </article>
 
       {createDraft ? (
-        <CalendarModal title={`Create event for ${createDraft.dateKey}`} onClose={closeModal}>
+        <CalendarModal locale={locale} title={`${copy.eventForms.createEvent} · ${createDraft.dateKey}`} onClose={closeModal}>
           <form className="stack-form" onSubmit={handleCreateSubmit}>
             <label>
-              Agent owner
+              {copy.eventForms.agentOwner}
               <select name="agentId" defaultValue={createDraft.agentId}>
-                <option value="">Personal only</option>
+                <option value="">{copy.common.personalOnly}</option>
                 {agents.map((agent) => (
                   <option key={agent.id} value={agent.id}>
                     {agent.name} ({agent.slug})
@@ -358,44 +368,44 @@ export function CalendarOps({
               </select>
             </label>
             <label>
-              Title
+              {copy.eventForms.title}
               <input type="text" name="title" defaultValue={createDraft.title} required />
             </label>
             <label>
-              Description
+              {copy.eventForms.description}
               <textarea name="description" defaultValue={createDraft.description} rows={3} />
             </label>
             <label>
-              Start time
+              {copy.eventForms.startTime}
               <input type="datetime-local" name="startAt" defaultValue={createDraft.startAt} required />
             </label>
             <label>
-              End time
+              {copy.eventForms.endTime}
               <input type="datetime-local" name="endAt" defaultValue={createDraft.endAt} required />
             </label>
             <label>
-              Timezone
+              {copy.eventForms.timezone}
               <input type="text" name="timezone" defaultValue={createDraft.timezone} required />
             </label>
             <label>
-              Status
+              {copy.eventForms.status}
               <select name="status" defaultValue={createDraft.status}>
-                <option value="scheduled">scheduled</option>
-                <option value="completed">completed</option>
-                <option value="cancelled">cancelled</option>
+                <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
+                <option value="completed">{translateStatus(locale, "completed")}</option>
+                <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
               </select>
             </label>
             <label>
-              External ref
+              {copy.eventForms.externalRef}
               <input type="text" name="externalRef" defaultValue={createDraft.externalRef} />
             </label>
             {error ? <p className="notice error">{error}</p> : null}
             <div className="detail-actions">
               <button type="submit" className="button primary" disabled={isSubmitting}>
-                {isSubmitting ? "Creating..." : "Create event"}
+                {isSubmitting ? copy.eventForms.creating : copy.eventForms.createEvent}
               </button>
               <button type="button" className="button secondary" onClick={closeModal}>
-                Close
+                {copy.common.close}
               </button>
             </div>
           </form>
@@ -403,44 +413,44 @@ export function CalendarOps({
       ) : null}
 
       {editingEvent ? (
-        <CalendarModal title={editingEvent.title} onClose={closeModal}>
+        <CalendarModal locale={locale} title={editingEvent.title} onClose={closeModal}>
           <form className="stack-form" onSubmit={handleEditSubmit}>
             <p className="inline-note">
-              {editingEvent.agent?.name ?? "personal"} · {editingEvent.status}
+              {editingEvent.agent?.name ?? copy.common.personal} · {translateStatus(locale, editingEvent.status)}
             </p>
             <a href={`/events/${editingEvent.id}`} className="text-link inline">
-              Open full detail page
+              {copy.common.openFullDetailPage}
             </a>
             <label>
-              Title
+              {copy.eventForms.title}
               <input type="text" name="title" defaultValue={editingEvent.title} required />
             </label>
             <label>
-              Description
+              {copy.eventForms.description}
               <textarea name="description" defaultValue={editingEvent.description ?? ""} rows={3} />
             </label>
             <label>
-              Start time
+              {copy.eventForms.startTime}
               <input type="datetime-local" name="startAt" defaultValue={toDateTimeLocalValue(new Date(editingEvent.startAt))} required />
             </label>
             <label>
-              End time
+              {copy.eventForms.endTime}
               <input type="datetime-local" name="endAt" defaultValue={toDateTimeLocalValue(new Date(editingEvent.endAt))} required />
             </label>
             <label>
-              Timezone
+              {copy.eventForms.timezone}
               <input type="text" name="timezone" defaultValue={editingEvent.timezone} required />
             </label>
             <label>
-              Status
+              {copy.eventForms.status}
               <select name="status" defaultValue={editingEvent.status}>
-                <option value="scheduled">scheduled</option>
-                <option value="completed">completed</option>
-                <option value="cancelled">cancelled</option>
+                <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
+                <option value="completed">{translateStatus(locale, "completed")}</option>
+                <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
               </select>
             </label>
             <label>
-              External ref
+              {copy.eventForms.externalRef}
               <input type="text" name="externalRef" defaultValue={editingEvent.externalRef ?? ""} />
             </label>
             {editingEvent.metadataJson ? (
@@ -449,13 +459,13 @@ export function CalendarOps({
             {error ? <p className="notice error">{error}</p> : null}
             <div className="detail-actions">
               <button type="submit" className="button primary" disabled={isSubmitting}>
-                {isSubmitting ? "Saving..." : "Save changes"}
+                {isSubmitting ? copy.dashboard.saving : copy.common.saveChanges}
               </button>
               <button type="button" className="button ghost" disabled={isSubmitting} onClick={handleDeleteClick}>
-                {isSubmitting ? "Working..." : "Delete event"}
+                {isSubmitting ? copy.common.working : copy.common.deleteEvent}
               </button>
               <button type="button" className="button secondary" onClick={closeModal}>
-                Close
+                {copy.common.close}
               </button>
             </div>
           </form>
@@ -466,22 +476,25 @@ export function CalendarOps({
 }
 
 type CalendarModalProps = {
+  locale: Locale;
   title: string;
   onClose: () => void;
   children: ReactNode;
 };
 
-function CalendarModal({ title, onClose, children }: CalendarModalProps) {
+function CalendarModal({ locale, title, onClose, children }: CalendarModalProps) {
+  const copy = getDictionary(locale);
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="modal-card">
         <div className="modal-header">
           <div>
-            <p className="eyebrow subtle">Calendar action</p>
+            <p className="eyebrow subtle">{copy.dashboard.visualSchedule}</p>
             <h2>{title}</h2>
           </div>
           <button type="button" className="button secondary button-compact" onClick={onClose}>
-            Close
+            {copy.common.close}
           </button>
         </div>
         {children}

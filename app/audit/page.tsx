@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUserSession } from "@/lib/auth";
+import { getCurrentLocale } from "@/lib/i18n-server";
+import { getDictionary, getIntlLocale } from "@/lib/i18n";
 
-function formatDateTime(value: Date, timezone: string) {
-  return new Intl.DateTimeFormat("en-SG", {
+function formatDateTime(value: Date, timezone: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: timezone
   }).format(value);
 }
 
-function actorLabel(actorType: "human" | "agent", agentName?: string) {
+function actorLabel(actorType: "human" | "agent", agentName: string | undefined, ownerLabel: string, agentLabel: string) {
   if (actorType === "human") {
-    return "owner";
+    return ownerLabel;
   }
 
-  return agentName ?? "agent";
+  return agentName ?? agentLabel;
 }
 
 function targetHref(targetType: string, targetId: string): `/events/${string}` | null {
@@ -28,6 +30,9 @@ function targetHref(targetType: string, targetId: string): `/events/${string}` |
 
 export default async function AuditPage() {
   const session = await requireUserSession();
+  const locale = await getCurrentLocale();
+  const copy = getDictionary(locale);
+  const intlLocale = getIntlLocale(locale);
 
   const logs = await prisma.auditLog.findMany({
     where: {
@@ -51,21 +56,18 @@ export default async function AuditPage() {
     <main className="detail-shell">
       <section className="detail-header">
         <div>
-          <p className="eyebrow">Audit log</p>
-          <h1>Owner activity timeline</h1>
-          <p className="lede">
-            Review the latest owner and agent actions across events, keys, and
-            agent controls.
-          </p>
+          <p className="eyebrow">{copy.audit.eyebrow}</p>
+          <h1>{copy.audit.title}</h1>
+          <p className="lede">{copy.audit.lede}</p>
         </div>
         <Link href="/dashboard" className="button secondary">
-          Back to dashboard
+          {copy.audit.backToDashboard}
         </Link>
       </section>
 
       <section className="dashboard-grid single-column">
         <article className="panel">
-          <h2>Recent actions</h2>
+          <h2>{copy.audit.recentActions}</h2>
           {logs.length ? (
             <div className="audit-stack">
               {logs.map((log) => {
@@ -76,17 +78,17 @@ export default async function AuditPage() {
                     <div>
                       <strong>{log.action}</strong>
                       <p>
-                        {actorLabel(log.actorType, log.agent?.name)} ·{" "}
-                        {formatDateTime(log.createdAt, session.user.timezone)}
+                        {actorLabel(log.actorType, log.agent?.name, copy.common.owner, "agent")} ·{" "}
+                        {formatDateTime(log.createdAt, session.user.timezone, intlLocale)}
                       </p>
                       <p>
-                        target: {log.targetType}
+                        {copy.audit.target}: {log.targetType}
                         {href ? (
                           <>
                             {" "}
                             ·{" "}
                             <Link href={href} className="text-link inline">
-                              open target
+                              {copy.audit.openTarget}
                             </Link>
                           </>
                         ) : null}
@@ -98,7 +100,7 @@ export default async function AuditPage() {
                           {JSON.stringify(log.payloadJson, null, 2)}
                         </pre>
                       ) : (
-                        <span className="session-chip">no payload</span>
+                        <span className="session-chip">{copy.audit.noPayload}</span>
                       )}
                     </div>
                   </div>
@@ -106,7 +108,7 @@ export default async function AuditPage() {
               })}
             </div>
           ) : (
-            <p className="empty-state">No audit records yet.</p>
+            <p className="empty-state">{copy.audit.noRecords}</p>
           )}
         </article>
       </section>

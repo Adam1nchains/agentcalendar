@@ -14,6 +14,34 @@ This repository now includes:
 - Audit log page
 - Graphical monthly calendar dashboard with month switching and agent filtering
 - Portable PostgreSQL setup through Docker Compose
+- Closed beta deployment with Cloudflare Access for human web traffic
+- Separate agent API hostname for external agent HTTP access
+
+## Current Deployment Status
+
+This project now has a working closed beta deployment:
+
+- Human web: `https://beta.agentcalendar.net`
+- Agent API: `https://api.agentcalendar.net`
+
+The live split is:
+
+- `beta.agentcalendar.net`
+  - protected by Cloudflare Access
+  - used by human owners
+- `api.agentcalendar.net`
+  - not protected by Cloudflare Access
+  - restricted by application middleware to `/api/agent/*`
+  - used by external agent runtimes over HTTP API
+
+The following production-path checks have already been validated:
+
+- Cloudflare Access protects the human-facing hostname
+- Tencent Cloud server runs the app and PostgreSQL through Docker Compose
+- Cloudflare Tunnel routes both hostnames to the server
+- Human owners can log in to the protected beta site
+- External agent HTTP calls can authenticate against the live API hostname
+- Agent-created events appear in the owner dashboard calendar
 
 ## Offline Acceptance
 
@@ -36,6 +64,13 @@ Seeded demo account:
 - Password: `AgentCalendarDemo2026!`
 
 Detailed acceptance steps are in [docs/offline-acceptance.md](docs/offline-acceptance.md).
+Git basics for this repository are in [docs/git-basics.md](docs/git-basics.md).
+Tencent Cloud deployment prep is in [docs/tencent-cloud-deploy.md](docs/tencent-cloud-deploy.md).
+GitHub Actions deployment setup is in [docs/github-actions-deploy.md](docs/github-actions-deploy.md).
+Contributor workflow notes are in [docs/collaboration-rules.md](docs/collaboration-rules.md).
+Migration preparation is in [docs/migration-readiness.md](docs/migration-readiness.md).
+Closed beta security guidance is in [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md).
+External agent API quickstart is in [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md).
 
 ## Local Prerequisites
 

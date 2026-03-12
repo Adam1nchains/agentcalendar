@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { authenticateAgentRequest } from "@/lib/agent-auth";
 import { agentEventUpdateSchema } from "@/lib/events";
+import { getAgentApiRateLimitConfig } from "@/lib/config";
+import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 type RouteContext = {
   params: Promise<{
@@ -23,10 +25,26 @@ async function loadOwnedEvent(userId: string, agentId: string, eventId: string) 
 }
 
 export async function GET(request: Request, context: RouteContext) {
+  const rateLimit = applyRateLimit({
+    key: "agent-event-item",
+    request,
+    ...getAgentApiRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded." },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const agentContext = await authenticateAgentRequest(request);
 
   if (!agentContext) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const { eventId } = await context.params;
@@ -37,17 +55,36 @@ export async function GET(request: Request, context: RouteContext) {
   );
 
   if (!event) {
-    return NextResponse.json({ error: "Event not found." }, { status: 404 });
+    return NextResponse.json(
+      { error: "Event not found." },
+      { status: 404, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
-  return NextResponse.json({ event });
+  return NextResponse.json({ event }, { headers: rateLimitHeaders(rateLimit) });
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
+  const rateLimit = applyRateLimit({
+    key: "agent-event-item",
+    request,
+    ...getAgentApiRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded." },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const agentContext = await authenticateAgentRequest(request);
 
   if (!agentContext) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const { eventId } = await context.params;
@@ -58,7 +95,10 @@ export async function PATCH(request: Request, context: RouteContext) {
   );
 
   if (!existing) {
-    return NextResponse.json({ error: "Event not found." }, { status: 404 });
+    return NextResponse.json(
+      { error: "Event not found." },
+      { status: 404, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const body = await request.json().catch(() => null);
@@ -69,7 +109,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       {
         error: parsed.error.issues[0]?.message ?? "Invalid event payload."
       },
-      { status: 400 }
+      { status: 400, headers: rateLimitHeaders(rateLimit) }
     );
   }
 
@@ -81,7 +121,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (nextStartAt >= nextEndAt) {
     return NextResponse.json(
       { error: "startAt must be before endAt." },
-      { status: 400 }
+      { status: 400, headers: rateLimitHeaders(rateLimit) }
     );
   }
 
@@ -129,14 +169,30 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
   });
 
-  return NextResponse.json({ event });
+  return NextResponse.json({ event }, { headers: rateLimitHeaders(rateLimit) });
 }
 
 export async function DELETE(request: Request, context: RouteContext) {
+  const rateLimit = applyRateLimit({
+    key: "agent-event-item",
+    request,
+    ...getAgentApiRateLimitConfig()
+  });
+
+  if (!rateLimit.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded." },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const agentContext = await authenticateAgentRequest(request);
 
   if (!agentContext) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const { eventId } = await context.params;
@@ -147,7 +203,10 @@ export async function DELETE(request: Request, context: RouteContext) {
   );
 
   if (!existing) {
-    return NextResponse.json({ error: "Event not found." }, { status: 404 });
+    return NextResponse.json(
+      { error: "Event not found." },
+      { status: 404, headers: rateLimitHeaders(rateLimit) }
+    );
   }
 
   const event = await prisma.event.update({
@@ -172,5 +231,5 @@ export async function DELETE(request: Request, context: RouteContext) {
     }
   });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true }, { headers: rateLimitHeaders(rateLimit) });
 }

@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type CreateApiKeyFormProps = {
+  locale: Locale;
   agentId: string;
   agentName: string;
   initialName?: string;
@@ -16,6 +18,7 @@ type CreatedKey = {
 };
 
 export function CreateApiKeyForm({
+  locale,
   agentId,
   agentName,
   initialName = "Primary integration key"
@@ -24,6 +27,8 @@ export function CreateApiKeyForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdKey, setCreatedKey] = useState<CreatedKey | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "done">("idle");
+  const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,24 +58,37 @@ export function CreateApiKeyForm({
     setIsSubmitting(false);
 
     if (!response.ok || !payload?.apiKey) {
-      setError(payload?.error ?? "Unable to issue API key.");
+      setError(payload?.error ?? copy.dashboard.issueApiKeyError);
       return;
     }
 
     form.reset();
     setCreatedKey(payload.apiKey);
+    setCopyState("idle");
     router.refresh();
   }
 
+  async function handleCopy() {
+    if (!createdKey) return;
+
+    try {
+      await navigator.clipboard.writeText(createdKey.value);
+      setCopyState("done");
+      window.setTimeout(() => setCopyState("idle"), 1800);
+    } catch {
+      setError(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy it manually.");
+    }
+  }
+
   return (
-    <form className="stack-form compact" onSubmit={handleSubmit}>
+    <form className="stack-form compact api-key-form" onSubmit={handleSubmit}>
       <label>
-        New key for {agentName}
+        {copy.dashboard.newKeyFor(agentName)}
         <input
           type="text"
           name="name"
           defaultValue={initialName}
-          placeholder="Primary integration key"
+          placeholder={copy.dashboard.primaryIntegrationKey}
           minLength={2}
           maxLength={50}
           required
@@ -79,19 +97,19 @@ export function CreateApiKeyForm({
       {error ? <p className="notice error">{error}</p> : null}
       {createdKey ? (
         <div className="key-reveal">
-          <strong>Copy this key now.</strong>
-          <code>{createdKey.value}</code>
-          <p>
-            Prefix stored in database: <strong>{createdKey.keyPrefix}</strong>
-          </p>
-          <p>
-            Next step: update the agent runtime with this new key, then revoke
-            any older keys still in circulation.
-          </p>
+          <strong>{copy.dashboard.copyNow}</strong>
+          <div className="key-reveal-row">
+            <code>{createdKey.value}</code>
+            <button type="button" className="button secondary button-compact" onClick={handleCopy}>
+              {copyState === "done" ? copy.dashboard.copied : copy.dashboard.copyAction}
+            </button>
+          </div>
+          <p>{copy.dashboard.prefixStored(createdKey.keyPrefix)}</p>
+          <p>{copy.dashboard.keyNextStep}</p>
         </div>
       ) : null}
-      <button type="submit" className="button secondary" disabled={isSubmitting}>
-        {isSubmitting ? "Issuing..." : "Issue API key"}
+      <button type="submit" className="button primary button-block" disabled={isSubmitting}>
+        {isSubmitting ? copy.dashboard.issuing : copy.dashboard.issueApiKey}
       </button>
     </form>
   );
