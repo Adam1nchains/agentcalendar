@@ -1,0 +1,40 @@
+name: Deploy Beta
+
+on:
+  push:
+    branches:
+      - codex/next-iteration
+  workflow_dispatch:
+
+jobs:
+  deploy-beta:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Sync project to Tencent Cloud
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.TENCENT_HOST }}
+          username: ${{ secrets.TENCENT_USER }}
+          key: ${{ secrets.TENCENT_SSH_KEY }}
+          source: "."
+          target: "~/apps/agentcalendar"
+          rm: false
+          overwrite: true
+          strip_components: 0
+          tar_dereference: true
+          exclude: ".git,.github,node_modules,.next,.env,backups"
+
+      - name: Run remote deployment
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.TENCENT_HOST }}
+          username: ${{ secrets.TENCENT_USER }}
+          key: ${{ secrets.TENCENT_SSH_KEY }}
+          script: |
+            cd ~/apps/agentcalendar
+            chmod +x scripts/deploy-remote.sh
+            ./scripts/deploy-remote.sh

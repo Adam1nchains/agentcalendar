@@ -66,6 +66,7 @@ Seeded demo account:
 Detailed acceptance steps are in [docs/offline-acceptance.md](docs/offline-acceptance.md).
 Git basics for this repository are in [docs/git-basics.md](docs/git-basics.md).
 Tencent Cloud deployment prep is in [docs/tencent-cloud-deploy.md](docs/tencent-cloud-deploy.md).
+GitHub Actions deployment setup is in [docs/github-actions-deploy.md](docs/github-actions-deploy.md).
 Migration preparation is in [docs/migration-readiness.md](docs/migration-readiness.md).
 Closed beta security guidance is in [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md).
 External agent API quickstart is in [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md).
