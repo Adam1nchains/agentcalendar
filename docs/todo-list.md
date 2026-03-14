@@ -1,0 +1,219 @@
+# TODO List
+
+This document tracks the highest-value unfinished work for AgentCalendar.
+
+## P0: Agent Enablement
+
+### 1. Make the AI Agent Quick Start directly reachable
+
+Current state:
+
+- the HTTP API quick start exists
+- the machine-readable interface description exists
+- but the handoff path for real users is still indirect
+
+Why this matters:
+
+- the product promise depends on agents being able to connect quickly
+- users should be able to point an agent to one clearly exposed document and let
+  it learn how to authenticate, create events, update events, and use upsert
+
+Expected outcome:
+
+- expose the agent-facing quick start in a clearly reachable place
+- make the API handoff obvious from the human dashboard or agent management flow
+- reduce the amount of manual explanation needed before an agent can connect
+
+### 2. Improve agent onboarding flow for first use
+
+Current state:
+
+- the system works end to end
+- but a first-time owner still has to infer the correct setup sequence
+
+Why this matters:
+
+- onboarding friction slows down testing
+- collaborators and beta users will otherwise need handholding
+
+Expected outcome:
+
+- make it obvious that the sequence is:
+  1. create agent
+  2. create API key
+  3. give API docs/key to agent
+  4. verify events in calendar
+
+## P0: Control and Safety
+
+### 3. Add a super admin account model
+
+Current state:
+
+- the product has human owners, but no platform-level operator role
+
+Why this matters:
+
+- as soon as multiple external users exist, platform administration needs to be
+  separated from ordinary owner accounts
+- support, moderation, account recovery, and operational troubleshooting need a
+  higher-privilege role
+
+Expected outcome:
+
+- define a super admin role
+- give it controlled access to platform-level tools
+- keep its privileges clearly separated from normal user accounts
+
+### 4. Add user login logs
+
+Current state:
+
+- there is audit logging for product actions
+- but there is no dedicated login history for user access events
+
+Why this matters:
+
+- login visibility is a basic security and support feature
+- it helps with suspicious access checks and account troubleshooting
+
+Expected outcome:
+
+- record successful logins
+- record failed login attempts where appropriate
+- expose a minimal admin-readable or user-readable login history
+
+### 5. Improve registration and account security controls
+
+Current state:
+
+- the project is still in closed beta
+- public registration is intentionally disabled
+- the current auth flow is functional but not yet mature enough for broader
+  opening
+
+Why this matters:
+
+- this becomes a hard requirement before opening registration
+- it affects trust, abuse prevention, and account recovery
+
+Expected outcome:
+
+- improve password/account controls
+- design safer registration gating
+- plan email verification, reset flows, and stronger operational controls
+
+## P1: Product UI
+
+### 6. Continue improving the left management rail UI
+
+Current state:
+
+- the left rail is functional
+- parts of the layout are still denser and visually rougher than the rest of
+  the product
+
+Why this matters:
+
+- this is a high-frequency control area
+- weak visual hierarchy here makes the product feel less mature
+
+Expected outcome:
+
+- cleaner grouping
+- more consistent spacing and hierarchy
+- better visual balance between agent management, access control, and filters
+
+### 7. Continue improving the calendar pane UI
+
+Current state:
+
+- the calendar is usable and already more visual than an admin-only table
+- but it still falls short of a polished scheduling surface
+
+Why this matters:
+
+- the calendar is the main product surface
+- users judge the product heavily on this area
+
+Expected outcome:
+
+- improve density, readability, and event presentation
+- refine day cells, event chips, and empty states
+- make the calendar feel closer to a product surface than a prototype
+
+## P1: Observability and Operations
+
+### 8. Add production monitoring and alerting
+
+Current state:
+
+- deployment works
+- backups exist
+- audit logs exist
+- but service health is still mostly checked manually
+
+Why this matters:
+
+- failures should be detected before users report them
+- deployment and runtime issues should not rely on manual checking
+
+Expected outcome:
+
+- basic service health monitoring
+- deployment failure visibility
+- essential alerts for downtime and obvious runtime failures
+
+### 9. Validate backup and restore as a real operational drill
+
+Current state:
+
+- backup and restore scripts exist
+- but the process should be treated as an exercised operational capability, not
+  just a script on disk
+
+Why this matters:
+
+- a backup is only trustworthy if restore has been tested
+
+Expected outcome:
+
+- run and document a real restore drill
+- confirm the app can recover on a fresh host if needed
+
+## P2: API and Platform Insight
+
+### 10. Add better API usage visibility
+
+Current state:
+
+- agents can authenticate and write events
+- but platform visibility into API activity is still thin
+
+Why this matters:
+
+- once more agents connect, debugging API behavior gets harder
+- operators need to know which keys, agents, and requests are active
+
+Expected outcome:
+
+- clearer visibility into recent API usage
+- better inspection of key activity and agent request behavior
+- easier debugging of integration failures
+
+### 11. Revisit long-term account and workspace boundaries
+
+Current state:
+
+- the current single-owner model is correct for beta
+- but platform growth may later require more roles or shared spaces
+
+Why this matters:
+
+- not urgent now
+- but future features can create accidental model debt if this is ignored
+
+Expected outcome:
+
+- keep a clear note of where the current model intentionally stops
+- revisit when team/shared-account scenarios become real

@@ -71,6 +71,7 @@ Contributor workflow notes are in [docs/collaboration-rules.md](docs/collaborati
 Core data and permission relationships are documented in [docs/system-model.md](docs/system-model.md).
 Pushes to `main` automatically deploy the beta environment, so treat `main` as
 the current live beta branch.
+Current prioritized work is tracked in [docs/todo-list.md](docs/todo-list.md).
 Migration preparation is in [docs/migration-readiness.md](docs/migration-readiness.md).
 Closed beta security guidance is in [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md).
 External agent API quickstart is in [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md).
