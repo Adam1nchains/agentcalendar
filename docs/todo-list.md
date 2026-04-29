@@ -50,7 +50,11 @@ Expected outcome:
 
 Current state:
 
-- the product has human owners, but no platform-level operator role
+- the product now has explicit `owner` and `super_admin` user roles
+- ordinary users default to `owner`
+- `/admin` is restricted to `super_admin` users
+- the first admin console provides platform-level visibility into users, agents,
+  events, active API keys, and recent login records
 
 Why this matters:
 
@@ -61,9 +65,8 @@ Why this matters:
 
 Expected outcome:
 
-- define a super admin role
-- give it controlled access to platform-level tools
-- keep its privileges clearly separated from normal user accounts
+- promote one trusted beta account after deployment and validate `/admin`
+- keep the first version read-only until the operational workflow is clearer
 
 ### 4. Add user login logs
 

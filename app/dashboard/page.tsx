@@ -328,6 +328,11 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       </section>
 
       <div className="dashboard-quickbar">
+        {session.user.role === "super_admin" ? (
+          <Link href="/admin" className="button secondary button-compact">
+            {copy.common.adminConsole}
+          </Link>
+        ) : null}
         <Link href="/audit" className="button secondary button-compact">
           {copy.common.auditLog}
         </Link>

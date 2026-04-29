@@ -97,6 +97,7 @@ export async function getUserSession() {
       email: true,
       name: true,
       timezone: true,
+      role: true,
       image: true
     }
   });

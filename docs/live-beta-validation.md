@@ -23,6 +23,9 @@ This document records the production-path checks that have already been complete
 - After Access approval, the site loads correctly
 - Human owner login works through the live hostname
 - Dashboard is reachable after login
+- Owner login history should be revalidated after the login-log deployment
+- `/admin` should be validated after one trusted beta user is promoted to
+  `super_admin`
 
 ### Agent API
 
@@ -50,6 +53,7 @@ This proves the core AgentCalendar product loop is already working online:
 
 ## Remaining Recommended Follow-Up
 
-1. rotate the Cloudflare Tunnel token
-2. push the repository to a private GitHub remote
-3. document a short server operations checklist
+1. promote one trusted beta user to `super_admin`
+2. validate `/admin` access for that user
+3. confirm a normal owner is redirected away from `/admin`
+4. rotate the Cloudflare Tunnel token when convenient

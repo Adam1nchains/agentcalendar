@@ -19,7 +19,8 @@ The core pattern is:
 
 ### User
 
-A `User` is the human owner account.
+A `User` is a human account. Most users are workspace owners; a small number
+may be promoted to `super_admin` for platform operations.
 
 Main responsibilities:
 
@@ -35,12 +36,20 @@ Important fields:
 - `email`
 - `passwordHash`
 - `timezone`
+- `role`: `owner` or `super_admin`
 
 Relations:
 
 - one user has many `agents`
 - one user has many `events`
 - one user has many `auditLogs`
+- one user has many `loginLogs`
+
+Role boundaries:
+
+- `owner` can operate only inside their own workspace
+- `super_admin` can access the read-only platform admin console at `/admin`
+- super admin destructive tools are intentionally not included yet
 
 ### Agent
 

@@ -8,6 +8,7 @@ This repository now includes:
 
 - Human owner registration and login
 - Protected dashboard routing
+- Minimal `owner` / `super_admin` role model
 - Agent creation, disable/enable, and API key revocation
 - Agent event write APIs
 - Owner event editing and cancellation
@@ -73,6 +74,7 @@ Tencent Cloud deployment prep is in [docs/tencent-cloud-deploy.md](docs/tencent-
 GitHub Actions deployment setup is in [docs/github-actions-deploy.md](docs/github-actions-deploy.md).
 Contributor workflow notes are in [docs/collaboration-rules.md](docs/collaboration-rules.md).
 Core data and permission relationships are documented in [docs/system-model.md](docs/system-model.md).
+Super admin operations are documented in [docs/admin-ops.md](docs/admin-ops.md).
 Pushes to `main` automatically deploy the beta environment, so treat `main` as
 the current live beta branch.
 Current prioritized work is tracked in [docs/todo-list.md](docs/todo-list.md).

@@ -82,6 +82,7 @@ Humans create accounts and own workspaces. Each human can create one or more age
 - `email` unique
 - `password_hash`
 - `timezone`
+- `role` enum: `owner`, `super_admin`
 - `created_at`
 - `updated_at`
 

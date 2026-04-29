@@ -1428,6 +1428,79 @@ main {
   line-height: 1.45;
 }
 
+.admin-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-metric-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.admin-metric-card span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-metric-card strong {
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.admin-record-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-record-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.admin-record-row:first-child {
+  border-top: 0;
+}
+
+.admin-record-row p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.admin-record-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: 520px;
+}
+
+.admin-record-stats span {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 1100px) {
   .hero-split,
   .dashboard-layout,
@@ -1491,6 +1564,10 @@ main {
 
   .preview-layout {
     grid-template-columns: 1fr;
+  }
+
+  .admin-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .onboarding-steps {
@@ -1575,9 +1652,18 @@ main {
   }
 
   .preview-grid,
+  .admin-metric-grid,
   .onboarding-steps,
   .preview-weekdays {
     grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .admin-record-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-record-stats {
+    justify-content: flex-start;
   }
 
   .preview-cell {

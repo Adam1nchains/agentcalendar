@@ -266,14 +266,17 @@ Recommended outcome:
 
 Current state:
 
-- every signed-in user is an owner
-- there is no platform-level operator role
+- users now have explicit `owner` and `super_admin` roles
+- ordinary users default to `owner`
+- `/admin` is restricted to `super_admin`
+- the first admin console is read-only and shows platform totals, recent users,
+  and recent login records
 
 Recommended outcome:
 
-- define a super admin role
-- separate platform operations from owner-level calendar operations
-- keep the first version small and auditable
+- promote one trusted beta account after deployment
+- validate that non-admin owners cannot access `/admin`
+- add mutation tools later only when the admin workflow is clear
 
 ### 13. Improve API usage visibility
 

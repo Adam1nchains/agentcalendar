@@ -58,6 +58,9 @@ For your case, Cloudflare Access is the preferred path.
 - agent keys can be revoked
 - public registration can be disabled
 - login and agent API rate limiting
+- login success/failure history is recorded
+- `owner` and `super_admin` roles are separated
+- super admin visibility is read-only in the first version
 
 ## Still Not Enough For Public Launch
 
@@ -104,6 +107,8 @@ The project has now reached this state:
 - public registration is closed
 - beta users are pre-issued manually
 - agent-facing HTTP API has been verified on the live hostname
+- owner login history is available on the audit page
+- a minimal super admin console exists for platform-level visibility
 
 That is a reasonable closed-beta posture.
 
