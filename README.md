@@ -12,6 +12,7 @@ This repository now includes:
 - Agent event write APIs
 - Owner event editing and cancellation
 - Audit log page
+- User login success/failure history on the audit page
 - Graphical monthly calendar dashboard with month switching and agent filtering
 - Portable PostgreSQL setup through Docker Compose
 - Closed beta deployment with Cloudflare Access for human web traffic

@@ -202,10 +202,18 @@ const dictionaries = {
         "Review the latest owner and agent actions across events, keys, and agent controls.",
       backToDashboard: "Back to dashboard",
       recentActions: "Recent actions",
+      recentLogins: "Recent logins",
       target: "target",
       openTarget: "open target",
       noPayload: "no payload",
-      noRecords: "No audit records yet."
+      noRecords: "No audit records yet.",
+      loginSuccess: "Success",
+      loginFailure: "Failure",
+      loginReason: "Reason",
+      ipAddress: "IP",
+      userAgent: "User agent",
+      noLoginRecords: "No login records yet.",
+      unknown: "unknown"
     },
     eventDetail: {
       eyebrow: "Event detail",
@@ -437,10 +445,18 @@ const dictionaries = {
       lede: "查看最近的人类主人与 agent 在事件、key 与控制行为上的动作记录。",
       backToDashboard: "返回 Dashboard",
       recentActions: "最近动作",
+      recentLogins: "最近登录记录",
       target: "目标",
       openTarget: "打开目标",
       noPayload: "无负载",
-      noRecords: "还没有审计记录。"
+      noRecords: "还没有审计记录。",
+      loginSuccess: "成功",
+      loginFailure: "失败",
+      loginReason: "原因",
+      ipAddress: "IP",
+      userAgent: "User-Agent",
+      noLoginRecords: "还没有登录记录。",
+      unknown: "未知"
     },
     eventDetail: {
       eyebrow: "事件详情",

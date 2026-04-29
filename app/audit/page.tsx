@@ -51,6 +51,18 @@ export default async function AuditPage() {
       }
     }
   });
+  const loginLogs = await prisma.loginLog.findMany({
+    where: {
+      OR: [
+        { userId: session.user.id },
+        { email: session.user.email.toLowerCase() }
+      ]
+    },
+    orderBy: {
+      createdAt: "desc"
+    },
+    take: 20
+  });
 
   return (
     <main className="detail-shell">
@@ -109,6 +121,47 @@ export default async function AuditPage() {
             </div>
           ) : (
             <p className="empty-state">{copy.audit.noRecords}</p>
+          )}
+        </article>
+
+        <article className="panel">
+          <h2>{copy.audit.recentLogins}</h2>
+          {loginLogs.length ? (
+            <div className="audit-stack">
+              {loginLogs.map((log) => (
+                <div key={log.id} className="audit-row">
+                  <div>
+                    <strong>
+                      {log.outcome === "success"
+                        ? copy.audit.loginSuccess
+                        : copy.audit.loginFailure}
+                    </strong>
+                    <p>{formatDateTime(log.createdAt, session.user.timezone, intlLocale)}</p>
+                    <p>
+                      {copy.audit.loginReason}: {log.reason ?? copy.audit.unknown}
+                    </p>
+                  </div>
+                  <div className="audit-payload">
+                    <dl className="login-log-meta">
+                      <div>
+                        <dt>{copy.login.email}</dt>
+                        <dd>{log.email}</dd>
+                      </div>
+                      <div>
+                        <dt>{copy.audit.ipAddress}</dt>
+                        <dd>{log.ipAddress ?? copy.audit.unknown}</dd>
+                      </div>
+                      <div>
+                        <dt>{copy.audit.userAgent}</dt>
+                        <dd>{log.userAgent ?? copy.audit.unknown}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="empty-state">{copy.audit.noLoginRecords}</p>
           )}
         </article>
       </section>

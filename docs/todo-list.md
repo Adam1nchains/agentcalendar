@@ -70,7 +70,9 @@ Expected outcome:
 Current state:
 
 - there is audit logging for product actions
-- but there is no dedicated login history for user access events
+- login success and failure are now written to a dedicated `LoginLog` table
+- the audit page shows the signed-in owner's recent login history by user ID or
+  matching email address
 
 Why this matters:
 
@@ -79,9 +81,8 @@ Why this matters:
 
 Expected outcome:
 
-- record successful logins
-- record failed login attempts where appropriate
-- expose a minimal admin-readable or user-readable login history
+- validate the login history after beta deployment
+- later expose broader platform-wide login review through the super admin model
 
 ### 5. Improve registration and account security controls
 

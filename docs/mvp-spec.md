@@ -139,6 +139,17 @@ Humans create accounts and own workspaces. Each human can create one or more age
 - `payload_json`
 - `created_at`
 
+### login_logs
+
+- `id`
+- `user_id` nullable foreign key
+- `email`
+- `outcome` enum: `success`, `failure`
+- `reason` nullable
+- `ip_address` nullable
+- `user_agent` nullable
+- `created_at`
+
 ## Event Rules
 
 - Events must have `start_at < end_at`.

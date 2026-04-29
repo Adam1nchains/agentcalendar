@@ -196,6 +196,28 @@ Current audit actions include:
 - `rotate_key`
 - `revoke_key`
 
+## Login Logs
+
+`LoginLog` records owner authentication attempts separately from product action
+audit logs.
+
+Fields:
+
+- `userId` when the attempted email maps to a known user
+- `email` as submitted during login
+- `outcome`: `success` or `failure`
+- `reason`, such as `credentials`, `invalid_password`, or
+  `unknown_or_passwordless_user`
+- `ipAddress`
+- `userAgent`
+- `createdAt`
+
+Current visibility:
+
+- signed-in owners can see recent login records for their own user ID or email
+- platform-wide login review is intentionally deferred until the super admin
+  model exists
+
 ## Ownership Model
 
 The ownership model is intentionally simple:

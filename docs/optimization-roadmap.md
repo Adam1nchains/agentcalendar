@@ -254,13 +254,13 @@ Suggested split:
 Current state:
 
 - product actions are audited
-- login success and failure are not tracked as first-class security events
+- login success and failure are now tracked in a dedicated `LoginLog` table
+- the owner-facing audit page shows recent login history for the signed-in user
 
 Recommended outcome:
 
-- record successful logins
-- record failed login attempts where appropriate
-- include timestamp, email, IP, user agent, and result
+- validate live logging after the beta deployment
+- add super-admin-level login review before opening broader registration
 
 ### 12. Add a super admin model
 

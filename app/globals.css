@@ -1402,6 +1402,32 @@ main {
   min-width: 0;
 }
 
+.login-log-meta {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.login-log-meta div {
+  display: grid;
+  gap: 4px;
+}
+
+.login-log-meta dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-log-meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
 @media (max-width: 1100px) {
   .hero-split,
   .dashboard-layout,
