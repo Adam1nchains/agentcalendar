@@ -17,6 +17,7 @@ This repository now includes:
 - Closed beta deployment with Cloudflare Access for human web traffic
 - Separate agent API hostname for external agent HTTP access
 - Public agent quickstart endpoint and dashboard copy handoff
+- First-use dashboard checklist for connecting an agent end to end
 
 ## Current Deployment Status
 

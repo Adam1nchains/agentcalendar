@@ -10,6 +10,7 @@ import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
 import { RevokeKeyButton } from "@/components/dashboard/revoke-key-button";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
 import { AgentQuickstartCard } from "@/components/dashboard/agent-quickstart-card";
+import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
 import {
@@ -164,7 +165,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     ...(selectedAgentIds.length ? { agentId: { in: selectedAgentIds } } : {})
   };
 
-  const [agents, calendarEvents, upcomingEvents, recentChanges, closedEvents] =
+  const [
+    agents,
+    calendarEvents,
+    upcomingEvents,
+    recentChanges,
+    closedEvents,
+    agentEventCount
+  ] =
     await Promise.all([
       prisma.agent.findMany({
         where: {
@@ -283,10 +291,19 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             }
           }
         }
+      }),
+      prisma.event.count({
+        where: {
+          userId: session.user.id,
+          deletedAt: null,
+          source: "agent"
+        }
       })
     ]);
 
   const selectedAgents = agents.filter((agent) => selectedAgentIds.includes(agent.id));
+  const hasActiveApiKey = agents.some((agent) => agent.apiKeys.length > 0);
+  const firstAgentName = agents[0]?.name;
 
   return (
     <main className="dashboard-shell dashboard-stage">
@@ -527,6 +544,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         </aside>
 
         <div className="dashboard-main">
+          <AgentOnboardingGuide
+            locale={locale}
+            hasAgents={agents.length > 0}
+            hasActiveApiKey={hasActiveApiKey}
+            hasAgentEvents={agentEventCount > 0}
+            firstAgentName={firstAgentName}
+            defaultTimezone={session.user.timezone}
+          />
           <CalendarOps
             days={days.map((day) => ({
               date: day.date.toISOString(),

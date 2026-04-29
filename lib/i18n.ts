@@ -130,6 +130,18 @@ const dictionaries = {
         "Give an agent the public quick start URL plus an API key so it can create, update, and verify calendar events over HTTP.",
       copyQuickstartUrl: "Copy docs URL",
       copySetupPrompt: "Copy setup prompt",
+      onboardingEyebrow: "First agent setup",
+      onboardingTitle: "Connect an agent in four steps",
+      onboardingBody:
+        "Follow this checklist once. After an agent writes its first event, the calendar becomes the owner-facing control surface.",
+      onboardingCompleteTitle: "Agent connection verified",
+      onboardingCompleteBody:
+        "This workspace already has an agent, an active key, and at least one agent-written event on the calendar.",
+      onboardingStepCreateAgent: "Create an agent identity",
+      onboardingStepCreateKey: "Create an API key for that agent",
+      onboardingStepGivePrompt: "Give the setup prompt and key to the agent",
+      onboardingStepVerifyCalendar: "Verify the agent-created event in the calendar",
+      onboardingProgress: (done: number, total: number) => `${done}/${total} complete`,
       reenabled:
         "Agent re-enabled. Create a fresh API key before reconnecting the runtime.",
       noActiveKeys: "No active API keys.",
@@ -361,6 +373,18 @@ const dictionaries = {
         "把公开 quick start URL 和 API key 交给 agent，它就可以通过 HTTP API 创建、更新并验证日程。",
       copyQuickstartUrl: "复制文档 URL",
       copySetupPrompt: "复制接入提示词",
+      onboardingEyebrow: "首次接入",
+      onboardingTitle: "用四步接入一个 agent",
+      onboardingBody:
+        "第一次按这个清单走完即可。agent 写入第一条日程后，日历就会成为主人侧的监控界面。",
+      onboardingCompleteTitle: "Agent 连接已验证",
+      onboardingCompleteBody:
+        "这个 workspace 已经有 agent、有效 API key，并且日历里已经出现 agent 写入的日程。",
+      onboardingStepCreateAgent: "创建 agent 身份",
+      onboardingStepCreateKey: "为这个 agent 创建 API key",
+      onboardingStepGivePrompt: "把接入提示词和 key 交给 agent",
+      onboardingStepVerifyCalendar: "在日历中确认 agent 创建的日程",
+      onboardingProgress: (done: number, total: number) => `已完成 ${done}/${total}`,
       reenabled: "Agent 已重新启用。请先创建新的 API key，再重新连接运行时。",
       noActiveKeys: "当前没有有效 API key。",
       issueFreshKey: "请先创建新的 API key，再恢复这个 runtime。",

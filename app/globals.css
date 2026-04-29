@@ -806,6 +806,90 @@ main {
   gap: 8px;
 }
 
+.onboarding-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(360px, 1.35fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border-color: rgba(37, 99, 235, 0.14);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.onboarding-panel.is-complete {
+  border-color: rgba(22, 163, 74, 0.16);
+  background: linear-gradient(135deg, #ffffff 0%, #f7fef9 100%);
+}
+
+.onboarding-copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.08;
+}
+
+.onboarding-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.onboarding-steps li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 104px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.onboarding-steps li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.onboarding-steps li.is-complete {
+  border-color: rgba(37, 99, 235, 0.18);
+  background: var(--accent-soft);
+}
+
+.onboarding-steps li.is-complete span {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.onboarding-steps p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.onboarding-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
 .status-row {
   display: flex;
   gap: 14px;
@@ -1334,6 +1418,14 @@ main {
     padding-right: 0;
   }
 
+  .onboarding-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-actions {
+    justify-items: start;
+  }
+
   .calendar-caption {
     max-width: none;
     text-align: left;
@@ -1373,6 +1465,10 @@ main {
 
   .preview-layout {
     grid-template-columns: 1fr;
+  }
+
+  .onboarding-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .calendar-header-side {
@@ -1453,6 +1549,7 @@ main {
   }
 
   .preview-grid,
+  .onboarding-steps,
   .preview-weekdays {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }

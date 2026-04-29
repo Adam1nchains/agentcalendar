@@ -120,15 +120,17 @@ Acceptance check:
 Current state:
 
 - the system works end to end
-- but the owner must infer the right setup sequence
-
-Recommended outcome:
-
-- show the sequence:
+- the owner dashboard now includes a first-use checklist with the sequence:
   1. create agent
   2. create API key
   3. give API docs and key to the agent
   4. verify the agent-created event on the calendar
+- the checklist also shows a copy action for the agent setup prompt
+
+Recommended outcome:
+
+- test the checklist with real first-time owners
+- keep reducing manual explanation around agent handoff
 
 ## Phase 3: Product UI
 

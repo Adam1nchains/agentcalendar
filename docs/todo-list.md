@@ -30,7 +30,9 @@ Expected outcome:
 Current state:
 
 - the system works end to end
-- but a first-time owner still has to infer the correct setup sequence
+- the dashboard now shows a four-step first-use checklist above the calendar
+- the checklist tracks whether the owner has created an agent, created an
+  active API key, copied the setup prompt, and received an agent-created event
 
 Why this matters:
 
@@ -39,11 +41,8 @@ Why this matters:
 
 Expected outcome:
 
-- make it obvious that the sequence is:
-  1. create agent
-  2. create API key
-  3. give API docs/key to agent
-  4. verify events in calendar
+- validate the checklist with real beta users and agents such as OpenClaw
+- add more direct contextual actions only if testers still get stuck
 
 ## P0: Control and Safety
 
