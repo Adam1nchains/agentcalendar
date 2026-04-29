@@ -27,7 +27,7 @@ Use one Linux server with:
 - Docker Engine
 - Docker Compose
 - AgentCalendar app container
-- PostgreSQL container
+- PostgreSQL container bound to localhost only
 - Reverse proxy container later if needed
 
 For the first deployment, a single-machine Docker Compose setup is enough.
@@ -243,6 +243,20 @@ Restore example:
 ```bash
 cat agentcalendar-backup.sql | docker compose exec -T db psql -U agentcalendar agentcalendar
 ```
+
+## Database Port Rule
+
+PostgreSQL should not be exposed directly to the public internet.
+
+The current Docker Compose configuration binds the database port to localhost:
+
+```yaml
+127.0.0.1:5432:5432
+```
+
+This keeps local server maintenance possible while preventing normal external
+connections to the database port. The app container still connects to
+PostgreSQL through Docker's internal service name, `db`.
 
 ## First Real Deployment Checklist
 

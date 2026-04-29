@@ -9,6 +9,7 @@ import { CreateApiKeyForm } from "@/components/dashboard/create-api-key-form";
 import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
 import { RevokeKeyButton } from "@/components/dashboard/revoke-key-button";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
+import { AgentQuickstartCard } from "@/components/dashboard/agent-quickstart-card";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
 import {
@@ -427,7 +428,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             )}
           </article>
 
-          <article className="panel panel-rail">
+          <article className="panel panel-rail access-panel">
             <div className="panel-heading">
               <div>
                 <p className="eyebrow subtle">{copy.dashboard.accessControl}</p>
@@ -435,6 +436,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               </div>
               <span className="session-chip">{copy.dashboard.configured(agents.length)}</span>
             </div>
+            <AgentQuickstartCard
+              locale={locale}
+              defaultTimezone={session.user.timezone}
+            />
             {agents.length ? (
               <div className="agent-stack rail-agent-stack">
                 {agents.map((agent) => (
@@ -501,6 +506,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                           locale={locale}
                           agentId={agent.id}
                           agentName={agent.name}
+                          defaultTimezone={session.user.timezone}
                           initialName={
                             agent.apiKeys.length === 0
                               ? copy.dashboard.recoveryIntegrationKey

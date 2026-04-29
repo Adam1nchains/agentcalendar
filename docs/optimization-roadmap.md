@@ -1,0 +1,340 @@
+# Optimization Roadmap
+
+This document records the next optimization pass after the closed beta MVP
+became functional. It focuses on product order, core capability, visual quality,
+and collaboration safety.
+
+The goal is not to rewrite the product. The goal is to improve the parts that
+will matter most as more beta users, agents, and collaborators enter the
+project.
+
+## Current Assessment
+
+AgentCalendar is already a working MVP:
+
+- human owners can sign in and manage agents
+- owners can create, edit, and delete calendar events
+- agents can create, update, cancel, list, and upsert events through HTTP API
+- agent-created events are visible to the owning human account
+- the beta site is deployed through GitHub Actions
+- the human site and agent API are separated by hostname
+
+The backend boundaries are clearer than the frontend boundaries. The most
+important next step is to keep the codebase from turning into a single large
+dashboard file and a single large stylesheet.
+
+## Guiding Principles
+
+- Preserve the working beta behavior.
+- Prefer small, reviewable changes.
+- Improve the high-frequency user surfaces first.
+- Do not add broad new product scope until the current core flows feel clean.
+- Treat merges to `main` as deployable changes.
+
+## Phase 1: Safety and Collaboration Hygiene
+
+### 1. Review database port exposure
+
+Current state:
+
+- Docker Compose binds PostgreSQL to `127.0.0.1:5432`.
+
+Why this matters:
+
+- the app and database can communicate through Docker's internal network
+- exposing the database port publicly is unnecessary for normal beta operation
+- if the cloud firewall is misconfigured, this becomes avoidable risk
+
+Recommended outcome:
+
+- keep PostgreSQL bound to `127.0.0.1:5432` or remove the exposed port entirely
+- document how to connect locally for maintenance if needed
+
+### 2. Keep collaboration documents visible
+
+Current state:
+
+- collaboration rules exist
+- system model exists
+- prioritized TODO list exists
+
+Why this matters:
+
+- new contributors need a map before editing
+- otherwise they will push logic into the nearest large file
+
+Recommended outcome:
+
+- keep `README.md`, `docs/collaboration-rules.md`, `docs/system-model.md`,
+  and this roadmap current
+- add architecture notes when large files are split
+
+### 3. Clean local workspace boundaries
+
+Current state:
+
+- the local workspace contains unrelated untracked files outside the tracked
+  AgentCalendar project files
+
+Why this matters:
+
+- this does not affect the deployed app
+- but it can confuse local development and future commits
+
+Recommended outcome:
+
+- keep non-project files outside the project root where practical
+- update `.gitignore` only for repeatable project-generated artifacts
+
+## Phase 2: Agent Enablement
+
+### 4. Make the agent quick start directly reachable
+
+Current state:
+
+- the HTTP API quick start exists in `docs/agent-api-quickstart.md`
+- the machine-readable interface exists in `docs/agent-interface.json`
+- the live API hostname exposes `GET /api/agent/quickstart`
+- the dashboard has copy actions for the docs URL and setup prompt
+
+Why this matters:
+
+- this is central to the product promise
+- owners should be able to tell an AI agent: read this URL, use this API key,
+  and manage my calendar
+
+Recommended outcome:
+
+- continue refining the handoff so the generated API key, docs, and setup
+  prompt feel like one obvious flow
+- add a copyable curl example using `https://api.agentcalendar.net` if users
+  still need lower-level debugging help
+
+Acceptance check:
+
+- a user can create an agent, create an API key, copy one setup prompt, and hand
+  it to an external agent without extra explanation
+
+### 5. Improve first-use agent onboarding
+
+Current state:
+
+- the system works end to end
+- but the owner must infer the right setup sequence
+
+Recommended outcome:
+
+- show the sequence:
+  1. create agent
+  2. create API key
+  3. give API docs and key to the agent
+  4. verify the agent-created event on the calendar
+
+## Phase 3: Product UI
+
+### 6. Redesign the left management rail
+
+Current state:
+
+- the left rail is functional
+- agent status, key rows, action buttons, and metadata still feel visually dense
+- this area is the most obvious remaining rough edge
+
+Recommended outcome:
+
+- make agent cards flatter and more regular
+- align action button sizes
+- present API keys as compact rows with consistent metadata
+- make destructive actions visually clear but not visually noisy
+- keep create-key actions close to the relevant agent
+
+Acceptance check:
+
+- one agent and five agents both remain readable
+- button sizes are consistent
+- the owner can find create, disable, revoke, and copy actions quickly
+
+### 7. Refine the calendar pane
+
+Current state:
+
+- the calendar is usable
+- it already carries the main product idea better than a table
+- but it still looks closer to a prototype than a polished calendar product
+
+Recommended outcome:
+
+- improve day cell density and spacing
+- make event chips easier to scan
+- improve the visual treatment of today, inactive days, and empty days
+- keep the create/edit modal lightweight
+- support many events in one day without visual clutter
+
+Acceptance check:
+
+- the calendar remains readable at a glance
+- click and double-click behavior is obvious enough without heavy instruction
+- the main field feels like the product center, not just a data output area
+
+## Phase 4: Frontend Structure
+
+### 8. Split the dashboard server component
+
+Current state:
+
+- `app/dashboard/page.tsx` contains data loading, layout, sidebar rendering,
+  calendar preparation, agent controls, and activity panels
+
+Why this matters:
+
+- the file is workable for one developer
+- it becomes fragile with multiple contributors
+
+Recommended outcome:
+
+- extract dashboard data loading helpers
+- extract header, sidebar, access-control panel, activity panel, and calendar
+  section components
+- keep the page file as an orchestration layer
+
+Suggested split:
+
+- `components/dashboard/dashboard-header.tsx`
+- `components/dashboard/dashboard-sidebar.tsx`
+- `components/dashboard/agent-access-panel.tsx`
+- `components/dashboard/dashboard-activity-panels.tsx`
+- `lib/dashboard-data.ts`
+
+### 9. Split the calendar client component
+
+Current state:
+
+- `components/dashboard/calendar-ops.tsx` contains grid rendering, event
+  grouping, create modal, edit modal, submit handlers, and delete handling
+
+Recommended outcome:
+
+- split calendar display from event mutation UI
+- isolate modal and event form logic
+
+Suggested split:
+
+- `components/dashboard/calendar-grid.tsx`
+- `components/dashboard/calendar-cell.tsx`
+- `components/dashboard/calendar-event-modal.tsx`
+- `components/dashboard/calendar-event-form.tsx`
+- `components/dashboard/use-calendar-event-actions.ts`
+
+### 10. Split global CSS into focused files
+
+Current state:
+
+- `app/globals.css` contains app-wide tokens, layout, forms, dashboard, calendar,
+  modal, audit, and responsive styles
+
+Recommended outcome:
+
+- keep global tokens central
+- split large visual areas into focused CSS files or CSS modules
+
+Suggested split:
+
+- `app/styles/tokens.css`
+- `app/styles/base.css`
+- `app/styles/forms.css`
+- `app/styles/dashboard.css`
+- `app/styles/calendar.css`
+
+## Phase 5: Control and Observability
+
+### 11. Add user login logs
+
+Current state:
+
+- product actions are audited
+- login success and failure are not tracked as first-class security events
+
+Recommended outcome:
+
+- record successful logins
+- record failed login attempts where appropriate
+- include timestamp, email, IP, user agent, and result
+
+### 12. Add a super admin model
+
+Current state:
+
+- every signed-in user is an owner
+- there is no platform-level operator role
+
+Recommended outcome:
+
+- define a super admin role
+- separate platform operations from owner-level calendar operations
+- keep the first version small and auditable
+
+### 13. Improve API usage visibility
+
+Current state:
+
+- API keys store `lastUsedAt`
+- audit logs record event mutations
+- there is no dedicated API request view
+
+Recommended outcome:
+
+- show recent API usage per agent/key
+- make failed integration debugging easier
+- consider request-level logging later if needed
+
+## Phase 6: Account Opening
+
+### 14. Keep closed beta for now
+
+Current state:
+
+- public registration is disabled
+- beta users are manually issued
+
+Recommended outcome:
+
+- keep this model while core onboarding and safety improve
+- do not open public registration before login logs, account recovery, and
+  stronger registration controls are designed
+
+### 15. Plan mature authentication later
+
+Current state:
+
+- credentials login works
+- NextAuth-compatible tables and routes exist for future OAuth direction
+
+Recommended outcome:
+
+- document that current production login is credentials-based
+- later evaluate Google sign-in, email verification, password reset, and abuse
+  controls
+
+## Recommended Execution Order
+
+1. Review and reduce database port exposure.
+2. Add dashboard-level agent quick start and setup prompt copy actions.
+3. Redesign the left management rail.
+4. Refine the calendar pane.
+5. Split the dashboard page into smaller components.
+6. Split the calendar client component.
+7. Split the large global stylesheet.
+8. Add login logs.
+9. Add a minimal super admin model.
+10. Improve API usage visibility.
+11. Revisit public registration.
+
+## Definition of Done for Each Optimization
+
+For every optimization:
+
+- the existing beta flow still works
+- `npm run build` passes
+- the change is small enough to review
+- user-facing changes are tested in the browser
+- any new behavior is reflected in `README.md` or `docs/` when relevant

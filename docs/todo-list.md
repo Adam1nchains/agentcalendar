@@ -10,7 +10,8 @@ Current state:
 
 - the HTTP API quick start exists
 - the machine-readable interface description exists
-- but the handoff path for real users is still indirect
+- the live API hostname exposes a public quickstart endpoint
+- the dashboard can copy the quickstart URL and setup prompt
 
 Why this matters:
 
@@ -20,9 +21,9 @@ Why this matters:
 
 Expected outcome:
 
-- expose the agent-facing quick start in a clearly reachable place
-- make the API handoff obvious from the human dashboard or agent management flow
-- reduce the amount of manual explanation needed before an agent can connect
+- continue reducing the amount of manual explanation needed before an agent can
+  connect
+- keep testing the flow with real agents such as OpenClaw
 
 ### 2. Improve agent onboarding flow for first use
 

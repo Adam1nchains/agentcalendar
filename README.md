@@ -16,6 +16,7 @@ This repository now includes:
 - Portable PostgreSQL setup through Docker Compose
 - Closed beta deployment with Cloudflare Access for human web traffic
 - Separate agent API hostname for external agent HTTP access
+- Public agent quickstart endpoint and dashboard copy handoff
 
 ## Current Deployment Status
 
@@ -42,6 +43,7 @@ The following production-path checks have already been validated:
 - Human owners can log in to the protected beta site
 - External agent HTTP calls can authenticate against the live API hostname
 - Agent-created events appear in the owner dashboard calendar
+- AI agents can read `https://api.agentcalendar.net/api/agent/quickstart`
 
 ## Offline Acceptance
 
@@ -72,6 +74,7 @@ Core data and permission relationships are documented in [docs/system-model.md](
 Pushes to `main` automatically deploy the beta environment, so treat `main` as
 the current live beta branch.
 Current prioritized work is tracked in [docs/todo-list.md](docs/todo-list.md).
+The next product and engineering optimization sequence is in [docs/optimization-roadmap.md](docs/optimization-roadmap.md).
 Migration preparation is in [docs/migration-readiness.md](docs/migration-readiness.md).
 Closed beta security guidance is in [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md).
 External agent API quickstart is in [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md).

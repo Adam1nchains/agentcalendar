@@ -2,12 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { buildAgentSetupPrompt } from "@/lib/agent-quickstart-shared";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
 type CreateApiKeyFormProps = {
   locale: Locale;
   agentId: string;
   agentName: string;
+  defaultTimezone: string;
   initialName?: string;
 };
 
@@ -21,13 +23,14 @@ export function CreateApiKeyForm({
   locale,
   agentId,
   agentName,
+  defaultTimezone,
   initialName = "Primary integration key"
 }: CreateApiKeyFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdKey, setCreatedKey] = useState<CreatedKey | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "done">("idle");
+  const [copyState, setCopyState] = useState<"idle" | "key" | "prompt">("idle");
   const copy = getDictionary(locale);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -68,16 +71,32 @@ export function CreateApiKeyForm({
     router.refresh();
   }
 
-  async function handleCopy() {
-    if (!createdKey) return;
-
+  async function copyText(value: string, nextState: "key" | "prompt") {
     try {
-      await navigator.clipboard.writeText(createdKey.value);
-      setCopyState("done");
+      await navigator.clipboard.writeText(value);
+      setCopyState(nextState);
       window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
       setError(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy it manually.");
     }
+  }
+
+  async function handleCopyKey() {
+    if (!createdKey) return;
+    await copyText(createdKey.value, "key");
+  }
+
+  async function handleCopySetupPrompt() {
+    if (!createdKey) return;
+
+    await copyText(
+      buildAgentSetupPrompt({
+        agentName,
+        apiKey: createdKey.value,
+        timezone: defaultTimezone
+      }),
+      "prompt"
+    );
   }
 
   return (
@@ -100,10 +119,13 @@ export function CreateApiKeyForm({
           <strong>{copy.dashboard.copyNow}</strong>
           <div className="key-reveal-row">
             <code>{createdKey.value}</code>
-            <button type="button" className="button secondary button-compact" onClick={handleCopy}>
-              {copyState === "done" ? copy.dashboard.copied : copy.dashboard.copyAction}
+            <button type="button" className="button secondary button-compact" onClick={handleCopyKey}>
+              {copyState === "key" ? copy.dashboard.copied : copy.dashboard.copyAction}
             </button>
           </div>
+          <button type="button" className="button primary button-block" onClick={handleCopySetupPrompt}>
+            {copyState === "prompt" ? copy.dashboard.copied : copy.dashboard.copyKeySetupPrompt}
+          </button>
           <p>{copy.dashboard.prefixStored(createdKey.keyPrefix)}</p>
           <p>{copy.dashboard.keyNextStep}</p>
         </div>

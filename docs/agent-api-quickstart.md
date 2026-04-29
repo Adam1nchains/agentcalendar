@@ -38,6 +38,17 @@ Do not use:
 
 for remote live agent work.
 
+## Public Quickstart URL
+
+External agents can read the live quickstart directly at:
+
+```text
+https://api.agentcalendar.net/api/agent/quickstart
+```
+
+This endpoint is intentionally public. It contains instructions only and does
+not expose any owner data or API keys.
+
 ## Authentication
 
 You must receive an API key from the human owner.
@@ -209,4 +220,4 @@ portable integration method.
 
 If your caller can consume JSON interface metadata, use:
 
-- [docs/agent-interface.json](/Users/fengjiahao/Documents/New%20project/docs/agent-interface.json)
+- `docs/agent-interface.json` inside the repository

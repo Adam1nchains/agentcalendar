@@ -124,6 +124,12 @@ const dictionaries = {
       accessControl: "Access control",
       agents: "Agents",
       configured: (count: number) => `${count} configured`,
+      agentQuickstartEyebrow: "Agent handoff",
+      agentQuickstartTitle: "Quick start for AI agents",
+      agentQuickstartBody:
+        "Give an agent the public quick start URL plus an API key so it can create, update, and verify calendar events over HTTP.",
+      copyQuickstartUrl: "Copy docs URL",
+      copySetupPrompt: "Copy setup prompt",
       reenabled:
         "Agent re-enabled. Create a fresh API key before reconnecting the runtime.",
       noActiveKeys: "No active API keys.",
@@ -164,6 +170,7 @@ const dictionaries = {
       prefixStored: (prefix: string) => `Prefix stored in database: ${prefix}`,
       keyNextStep:
         "Next step: update the agent runtime with this new key, then revoke any older keys still in circulation.",
+      copyKeySetupPrompt: "Copy prompt with key",
       issueApiKey: "Create API key",
       issuing: "Creating...",
       issueApiKeyError: "Unable to create API key.",
@@ -348,6 +355,12 @@ const dictionaries = {
       accessControl: "访问控制",
       agents: "Agents",
       configured: (count: number) => `${count} 个已配置`,
+      agentQuickstartEyebrow: "Agent 接入",
+      agentQuickstartTitle: "给 AI agent 的 Quick Start",
+      agentQuickstartBody:
+        "把公开 quick start URL 和 API key 交给 agent，它就可以通过 HTTP API 创建、更新并验证日程。",
+      copyQuickstartUrl: "复制文档 URL",
+      copySetupPrompt: "复制接入提示词",
       reenabled: "Agent 已重新启用。请先创建新的 API key，再重新连接运行时。",
       noActiveKeys: "当前没有有效 API key。",
       issueFreshKey: "请先创建新的 API key，再恢复这个 runtime。",
@@ -381,6 +394,7 @@ const dictionaries = {
       copied: "已复制",
       prefixStored: (prefix: string) => `数据库中保存的前缀：${prefix}`,
       keyNextStep: "下一步：把这把新 key 更新到 agent runtime，然后撤销仍在流通的旧 key。",
+      copyKeySetupPrompt: "复制带 key 的提示词",
       issueApiKey: "创建 API key",
       issuing: "创建中...",
       issueApiKeyError: "暂时无法创建 API key。",
