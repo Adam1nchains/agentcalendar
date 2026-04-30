@@ -269,6 +269,7 @@ This keeps ops simple and fits the server constraints.
 ## Security Baseline
 
 - Hash passwords with Argon2 or bcrypt
+- Enforce the shared password policy in `lib/password-policy.json`
 - Hash API keys before storage
 - Rate limit auth and agent API endpoints
 - CSRF protection for session-backed human endpoints

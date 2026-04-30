@@ -337,6 +337,7 @@ The current beta deliberately keeps the system narrow:
 - no approval workflow yet
 - no public registration by default
 - no SDK as the primary agent integration layer yet
+- owner passwords must satisfy the shared policy in `lib/password-policy.json`
 
 This narrow scope is intentional. It keeps the permission model understandable
 and keeps the beta stable enough for real testing.

@@ -1,6 +1,7 @@
 const { PrismaClient } = require("@prisma/client");
 const argon2 = require("argon2");
 const { randomBytes } = require("crypto");
+const passwordPolicy = require("../lib/password-policy.json");
 
 const prisma = new PrismaClient();
 const TIMEZONE = process.env.BETA_USER_TIMEZONE || "Asia/Singapore";
@@ -11,7 +12,8 @@ function randomToken(size = 6) {
 }
 
 function randomPassword() {
-  return `Ac!${randomToken(6)}${randomToken(6)}9Z`;
+  const randomSize = Math.max(12, Math.ceil(passwordPolicy.minLength / 2));
+  return `Ac!${randomToken(randomSize)}9Z`;
 }
 
 async function main() {

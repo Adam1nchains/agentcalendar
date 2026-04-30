@@ -4,10 +4,14 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
 import { getLoginRateLimitConfig, isPublicRegistrationEnabled } from "@/lib/config";
 import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
+import {
+  passwordPolicySummary,
+  validatePasswordPolicy
+} from "@/lib/password-policy";
 
 const registerSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
-  password: z.string().min(12).max(128),
+  password: z.string().min(1).max(256),
   timezone: z.string().min(1).max(100)
 });
 
@@ -44,6 +48,24 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Please provide a valid email, password, and timezone." },
+      {
+        status: 400,
+        headers: rateLimitHeaders(rateLimit)
+      }
+    );
+  }
+
+  const passwordPolicy = validatePasswordPolicy(
+    parsed.data.password,
+    parsed.data.email
+  );
+
+  if (!passwordPolicy.ok) {
+    return NextResponse.json(
+      {
+        error: `Password does not meet the policy: ${passwordPolicySummary()}`,
+        violations: passwordPolicy.violations
+      },
       {
         status: 400,
         headers: rateLimitHeaders(rateLimit)

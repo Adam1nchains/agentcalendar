@@ -42,6 +42,7 @@ For your case, Cloudflare Access is the preferred path.
 - issue only a small number of test accounts
 - rotate or delete beta accounts after the test phase
 - do not put plaintext passwords into the repository
+- manually issued passwords must satisfy `lib/password-policy.json`
 
 ## Required Environment Rules
 
@@ -61,6 +62,7 @@ For your case, Cloudflare Access is the preferred path.
 - login success/failure history is recorded
 - `owner` and `super_admin` roles are separated
 - super admin visibility is read-only in the first version
+- registration enforces the shared password policy
 
 ## Still Not Enough For Public Launch
 

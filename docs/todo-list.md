@@ -93,8 +93,9 @@ Current state:
 
 - the project is still in closed beta
 - public registration is intentionally disabled
-- the current auth flow is functional but not yet mature enough for broader
-  opening
+- password policy is centralized in `lib/password-policy.json`
+- the registration API enforces the shared password policy
+- the closed-beta user generator reads the same policy
 
 Why this matters:
 
@@ -103,9 +104,10 @@ Why this matters:
 
 Expected outcome:
 
-- improve password/account controls
-- design safer registration gating
-- plan email verification, reset flows, and stronger operational controls
+- keep public registration closed for now
+- add email verification, password reset, and abuse controls before opening
+  self-service signup
+- keep account security rules current in `docs/account-security.md`
 
 ## P1: Product UI
 

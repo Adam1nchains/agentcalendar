@@ -93,7 +93,9 @@ const dictionaries = {
       password: "Password",
       timezone: "Workspace timezone",
       emailPlaceholder: "owner@agentcalendar.net",
-      passwordPlaceholder: "Use 12+ characters",
+      passwordPlaceholder: "Use 14+ characters",
+      passwordHelp:
+        "Use 14+ characters with uppercase, lowercase, number, and symbol. Do not include your email name.",
       submit: "Create account",
       submitLoading: "Creating account...",
       note:
@@ -373,7 +375,9 @@ const dictionaries = {
       password: "密码",
       timezone: "Workspace 时区",
       emailPlaceholder: "owner@agentcalendar.net",
-      passwordPlaceholder: "请使用 12 位以上字符",
+      passwordPlaceholder: "请使用 14 位以上字符",
+      passwordHelp:
+        "请使用 14 位以上字符，并包含大小写字母、数字和符号。不要包含邮箱名前缀。",
       submit: "创建账户",
       submitLoading: "正在创建账户...",
       note: "第一阶段先提供密码账户，后续可在此模型上增加 Google 一键登录。",

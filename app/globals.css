@@ -323,6 +323,13 @@ main {
   font-weight: 700;
 }
 
+.field-help {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
 .auth-form input,
 .stack-form input,
 .stack-form textarea,

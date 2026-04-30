@@ -73,9 +73,10 @@ export function RegisterForm({ locale }: RegisterFormProps) {
             name="password"
             placeholder={copy.register.passwordPlaceholder}
             autoComplete="new-password"
-            minLength={12}
+            minLength={14}
             required
           />
+          <span className="field-help">{copy.register.passwordHelp}</span>
         </label>
         <label>
           {copy.register.timezone}

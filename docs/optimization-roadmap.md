@@ -313,12 +313,15 @@ Current state:
 
 - credentials login works
 - NextAuth-compatible tables and routes exist for future OAuth direction
+- password rules are centralized in `lib/password-policy.json`
+- the registration API and closed-beta account generator use the shared policy
 
 Recommended outcome:
 
 - document that current production login is credentials-based
-- later evaluate Google sign-in, email verification, password reset, and abuse
-  controls
+- keep public registration closed until email verification, password reset, and
+  abuse controls are designed
+- later evaluate Google sign-in once the credentials flow is operationally safe
 
 ## Recommended Execution Order
 

@@ -8,6 +8,7 @@ This repository now includes:
 
 - Human owner registration and login
 - Protected dashboard routing
+- Shared password policy for owner account creation
 - Minimal `owner` / `super_admin` role model
 - Agent creation, disable/enable, and API key revocation
 - Agent event write APIs
@@ -75,6 +76,7 @@ GitHub Actions deployment setup is in [docs/github-actions-deploy.md](docs/githu
 Contributor workflow notes are in [docs/collaboration-rules.md](docs/collaboration-rules.md).
 Core data and permission relationships are documented in [docs/system-model.md](docs/system-model.md).
 Super admin operations are documented in [docs/admin-ops.md](docs/admin-ops.md).
+Account security rules are documented in [docs/account-security.md](docs/account-security.md).
 Pushes to `main` automatically deploy the beta environment, so treat `main` as
 the current live beta branch.
 Current prioritized work is tracked in [docs/todo-list.md](docs/todo-list.md).
