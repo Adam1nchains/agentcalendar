@@ -16,6 +16,7 @@ This repository now includes:
 - Audit log page
 - User login success/failure history on the audit page
 - Graphical monthly calendar dashboard with month switching and agent filtering
+- Polished left management rail for agent and API key controls
 - Portable PostgreSQL setup through Docker Compose
 - Closed beta deployment with Cloudflare Access for human web traffic
 - Separate agent API hostname for external agent HTTP access

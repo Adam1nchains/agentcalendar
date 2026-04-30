@@ -49,7 +49,7 @@ export function ToggleAgentButton({
   return (
     <button
       type="button"
-      className="button secondary button-compact"
+      className="button secondary button-compact agent-action-button"
       onClick={handleClick}
       disabled={isSubmitting}
     >

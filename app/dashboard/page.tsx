@@ -479,13 +479,19 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                               {translateStatus(locale, agent.status)}
                             </span>
                           </div>
-                          <p className="agent-meta">
-                            {copy.dashboard.agentMeta(
-                              agent.slug,
-                              agent._count.events,
-                              agent._count.apiKeys
-                            )}
-                          </p>
+                          <div className="agent-meta-grid">
+                            <span>{agent.slug}</span>
+                            <span>
+                              {locale === "zh"
+                                ? `${agent._count.events} 条日程`
+                                : `${agent._count.events} events`}
+                            </span>
+                            <span>
+                              {locale === "zh"
+                                ? `${agent._count.apiKeys} 把 key`
+                                : `${agent._count.apiKeys} keys`}
+                            </span>
+                          </div>
                         </div>
                         <div className="agent-controls">
                           <ToggleAgentButton locale={locale} agentId={agent.id} status={agent.status} />
@@ -502,7 +508,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                             <div key={apiKey.id} className="key-row compact-key-row">
                               <div className="key-summary">
                                 <strong>{apiKey.name}</strong>
-                                <p>{apiKey.keyPrefix}...</p>
+                                <p className="key-prefix-code">{apiKey.keyPrefix}...</p>
                               </div>
                               <div className="key-actions">
                                 <span className="session-chip session-chip-muted">

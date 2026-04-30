@@ -116,8 +116,10 @@ Expected outcome:
 Current state:
 
 - the left rail is functional
-- parts of the layout are still denser and visually rougher than the rest of
-  the product
+- the first left-rail polish pass has been completed
+- agent metadata is split into compact scan-friendly tags
+- agent/key action buttons now use a more consistent size
+- key rows are flatter and easier to scan
 
 Why this matters:
 
@@ -126,9 +128,9 @@ Why this matters:
 
 Expected outcome:
 
-- cleaner grouping
-- more consistent spacing and hierarchy
-- better visual balance between agent management, access control, and filters
+- validate the new rail with one-agent and five-agent test cases
+- continue refining the visual density if real beta users still find this area
+  hard to scan
 
 ### 7. Continue improving the calendar pane UI
 

@@ -139,16 +139,16 @@ Recommended outcome:
 Current state:
 
 - the left rail is functional
-- agent status, key rows, action buttons, and metadata still feel visually dense
-- this area is the most obvious remaining rough edge
+- the first left-rail polish pass has been completed
+- agent metadata now appears as compact tags rather than one dense text line
+- agent/key action buttons are more consistent
+- API key rows are flatter and easier to scan
 
 Recommended outcome:
 
-- make agent cards flatter and more regular
-- align action button sizes
-- present API keys as compact rows with consistent metadata
-- make destructive actions visually clear but not visually noisy
+- validate one-agent and five-agent cases on the live beta
 - keep create-key actions close to the relevant agent
+- tune spacing further only if the rail still feels too dense after testing
 
 Acceptance check:
 

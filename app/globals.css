@@ -968,36 +968,42 @@ main {
 }
 
 .rail-agent-stack {
-  gap: 12px;
+  gap: 14px;
 }
 
 .agent-card {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
+  padding-top: 0;
 }
 
 .agent-card:first-child {
-  border-top: 0;
   padding-top: 0;
 }
 
 .rail-agent-card {
-  padding-top: 12px;
+  padding-top: 0;
 }
 
 .agent-surface {
   display: grid;
-  gap: 12px;
+  gap: 14px;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-left: 3px solid rgba(37, 99, 235, 0.3);
+  border-radius: 8px;
   background: #ffffff;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+  box-shadow: none;
 }
 
-.agent-topline,
+.agent-topline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
 .key-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
   justify-content: space-between;
@@ -1015,9 +1021,10 @@ main {
   justify-content: flex-end;
 }
 
-.agent-controls .button,
-.key-actions .button {
-  min-width: 104px;
+.agent-action-button {
+  min-width: 126px;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .agent-summary,
@@ -1030,6 +1037,7 @@ main {
 .agent-name-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -1045,6 +1053,28 @@ main {
   font-size: 0.88rem;
 }
 
+.agent-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agent-meta-grid span,
+.key-prefix-code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .compact-key-list {
   gap: 8px;
   margin-top: 4px;
@@ -1052,10 +1082,10 @@ main {
 
 .compact-key-row,
 .key-row {
-  padding: 10px 12px;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: 6px;
+  background: #ffffff;
 }
 
 .key-row:first-child {
@@ -1066,9 +1096,9 @@ main {
 .recovery-box {
   display: grid;
   gap: 6px;
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 8px;
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 6px;
 }
 
 .key-reveal {
@@ -1085,6 +1115,11 @@ main {
 .recovery-box {
   border: 1px solid rgba(180, 83, 9, 0.18);
   background: rgba(180, 83, 9, 0.08);
+}
+
+.api-key-form {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .key-reveal code,
