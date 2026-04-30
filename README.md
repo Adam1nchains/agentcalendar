@@ -22,6 +22,7 @@ This repository now includes:
 - Separate agent API hostname for external agent HTTP access
 - Public agent quickstart endpoint and dashboard copy handoff
 - First-use dashboard checklist for connecting an agent end to end
+- Automated Vitest baseline for password, agent handoff, event validation, and rate-limit logic
 
 ## Current Deployment Status
 
@@ -85,6 +86,7 @@ The next product and engineering optimization sequence is in [docs/optimization-
 Migration preparation is in [docs/migration-readiness.md](docs/migration-readiness.md).
 Closed beta security guidance is in [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md).
 External agent API quickstart is in [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md).
+Testing framework notes are in [docs/testing.md](docs/testing.md).
 
 ## Local Prerequisites
 

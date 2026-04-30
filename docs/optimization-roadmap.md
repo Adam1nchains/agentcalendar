@@ -132,9 +132,40 @@ Recommended outcome:
 - test the checklist with real first-time owners
 - keep reducing manual explanation around agent handoff
 
+## Phase 2.5: Testing Baseline
+
+### 6. Maintain lightweight automated tests
+
+Current state:
+
+- Vitest is configured as the project's first automated test runner
+- `npm test` covers stable logic that does not require the database or browser
+- current tests cover password policy, agent setup prompts, event validation,
+  and rate limiting
+- `npm run build` remains the production build validation step
+
+Why this matters:
+
+- the project needs concrete testing evidence for the Design and Testing phase
+- small unit tests catch validation regressions without slowing development
+- new contributors need a safe first check before opening pull requests
+
+Recommended outcome:
+
+- keep unit tests focused on validation, permissions, and pure business logic
+- add integration or browser E2E tests only when the beta workflow becomes more
+  stable and the maintenance cost is justified
+- document any new test category in `docs/testing.md`
+
+Acceptance check:
+
+- `npm test` passes
+- `npm run build` passes
+- tests remain fast enough to run before ordinary commits
+
 ## Phase 3: Product UI
 
-### 6. Redesign the left management rail
+### 7. Redesign the left management rail
 
 Current state:
 
@@ -156,7 +187,7 @@ Acceptance check:
 - button sizes are consistent
 - the owner can find create, disable, revoke, and copy actions quickly
 
-### 7. Refine the calendar pane
+### 8. Refine the calendar pane
 
 Current state:
 
@@ -180,7 +211,7 @@ Acceptance check:
 
 ## Phase 4: Frontend Structure
 
-### 8. Split the dashboard server component
+### 9. Split the dashboard server component
 
 Current state:
 
@@ -207,7 +238,7 @@ Suggested split:
 - `components/dashboard/dashboard-activity-panels.tsx`
 - `lib/dashboard-data.ts`
 
-### 9. Split the calendar client component
+### 10. Split the calendar client component
 
 Current state:
 
@@ -227,7 +258,7 @@ Suggested split:
 - `components/dashboard/calendar-event-form.tsx`
 - `components/dashboard/use-calendar-event-actions.ts`
 
-### 10. Split global CSS into focused files
+### 11. Split global CSS into focused files
 
 Current state:
 
@@ -327,15 +358,16 @@ Recommended outcome:
 
 1. Review and reduce database port exposure.
 2. Add dashboard-level agent quick start and setup prompt copy actions.
-3. Redesign the left management rail.
-4. Refine the calendar pane.
-5. Split the dashboard page into smaller components.
-6. Split the calendar client component.
-7. Split the large global stylesheet.
-8. Add login logs.
-9. Add a minimal super admin model.
-10. Improve API usage visibility.
-11. Revisit public registration.
+3. Add and maintain the lightweight automated testing baseline.
+4. Redesign the left management rail.
+5. Refine the calendar pane.
+6. Split the dashboard page into smaller components.
+7. Split the calendar client component.
+8. Split the large global stylesheet.
+9. Add login logs.
+10. Add a minimal super admin model.
+11. Improve API usage visibility.
+12. Revisit public registration.
 
 ## Definition of Done for Each Optimization
 

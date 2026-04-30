@@ -13,12 +13,11 @@ const agentEventCreateShape = z.object({
   status: z.enum(["scheduled", "completed", "cancelled"]).optional()
 });
 
-export const ownerEventCreateSchema = agentEventCreateShape.extend({
-  agentId: z.string().trim().max(191).optional().nullable()
-});
-
-export const agentEventCreateSchema = agentEventCreateShape
-  .superRefine((value, ctx) => {
+function validateDateRange(
+  value: { startAt?: string; endAt?: string },
+  ctx: z.RefinementCtx
+) {
+  if (value.startAt && value.endAt) {
     if (new Date(value.startAt) >= new Date(value.endAt)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -26,35 +25,25 @@ export const agentEventCreateSchema = agentEventCreateShape
         path: ["endAt"]
       });
     }
-  });
+  }
+}
+
+export const ownerEventCreateSchema = agentEventCreateShape
+  .extend({
+    agentId: z.string().trim().max(191).optional().nullable()
+  })
+  .superRefine(validateDateRange);
+
+export const agentEventCreateSchema = agentEventCreateShape
+  .superRefine(validateDateRange);
 
 export const agentEventUpdateSchema = agentEventCreateShape
   .partial()
-  .superRefine((value, ctx) => {
-    if (value.startAt && value.endAt) {
-      if (new Date(value.startAt) >= new Date(value.endAt)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "startAt must be before endAt",
-          path: ["endAt"]
-        });
-      }
-    }
-  });
+  .superRefine(validateDateRange);
 
 export const ownerEventUpdateSchema = agentEventCreateShape
   .extend({
     status: z.enum(["scheduled", "completed", "cancelled"]).optional()
   })
   .partial()
-  .superRefine((value, ctx) => {
-    if (value.startAt && value.endAt) {
-      if (new Date(value.startAt) >= new Date(value.endAt)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "startAt must be before endAt",
-          path: ["endAt"]
-        });
-      }
-    }
-  });
+  .superRefine(validateDateRange);

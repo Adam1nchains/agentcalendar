@@ -43,6 +43,7 @@ Do not push risky or incomplete work directly to `main`.
 
 At minimum:
 
+- `npm test`
 - `npm run build`
 - the changed page or flow in the browser
 - if touching API behavior, verify the affected route manually

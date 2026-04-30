@@ -152,7 +152,30 @@ Expected outcome:
 
 ## P1: Observability and Operations
 
-### 8. Add production monitoring and alerting
+### 8. Keep the automated testing baseline healthy
+
+Current state:
+
+- Vitest has been added as the project's first automated test framework
+- `npm test` runs fast unit tests for password policy, agent handoff prompt,
+  event validation, and rate-limit logic
+- `npm run build` remains the production compile check
+- testing notes are documented in `docs/testing.md`
+
+Why this matters:
+
+- the Design and Testing phase needs evidence of real test infrastructure
+- contributors need a cheap check before pushing deployable changes
+- core validation rules should not silently regress
+
+Expected outcome:
+
+- run `npm test` and `npm run build` before pushing meaningful code changes
+- add new tests when future features introduce pure validation logic or
+  permission boundaries
+- postpone heavier browser E2E testing until the beta flow stabilizes further
+
+### 9. Add production monitoring and alerting
 
 Current state:
 
@@ -172,7 +195,7 @@ Expected outcome:
 - deployment failure visibility
 - essential alerts for downtime and obvious runtime failures
 
-### 9. Validate backup and restore as a real operational drill
+### 10. Validate backup and restore as a real operational drill
 
 Current state:
 
@@ -191,7 +214,7 @@ Expected outcome:
 
 ## P2: API and Platform Insight
 
-### 10. Add better API usage visibility
+### 11. Add better API usage visibility
 
 Current state:
 
@@ -209,7 +232,7 @@ Expected outcome:
 - better inspection of key activity and agent request behavior
 - easier debugging of integration failures
 
-### 11. Revisit long-term account and workspace boundaries
+### 12. Revisit long-term account and workspace boundaries
 
 Current state:
 

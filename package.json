@@ -17,7 +17,9 @@
     "beta:seed-users": "node scripts/seed-closed-beta-users.cjs",
     "admin:promote": "node scripts/promote-super-admin.cjs",
     "demo:run": "./scripts/run-offline-demo.sh",
-    "cli": "node ./bin/agentcalendar.mjs"
+    "cli": "node ./bin/agentcalendar.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
@@ -33,7 +35,8 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "prisma": "^6.5.0",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.5"
   },
   "engines": {
     "node": ">=20.11.0"
