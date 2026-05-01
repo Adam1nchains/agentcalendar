@@ -199,13 +199,16 @@ Current state:
 - event chips now show time, title, and owner/agent in a compact scan-friendly
   structure
 - dense days show a compact overflow count after the first three events
+- clicking the overflow count opens a day-agenda modal so users can review all
+  events on that date without leaving the dashboard
 
 Recommended outcome:
 
 - validate sparse and dense schedules on the live beta
 - keep event chips easy to scan when several agents write to the same day
 - keep the create/edit modal lightweight
-- improve many-events-per-day behavior further if beta users hit that limit
+- consider week/day views later only if beta users regularly need time-block
+  precision beyond the monthly overview
 
 Acceptance check:
 

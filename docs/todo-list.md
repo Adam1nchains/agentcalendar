@@ -142,6 +142,8 @@ Current state:
 - today, weekend, inactive days, and empty-day hints now have clearer visual
   treatment
 - crowded days now show fewer full event chips plus a compact overflow count
+- clicking the overflow count opens a same-day agenda modal with every event
+  on that date
 
 Why this matters:
 
@@ -152,8 +154,8 @@ Expected outcome:
 
 - validate the new calendar pane with sparse and dense schedules
 - check whether real beta users understand click-to-edit and double-click-to-create
-- continue improving dense-day behavior if users regularly schedule more than
-  three events per day
+- continue improving dense-day behavior if users need drag/drop or week/day
+  views later
 
 ## P1: Observability and Operations
 

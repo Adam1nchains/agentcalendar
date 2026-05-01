@@ -166,6 +166,10 @@ const dictionaries = {
         "Double-click an empty day to create an event. Click or double-click an existing event to edit it in place.",
       dayDoubleClick: "Double-click to add",
       moreItems: (count: number) => `+${count} more`,
+      dayEventsTitle: (date: string) => `Events on ${date}`,
+      dayEventsCount: (count: number) => `${count} events on this day`,
+      openDayEvents: "Open all events",
+      noDayEvents: "No events on this day.",
       calendarCaptionOne: (name: string) =>
         `Each tile shows the schedule committed by ${name}.`,
       calendarCaptionAll:
@@ -448,6 +452,10 @@ const dictionaries = {
       calendarHint: "双击空白日期创建日程。单击或双击已有日程，可在弹窗中直接编辑。",
       dayDoubleClick: "双击添加",
       moreItems: (count: number) => `还有 ${count} 条`,
+      dayEventsTitle: (date: string) => `${date} 的日程`,
+      dayEventsCount: (count: number) => `这一天有 ${count} 条日程`,
+      openDayEvents: "查看全部日程",
+      noDayEvents: "这一天还没有日程。",
       calendarCaptionOne: (name: string) => `每个格子展示 ${name} 已提交的计划。`,
       calendarCaptionAll: "每个格子展示本月所有 agent 已提交、主人可见的日程。",
       recentlyChanged: "最近变动",

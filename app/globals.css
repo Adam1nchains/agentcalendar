@@ -1414,6 +1414,25 @@ main {
   opacity: 0.78;
 }
 
+.calendar-more {
+  width: fit-content;
+  padding: 4px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--muted);
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.calendar-more:hover {
+  border-color: rgba(37, 99, 235, 0.28);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  opacity: 1;
+}
+
 .calendar-event-agent {
   overflow: hidden;
   color: var(--muted);
@@ -1434,6 +1453,85 @@ main {
 
 .calendar-cell:hover .calendar-empty {
   opacity: 1;
+}
+
+.day-agenda {
+  display: grid;
+  gap: 16px;
+}
+
+.day-agenda-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.day-agenda-list {
+  display: grid;
+  gap: 10px;
+}
+
+.day-agenda-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.day-agenda-item::before {
+  position: absolute;
+  inset: 12px auto 12px 0;
+  width: 4px;
+  border-radius: 0 999px 999px 0;
+  background: var(--accent);
+  content: "";
+}
+
+.day-agenda-item:hover {
+  border-color: rgba(37, 99, 235, 0.24);
+  background: #f8fbff;
+  transform: translateY(-1px);
+}
+
+.day-agenda-item.status-cancelled::before {
+  background: #d97706;
+}
+
+.day-agenda-item.status-completed::before {
+  background: #6b7280;
+}
+
+.day-agenda-time {
+  color: var(--accent-strong);
+  font-size: 0.86rem;
+  font-weight: 850;
+}
+
+.day-agenda-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.day-agenda-body strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-agenda-body small {
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .modal-backdrop {

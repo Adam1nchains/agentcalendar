@@ -69,6 +69,11 @@ type CreateDraft = {
   status: "scheduled" | "completed" | "cancelled";
 };
 
+type DayAgenda = {
+  dateKey: string;
+  events: CalendarEvent[];
+};
+
 function toDateTimeLocalValue(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -114,6 +119,7 @@ export function CalendarOps({
   const intlLocale = getIntlLocale(locale);
   const [createDraft, setCreateDraft] = useState<CreateDraft | null>(null);
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+  const [dayAgenda, setDayAgenda] = useState<DayAgenda | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -133,6 +139,7 @@ export function CalendarOps({
   function openCreate(dateKey: string) {
     const { startAt, endAt } = startEndDraftFromDate(dateKey);
     setError(null);
+    setDayAgenda(null);
     setEditingEvent(null);
     setCreateDraft({
       dateKey,
@@ -149,13 +156,25 @@ export function CalendarOps({
 
   function openEdit(event: CalendarEvent) {
     setError(null);
+    setDayAgenda(null);
     setCreateDraft(null);
     setEditingEvent(event);
+  }
+
+  function openDayAgenda(dateKey: string, dayEvents: CalendarEvent[]) {
+    setError(null);
+    setCreateDraft(null);
+    setEditingEvent(null);
+    setDayAgenda({
+      dateKey,
+      events: dayEvents
+    });
   }
 
   function closeModal() {
     setCreateDraft(null);
     setEditingEvent(null);
+    setDayAgenda(null);
     setError(null);
     setIsSubmitting(false);
   }
@@ -350,7 +369,21 @@ export function CalendarOps({
                       </button>
                     ))}
                     {dayEvents.length > visibleEvents.length ? (
-                      <span className="calendar-more">{copy.dashboard.moreItems(dayEvents.length - visibleEvents.length)}</span>
+                      <button
+                        type="button"
+                        className="calendar-more"
+                        aria-label={copy.dashboard.openDayEvents}
+                        onDoubleClick={(mouseEvent) => {
+                          mouseEvent.stopPropagation();
+                          openDayAgenda(day.key, dayEvents);
+                        }}
+                        onClick={(mouseEvent) => {
+                          mouseEvent.stopPropagation();
+                          openDayAgenda(day.key, dayEvents);
+                        }}
+                      >
+                        {copy.dashboard.moreItems(dayEvents.length - visibleEvents.length)}
+                      </button>
                     ) : null}
                   </div>
                 ) : (
@@ -418,6 +451,56 @@ export function CalendarOps({
               </button>
             </div>
           </form>
+        </CalendarModal>
+      ) : null}
+
+      {dayAgenda ? (
+        <CalendarModal
+          locale={locale}
+          title={copy.dashboard.dayEventsTitle(
+            new Intl.DateTimeFormat(intlLocale, {
+              month: "short",
+              day: "numeric",
+              year: "numeric"
+            }).format(new Date(`${dayAgenda.dateKey}T00:00:00`))
+          )}
+          onClose={closeModal}
+        >
+          <div className="day-agenda">
+            <div className="day-agenda-header">
+              <p className="inline-note">{copy.dashboard.dayEventsCount(dayAgenda.events.length)}</p>
+              <button type="button" className="button secondary button-compact" onClick={() => openCreate(dayAgenda.dateKey)}>
+                {copy.eventForms.createEvent}
+              </button>
+            </div>
+            {dayAgenda.events.length ? (
+              <div className="day-agenda-list">
+                {dayAgenda.events.map((event) => (
+                  <button
+                    key={event.id}
+                    type="button"
+                    className={`day-agenda-item status-${event.status}`}
+                    onClick={() => openEdit(event)}
+                  >
+                    <span className="day-agenda-time">
+                      {new Intl.DateTimeFormat(intlLocale, {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                      }).format(new Date(event.startAt))}
+                    </span>
+                    <span className="day-agenda-body">
+                      <strong>{event.title}</strong>
+                      <small>
+                        {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
+                      </small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="empty-state">{copy.dashboard.noDayEvents}</p>
+            )}
+          </div>
         </CalendarModal>
       ) : null}
 
