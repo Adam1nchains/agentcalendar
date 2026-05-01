@@ -1,9 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Route } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireUserSession } from "@/lib/auth";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { CreateAgentForm } from "@/components/dashboard/create-agent-form";
 import { CreateApiKeyForm } from "@/components/dashboard/create-api-key-form";
 import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
@@ -331,38 +330,12 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   return (
     <main className="dashboard-shell dashboard-stage">
-      <section className="dashboard-topbar">
-        <div className="dashboard-title-group">
-          <div className="dashboard-logo-wrap">
-            <Image
-              src="/logo.jpg"
-              alt="AgentCalendar logo"
-              width={88}
-              height={88}
-              className="dashboard-logo"
-              priority
-            />
-          </div>
-          <div>
-            <p className="eyebrow">{copy.dashboard.eyebrow}</p>
-            <h1>{copy.dashboard.title}</h1>
-            <p className="lede">{copy.dashboard.signedInAs(session.user.email)}</p>
-          </div>
-        </div>
-      </section>
-
-      <div className="dashboard-quickbar">
-        {session.user.role === "super_admin" ? (
-          <Link href="/admin" className="button secondary button-compact">
-            {copy.common.adminConsole}
-          </Link>
-        ) : null}
-        <Link href="/audit" className="button secondary button-compact">
-          {copy.common.auditLog}
-        </Link>
-        <div className="session-chip">{session.user.timezone}</div>
-        <SignOutButton locale={locale} compact />
-      </div>
+      <DashboardHeader
+        locale={locale}
+        email={session.user.email}
+        timezone={session.user.timezone}
+        role={session.user.role}
+      />
 
       <section className="dashboard-layout">
         <aside className="dashboard-sidebar">

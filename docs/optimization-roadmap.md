@@ -226,6 +226,8 @@ Current state:
 
 - `app/dashboard/page.tsx` contains data loading, layout, sidebar rendering,
   calendar preparation, agent controls, and activity panels
+- first split completed: the top dashboard header and quick actions now live in
+  `components/dashboard/dashboard-header.tsx`
 
 Why this matters:
 
@@ -241,7 +243,7 @@ Recommended outcome:
 
 Suggested split:
 
-- `components/dashboard/dashboard-header.tsx`
+- `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx`
 - `components/dashboard/agent-access-panel.tsx`
 - `components/dashboard/dashboard-activity-panels.tsx`
