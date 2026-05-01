@@ -228,6 +228,9 @@ Current state:
   calendar preparation, agent controls, and activity panels
 - first split completed: the top dashboard header and quick actions now live in
   `components/dashboard/dashboard-header.tsx`
+- second split completed: the owner controls, agent filter, owner-event form,
+  upcoming queue, and access-control rail now live in
+  `components/dashboard/dashboard-sidebar.tsx`
 
 Why this matters:
 
@@ -244,7 +247,7 @@ Recommended outcome:
 Suggested split:
 
 - `components/dashboard/dashboard-header.tsx` completed
-- `components/dashboard/dashboard-sidebar.tsx`
+- `components/dashboard/dashboard-sidebar.tsx` completed
 - `components/dashboard/agent-access-panel.tsx`
 - `components/dashboard/dashboard-activity-panels.tsx`
 - `lib/dashboard-data.ts`
