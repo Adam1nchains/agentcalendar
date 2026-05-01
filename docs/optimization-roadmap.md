@@ -233,6 +233,9 @@ Current state:
   `components/dashboard/dashboard-sidebar.tsx`
 - third split completed: recent changes and completed/cancelled activity panels
   now live in `components/dashboard/dashboard-activity-panels.tsx`
+- fourth split completed: agent status, API key controls, revocation actions,
+  and agent quick-start handoff now live in
+  `components/dashboard/agent-access-panel.tsx`
 
 Why this matters:
 
@@ -250,7 +253,7 @@ Suggested split:
 
 - `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx` completed
-- `components/dashboard/agent-access-panel.tsx`
+- `components/dashboard/agent-access-panel.tsx` completed
 - `components/dashboard/dashboard-activity-panels.tsx` completed
 - `lib/dashboard-data.ts`
 
