@@ -223,7 +223,9 @@ Expected outcome:
 Current state:
 
 - agents can authenticate and write events
-- but platform visibility into API activity is still thin
+- `lastSeenAt` is shown on each agent in the dashboard
+- `lastUsedAt` is shown on each active API key in the dashboard
+- the Access Control panel shows the most recent API activity time
 
 Why this matters:
 
@@ -232,9 +234,9 @@ Why this matters:
 
 Expected outcome:
 
-- clearer visibility into recent API usage
-- better inspection of key activity and agent request behavior
-- easier debugging of integration failures
+- validate the new activity signals with live agent traffic
+- add request-level API logs only if beta debugging needs more detail
+- keep improving inspection of key activity and agent request behavior
 
 ### 12. Revisit long-term account and workspace boundaries
 

@@ -112,6 +112,19 @@ function buildCalendarDays(anchor: Date) {
   };
 }
 
+function formatActivityTimestamp(date: Date | null, intlLocale: string) {
+  if (!date) {
+    return null;
+  }
+
+  return new Intl.DateTimeFormat(intlLocale, {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(date);
+}
+
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const session = await requireUserSession();
   const params = await searchParams;
@@ -304,6 +317,17 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const selectedAgents = agents.filter((agent) => selectedAgentIds.includes(agent.id));
   const hasActiveApiKey = agents.some((agent) => agent.apiKeys.length > 0);
   const firstAgentName = agents[0]?.name;
+  const mostRecentAgentActivity = agents.reduce<Date | null>((latest, agent) => {
+    if (!agent.lastSeenAt) {
+      return latest;
+    }
+
+    if (!latest || agent.lastSeenAt > latest) {
+      return agent.lastSeenAt;
+    }
+
+    return latest;
+  }, null);
 
   return (
     <main className="dashboard-shell dashboard-stage">
@@ -458,6 +482,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               </div>
               <span className="session-chip">{copy.dashboard.configured(agents.length)}</span>
             </div>
+            <div className="api-activity-summary">
+              <span>{copy.dashboard.apiActivity}</span>
+              <strong>
+                {mostRecentAgentActivity
+                  ? formatActivityTimestamp(mostRecentAgentActivity, intlLocale)
+                  : copy.dashboard.neverSeen}
+              </strong>
+            </div>
             <AgentQuickstartCard
               locale={locale}
               defaultTimezone={session.user.timezone}
@@ -491,6 +523,11 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                                 ? `${agent._count.apiKeys} 把 key`
                                 : `${agent._count.apiKeys} keys`}
                             </span>
+                            <span>
+                              {copy.dashboard.lastSeen}:{" "}
+                              {formatActivityTimestamp(agent.lastSeenAt, intlLocale) ??
+                                copy.dashboard.neverSeen}
+                            </span>
                           </div>
                         </div>
                         <div className="agent-controls">
@@ -509,9 +546,18 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                               <div className="key-summary">
                                 <strong>{apiKey.name}</strong>
                                 <p className="key-prefix-code">{apiKey.keyPrefix}...</p>
+                                <p className="key-activity-line">
+                                  {apiKey.lastUsedAt
+                                    ? `${copy.dashboard.keyLastUsed} ${formatActivityTimestamp(
+                                        apiKey.lastUsedAt,
+                                        intlLocale
+                                      )}`
+                                    : copy.dashboard.keyNeverUsed}
+                                </p>
                               </div>
                               <div className="key-actions">
                                 <span className="session-chip session-chip-muted">
+                                  {copy.dashboard.keyCreated}{" "}
                                   {new Intl.DateTimeFormat(intlLocale, {
                                     month: "short",
                                     day: "numeric"

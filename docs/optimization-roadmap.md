@@ -314,8 +314,10 @@ Recommended outcome:
 Current state:
 
 - API keys store `lastUsedAt`
+- agents store `lastSeenAt`
+- the dashboard now shows owner-visible API activity signals for each agent and active key
 - audit logs record event mutations
-- there is no dedicated API request view
+- there is not yet a dedicated request-level API log view
 
 Recommended outcome:
 
