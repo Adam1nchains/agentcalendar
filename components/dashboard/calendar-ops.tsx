@@ -425,22 +425,26 @@ export function CalendarOps({
               {copy.eventForms.endTime}
               <input type="datetime-local" name="endAt" defaultValue={createDraft.endAt} required />
             </label>
-            <label>
-              {copy.eventForms.timezone}
-              <input type="text" name="timezone" defaultValue={createDraft.timezone} required />
-            </label>
-            <label>
-              {copy.eventForms.status}
-              <select name="status" defaultValue={createDraft.status}>
-                <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
-                <option value="completed">{translateStatus(locale, "completed")}</option>
-                <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
-              </select>
-            </label>
-            <label>
-              {copy.eventForms.externalRef}
-              <input type="text" name="externalRef" defaultValue={createDraft.externalRef} />
-            </label>
+            <details className="advanced-fields">
+              <summary>{copy.dashboard.advancedEventOptions}</summary>
+              <p>{copy.dashboard.advancedEventHelp}</p>
+              <label>
+                {copy.eventForms.timezone}
+                <input type="text" name="timezone" defaultValue={createDraft.timezone} required />
+              </label>
+              <label>
+                {copy.eventForms.status}
+                <select name="status" defaultValue={createDraft.status}>
+                  <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
+                  <option value="completed">{translateStatus(locale, "completed")}</option>
+                  <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
+                </select>
+              </label>
+              <label>
+                {copy.eventForms.externalRef}
+                <input type="text" name="externalRef" defaultValue={createDraft.externalRef} />
+              </label>
+            </details>
             {error ? <p className="notice error">{error}</p> : null}
             <div className="detail-actions">
               <button type="submit" className="button primary" disabled={isSubmitting}>
@@ -529,25 +533,29 @@ export function CalendarOps({
               {copy.eventForms.endTime}
               <input type="datetime-local" name="endAt" defaultValue={toDateTimeLocalValue(new Date(editingEvent.endAt))} required />
             </label>
-            <label>
-              {copy.eventForms.timezone}
-              <input type="text" name="timezone" defaultValue={editingEvent.timezone} required />
-            </label>
-            <label>
-              {copy.eventForms.status}
-              <select name="status" defaultValue={editingEvent.status}>
-                <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
-                <option value="completed">{translateStatus(locale, "completed")}</option>
-                <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
-              </select>
-            </label>
-            <label>
-              {copy.eventForms.externalRef}
-              <input type="text" name="externalRef" defaultValue={editingEvent.externalRef ?? ""} />
-            </label>
-            {editingEvent.metadataJson ? (
-              <pre className="json-inline">{JSON.stringify(editingEvent.metadataJson, null, 2)}</pre>
-            ) : null}
+            <details className="advanced-fields">
+              <summary>{copy.dashboard.advancedEventOptions}</summary>
+              <p>{copy.dashboard.advancedEventHelp}</p>
+              <label>
+                {copy.eventForms.timezone}
+                <input type="text" name="timezone" defaultValue={editingEvent.timezone} required />
+              </label>
+              <label>
+                {copy.eventForms.status}
+                <select name="status" defaultValue={editingEvent.status}>
+                  <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
+                  <option value="completed">{translateStatus(locale, "completed")}</option>
+                  <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
+                </select>
+              </label>
+              <label>
+                {copy.eventForms.externalRef}
+                <input type="text" name="externalRef" defaultValue={editingEvent.externalRef ?? ""} />
+              </label>
+              {editingEvent.metadataJson ? (
+                <pre className="json-inline">{JSON.stringify(editingEvent.metadataJson, null, 2)}</pre>
+              ) : null}
+            </details>
             {error ? <p className="notice error">{error}</p> : null}
             <div className="detail-actions">
               <button type="submit" className="button primary" disabled={isSubmitting}>

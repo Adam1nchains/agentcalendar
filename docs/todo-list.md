@@ -144,6 +144,9 @@ Current state:
 - crowded days now show fewer full event chips plus a compact overflow count
 - clicking the overflow count opens a same-day agenda modal with every event
   on that date
+- create/edit event forms now keep agent-oriented technical fields inside an
+  advanced-options section, leaving the default form focused on title, time,
+  assignment, and notes
 
 Why this matters:
 

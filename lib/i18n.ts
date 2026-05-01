@@ -170,6 +170,9 @@ const dictionaries = {
       dayEventsCount: (count: number) => `${count} events on this day`,
       openDayEvents: "Open all events",
       noDayEvents: "No events on this day.",
+      advancedEventOptions: "Advanced options",
+      advancedEventHelp:
+        "Timezone, status, and external reference are useful for agents and integrations.",
       calendarCaptionOne: (name: string) =>
         `Each tile shows the schedule committed by ${name}.`,
       calendarCaptionAll:
@@ -456,6 +459,8 @@ const dictionaries = {
       dayEventsCount: (count: number) => `这一天有 ${count} 条日程`,
       openDayEvents: "查看全部日程",
       noDayEvents: "这一天还没有日程。",
+      advancedEventOptions: "高级选项",
+      advancedEventHelp: "时区、状态和 external reference 主要用于 agent 与集成场景。",
       calendarCaptionOne: (name: string) => `每个格子展示 ${name} 已提交的计划。`,
       calendarCaptionAll: "每个格子展示本月所有 agent 已提交、主人可见的日程。",
       recentlyChanged: "最近变动",

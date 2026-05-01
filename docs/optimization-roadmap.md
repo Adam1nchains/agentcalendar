@@ -201,6 +201,8 @@ Current state:
 - dense days show a compact overflow count after the first three events
 - clicking the overflow count opens a day-agenda modal so users can review all
   events on that date without leaving the dashboard
+- create/edit event forms now hide timezone, status, external reference, and
+  raw metadata behind advanced options so ordinary owner scheduling stays simple
 
 Recommended outcome:
 

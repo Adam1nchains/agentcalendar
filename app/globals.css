@@ -358,6 +358,36 @@ main {
   resize: vertical;
 }
 
+.advanced-fields {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfcfe;
+}
+
+.advanced-fields summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.advanced-fields summary::marker {
+  color: var(--accent-strong);
+}
+
+.advanced-fields p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.advanced-fields[open] {
+  background: #ffffff;
+}
+
 .text-link {
   display: inline-block;
   margin-top: 18px;
