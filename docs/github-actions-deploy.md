@@ -9,6 +9,7 @@ This project can deploy the beta environment automatically after a push to
 - GitHub Actions copies the repository to the Tencent Cloud server
 - The server runs the checked-in deployment script
 - Docker Compose rebuilds the app and restarts the containers
+- The remote script waits for the local health endpoint before reporting success
 
 This keeps the server deployment close to the current validated setup while
 removing the manual `rsync` step.
@@ -28,6 +29,7 @@ docker compose up -d db
 docker compose build app
 docker compose run --rm app npm run prisma:deploy
 docker compose up -d app
+curl -fsS http://127.0.0.1:3000/api/agent/health
 docker compose ps
 ```
 
@@ -88,7 +90,8 @@ You can also trigger the workflow manually from the GitHub Actions tab with
 2. Push a harmless small change to `main`
 3. Watch the workflow logs
 4. Confirm `https://beta.agentcalendar.net` still opens correctly
-5. Confirm `https://api.agentcalendar.net/api/agent/events` still returns `401`
+5. Confirm `https://api.agentcalendar.net/api/agent/health` returns `ok`
+6. Confirm `https://api.agentcalendar.net/api/agent/events` still returns `401`
 
 ## Future Upgrade Path
 

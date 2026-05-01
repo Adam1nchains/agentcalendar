@@ -22,7 +22,8 @@ This repository now includes:
 - Separate agent API hostname for external agent HTTP access
 - Public agent quickstart endpoint and dashboard copy handoff
 - First-use dashboard checklist for connecting an agent end to end
-- Automated Vitest baseline for password, agent handoff, event validation, and rate-limit logic
+- Automated Vitest baseline for password, agent handoff, event validation, rate-limit, and health payload logic
+- Public health-check route for deployment smoke checks
 
 ## Current Deployment Status
 
@@ -50,6 +51,7 @@ The following production-path checks have already been validated:
 - External agent HTTP calls can authenticate against the live API hostname
 - Agent-created events appear in the owner dashboard calendar
 - AI agents can read `https://api.agentcalendar.net/api/agent/quickstart`
+- The deployment script verifies `http://127.0.0.1:3000/api/agent/health` after restart
 
 ## Offline Acceptance
 

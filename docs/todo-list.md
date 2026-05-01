@@ -158,7 +158,7 @@ Current state:
 
 - Vitest has been added as the project's first automated test framework
 - `npm test` runs fast unit tests for password policy, agent handoff prompt,
-  event validation, and rate-limit logic
+  event validation, rate-limit logic, and health payload logic
 - `npm run build` remains the production compile check
 - testing notes are documented in `docs/testing.md`
 
@@ -182,16 +182,20 @@ Current state:
 - deployment works
 - backups exist
 - audit logs exist
-- but service health is still mostly checked manually
+- the app now exposes a minimal health route at `/api/agent/health`
+- deployment now waits for the local health route after restarting the app
+- broader uptime alerting is still mostly manual
 
 Why this matters:
 
 - failures should be detected before users report them
+- deployment now includes a local health check after restart
 - deployment and runtime issues should not rely on manual checking
 
 Expected outcome:
 
-- basic service health monitoring
+- keep the health route stable and safe for external checks
+- add basic uptime monitoring
 - deployment failure visibility
 - essential alerts for downtime and obvious runtime failures
 

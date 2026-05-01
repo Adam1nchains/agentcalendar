@@ -141,7 +141,7 @@ Current state:
 - Vitest is configured as the project's first automated test runner
 - `npm test` covers stable logic that does not require the database or browser
 - current tests cover password policy, agent setup prompts, event validation,
-  and rate limiting
+  rate limiting, and health payload generation
 - `npm run build` remains the production build validation step
 
 Why this matters:

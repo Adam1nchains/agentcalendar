@@ -30,8 +30,10 @@ This document records the production-path checks that have already been complete
 ### Agent API
 
 - `https://api.agentcalendar.net/` returns `404`
+- `https://api.agentcalendar.net/api/agent/health` returns a minimal health payload
 - `https://api.agentcalendar.net/api/agent/events` without API key returns `401`
 - external agent-style HTTP access is available on the live API hostname
+- deployment smoke checks can use the same health route locally on the server
 
 ### End-to-End Product Loop
 

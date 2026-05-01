@@ -63,6 +63,16 @@ Verifies that:
 - client buckets reset after the configured window
 - standard rate-limit response headers are generated
 
+### Health Payload
+
+File: `tests/unit/health.test.ts`
+
+Verifies that:
+
+- passing dependency checks produce an `ok` service payload
+- failed database checks produce a `degraded` payload
+- the response shape remains minimal and safe for deployment smoke checks
+
 ## Build Validation
 
 `npm run build` remains the production build check. It verifies that:
