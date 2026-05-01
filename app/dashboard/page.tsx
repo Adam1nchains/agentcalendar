@@ -1,16 +1,12 @@
-import Link from "next/link";
 import type { Route } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireUserSession } from "@/lib/auth";
+import { DashboardActivityPanels } from "@/components/dashboard/dashboard-activity-panels";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
-import {
-  getDictionary,
-  getIntlLocale,
-  translateStatus
-} from "@/lib/i18n";
+import { getDictionary, getIntlLocale } from "@/lib/i18n";
 import { getCurrentLocale } from "@/lib/i18n-server";
 
 type DashboardPageProps = {
@@ -398,83 +394,11 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             currentMonthHref={makeDashboardHref({ month: currentMonth })}
           />
 
-          <section className="dashboard-monitor-grid">
-            <article className="panel monitor-panel">
-              <div className="panel-heading">
-                <div>
-                  <p className="eyebrow subtle">{copy.dashboard.recentMovement}</p>
-                  <h2>{copy.dashboard.recentlyChanged}</h2>
-                </div>
-                <span className="session-chip">{copy.dashboard.latest(recentChanges.length)}</span>
-              </div>
-              {recentChanges.length ? (
-                <ul className="event-list activity-list event-list-compact">
-                  {recentChanges.map((event) => (
-                    <li key={event.id}>
-                      <span className="activity-time">
-                        {new Intl.DateTimeFormat(intlLocale, {
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit"
-                        }).format(event.updatedAt)}
-                      </span>
-                      <div>
-                        <strong>
-                          <Link href={`/events/${event.id}`} className="event-link">
-                            {event.title}
-                          </Link>
-                        </strong>
-                        <p>
-                          {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="empty-state">{copy.dashboard.noRecentChanges}</p>
-              )}
-            </article>
-
-            <article className="panel monitor-panel">
-              <div className="panel-heading">
-                <div>
-                  <p className="eyebrow subtle">{copy.dashboard.completedTrail}</p>
-                  <h2>{copy.dashboard.completedOrCancelled}</h2>
-                </div>
-                <span className="session-chip">{copy.dashboard.tracked(closedEvents.length)}</span>
-              </div>
-              {closedEvents.length ? (
-                <ul className="event-list activity-list event-list-compact">
-                  {closedEvents.map((event) => (
-                    <li key={event.id}>
-                      <span className="activity-time">
-                        {new Intl.DateTimeFormat(intlLocale, {
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit"
-                        }).format(event.updatedAt)}
-                      </span>
-                      <div>
-                        <strong>
-                          <Link href={`/events/${event.id}`} className="event-link">
-                            {event.title}
-                          </Link>
-                        </strong>
-                        <p>
-                          {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="empty-state">{copy.dashboard.noClosed}</p>
-              )}
-            </article>
-          </section>
+          <DashboardActivityPanels
+            locale={locale}
+            recentChanges={recentChanges}
+            closedEvents={closedEvents}
+          />
         </div>
       </section>
     </main>

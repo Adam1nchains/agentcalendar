@@ -231,6 +231,8 @@ Current state:
 - second split completed: the owner controls, agent filter, owner-event form,
   upcoming queue, and access-control rail now live in
   `components/dashboard/dashboard-sidebar.tsx`
+- third split completed: recent changes and completed/cancelled activity panels
+  now live in `components/dashboard/dashboard-activity-panels.tsx`
 
 Why this matters:
 
@@ -249,7 +251,7 @@ Suggested split:
 - `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx` completed
 - `components/dashboard/agent-access-panel.tsx`
-- `components/dashboard/dashboard-activity-panels.tsx`
+- `components/dashboard/dashboard-activity-panels.tsx` completed
 - `lib/dashboard-data.ts`
 
 ### 10. Split the calendar client component
