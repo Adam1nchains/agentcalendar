@@ -193,15 +193,19 @@ Current state:
 
 - the calendar is usable
 - it already carries the main product idea better than a table
-- but it still looks closer to a prototype than a polished calendar product
+- the first calendar-pane polish pass has been completed
+- day cells now distinguish today, weekends, inactive dates, and empty hover
+  states more clearly
+- event chips now show time, title, and owner/agent in a compact scan-friendly
+  structure
+- dense days show a compact overflow count after the first three events
 
 Recommended outcome:
 
-- improve day cell density and spacing
-- make event chips easier to scan
-- improve the visual treatment of today, inactive days, and empty days
+- validate sparse and dense schedules on the live beta
+- keep event chips easy to scan when several agents write to the same day
 - keep the create/edit modal lightweight
-- support many events in one day without visual clutter
+- improve many-events-per-day behavior further if beta users hit that limit
 
 Acceptance check:
 

@@ -137,7 +137,11 @@ Expected outcome:
 Current state:
 
 - the calendar is usable and already more visual than an admin-only table
-- but it still falls short of a polished scheduling surface
+- the first calendar polish pass has been completed
+- event chips now use a tighter time-title-agent structure
+- today, weekend, inactive days, and empty-day hints now have clearer visual
+  treatment
+- crowded days now show fewer full event chips plus a compact overflow count
 
 Why this matters:
 
@@ -146,9 +150,10 @@ Why this matters:
 
 Expected outcome:
 
-- improve density, readability, and event presentation
-- refine day cells, event chips, and empty states
-- make the calendar feel closer to a product surface than a prototype
+- validate the new calendar pane with sparse and dense schedules
+- check whether real beta users understand click-to-edit and double-click-to-create
+- continue improving dense-day behavior if users regularly schedule more than
+  three events per day
 
 ## P1: Observability and Operations
 

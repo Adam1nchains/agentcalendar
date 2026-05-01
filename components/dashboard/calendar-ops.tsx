@@ -296,7 +296,10 @@ export function CalendarOps({
         <div className="calendar-grid">
           {days.map((day) => {
             const dayEvents = eventsByDay.get(day.key) ?? [];
+            const dayDate = new Date(day.date);
             const isToday = day.key === todayKey;
+            const isWeekend = [0, 6].includes(dayDate.getDay());
+            const visibleEvents = dayEvents.slice(0, 3);
 
             return (
               <article
@@ -304,23 +307,27 @@ export function CalendarOps({
                 className={[
                   "calendar-cell",
                   day.inCurrentMonth ? "" : "is-muted",
-                  isToday ? "is-today" : ""
+                  isToday ? "is-today" : "",
+                  isWeekend ? "is-weekend" : "",
+                  dayEvents.length ? "has-events" : ""
                 ]
                   .filter(Boolean)
                   .join(" ")}
                 onDoubleClick={() => openCreate(day.key)}
+                aria-label={`${day.key}, ${dayEvents.length} events`}
               >
                 <div className="calendar-cell-topline">
-                  <span className="calendar-day-number">{new Date(day.date).getDate()}</span>
+                  <span className="calendar-day-number">{dayDate.getDate()}</span>
                   {dayEvents.length ? <span className="calendar-day-count">{dayEvents.length}</span> : null}
                 </div>
                 {dayEvents.length ? (
                   <div className="calendar-event-stack">
-                    {dayEvents.slice(0, 4).map((event) => (
+                    {visibleEvents.map((event) => (
                       <button
                         key={event.id}
                         type="button"
                         className={`calendar-event-pill status-${event.status}`}
+                        aria-label={`${event.title}, ${translateStatus(locale, event.status)}`}
                         onDoubleClick={(mouseEvent) => {
                           mouseEvent.stopPropagation();
                           openEdit(event);
@@ -330,18 +337,20 @@ export function CalendarOps({
                           openEdit(event);
                         }}
                       >
-                        <span className="calendar-event-time">
-                          {new Intl.DateTimeFormat(intlLocale, {
-                            hour: "2-digit",
-                            minute: "2-digit"
-                          }).format(new Date(event.startAt))}
+                        <span className="calendar-event-main">
+                          <span className="calendar-event-time">
+                            {new Intl.DateTimeFormat(intlLocale, {
+                              hour: "2-digit",
+                              minute: "2-digit"
+                            }).format(new Date(event.startAt))}
+                          </span>
+                          <strong>{event.title}</strong>
                         </span>
-                        <strong>{event.title}</strong>
-                        <small>{event.agent?.name ?? copy.common.personal}</small>
+                        <small className="calendar-event-agent">{event.agent?.name ?? copy.common.personal}</small>
                       </button>
                     ))}
-                    {dayEvents.length > 4 ? (
-                      <span className="calendar-more">{copy.dashboard.moreItems(dayEvents.length - 4)}</span>
+                    {dayEvents.length > visibleEvents.length ? (
+                      <span className="calendar-more">{copy.dashboard.moreItems(dayEvents.length - visibleEvents.length)}</span>
                     ) : null}
                   </div>
                 ) : (
