@@ -259,6 +259,8 @@ Recommended outcome:
 - extract header, sidebar, access-control panel, activity panel, and calendar
   section components
 - keep the page file as an orchestration layer
+- avoid additional micro-splitting unless a file becomes hard for a 2-3 person
+  team to review or safely edit
 
 Suggested split:
 
@@ -266,8 +268,7 @@ Suggested split:
 - `components/dashboard/dashboard-sidebar.tsx` completed
 - `components/dashboard/agent-access-panel.tsx` completed
 - `components/dashboard/agent-access-card.tsx` completed
-- `components/dashboard/agent-access-types.ts` completed
-- `components/dashboard/agent-access-utils.ts` completed
+- `components/dashboard/agent-access-model.ts` completed
 - `components/dashboard/dashboard-activity-panels.tsx` completed
 - `lib/dashboard-data.ts` completed
 

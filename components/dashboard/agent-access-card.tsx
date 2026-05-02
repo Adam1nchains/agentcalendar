@@ -1,8 +1,10 @@
 import { CreateApiKeyForm } from "@/components/dashboard/create-api-key-form";
 import { RevokeKeyButton } from "@/components/dashboard/revoke-key-button";
 import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
-import { formatActivityTimestamp } from "@/components/dashboard/agent-access-utils";
-import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-types";
+import {
+  formatActivityTimestamp,
+  type AgentAccessPanelAgent
+} from "@/components/dashboard/agent-access-model";
 import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
 
 type AgentAccessCardProps = {

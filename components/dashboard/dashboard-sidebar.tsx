@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AgentAccessPanel } from "@/components/dashboard/agent-access-panel";
-import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-types";
+import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
 import { CreateAgentForm } from "@/components/dashboard/create-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
@@ -134,6 +134,8 @@ export function DashboardSidebar({
               <li key={event.id}>
                 <span>
                   {new Intl.DateTimeFormat(intlLocale, {
+                    month: "short",
+                    day: "numeric",
                     hour: "2-digit",
                     minute: "2-digit"
                   }).format(event.startAt)}

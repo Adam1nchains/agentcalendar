@@ -1,7 +1,9 @@
 import { AgentAccessCard } from "@/components/dashboard/agent-access-card";
 import { AgentQuickstartCard } from "@/components/dashboard/agent-quickstart-card";
-import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-types";
-import { formatActivityTimestamp } from "@/components/dashboard/agent-access-utils";
+import {
+  formatActivityTimestamp,
+  type AgentAccessPanelAgent
+} from "@/components/dashboard/agent-access-model";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
 type AgentAccessPanelProps = {

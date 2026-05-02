@@ -148,6 +148,11 @@ Current state:
 - the agent access panel has been split so `agent-access-panel.tsx` owns the
   access-control shell while `agent-access-card.tsx` owns each individual agent
   card, key list, and key creation controls
+- small shared agent-access types and date formatting live together in
+  `agent-access-model.ts` to avoid unnecessary file fragmentation for a small
+  team
+- upcoming events in the left rail now show both date and time, which is clearer
+  when the queue spans multiple days
 
 Why this matters:
 
