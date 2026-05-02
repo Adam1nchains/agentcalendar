@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { CalendarEventFormFields } from "@/components/dashboard/calendar-event-form-fields";
 import { CalendarGrid } from "@/components/dashboard/calendar-grid";
 import { CalendarModal } from "@/components/dashboard/calendar-modal";
+import { useCalendarEventActions } from "@/components/dashboard/use-calendar-event-actions";
 import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
 
 type AgentOption = {
@@ -110,12 +111,18 @@ export function CalendarOps({
   const [createDraft, setCreateDraft] = useState<CreateDraft | null>(null);
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const [dayAgenda, setDayAgenda] = useState<DayAgenda | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const {
+    error,
+    isSubmitting,
+    resetActionState,
+    createEvent,
+    updateEvent,
+    deleteEvent
+  } = useCalendarEventActions({ defaultTimezone });
 
   function openCreate(dateKey: string) {
     const { startAt, endAt } = startEndDraftFromDate(dateKey);
-    setError(null);
+    resetActionState();
     setDayAgenda(null);
     setEditingEvent(null);
     setCreateDraft({
@@ -132,14 +139,14 @@ export function CalendarOps({
   }
 
   function openEdit(event: CalendarEvent) {
-    setError(null);
+    resetActionState();
     setDayAgenda(null);
     setCreateDraft(null);
     setEditingEvent(event);
   }
 
   function openDayAgenda(dateKey: string, dayEvents: CalendarEvent[]) {
-    setError(null);
+    resetActionState();
     setCreateDraft(null);
     setEditingEvent(null);
     setDayAgenda({
@@ -152,77 +159,17 @@ export function CalendarOps({
     setCreateDraft(null);
     setEditingEvent(null);
     setDayAgenda(null);
-    setError(null);
-    setIsSubmitting(false);
-  }
-
-  async function createEvent(formData: FormData) {
-    const response = await fetch("/api/events", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        agentId: String(formData.get("agentId") ?? "") || null,
-        title: String(formData.get("title") ?? ""),
-        description: String(formData.get("description") ?? "") || null,
-        startAt: new Date(String(formData.get("startAt") ?? "")).toISOString(),
-        endAt: new Date(String(formData.get("endAt") ?? "")).toISOString(),
-        timezone: String(formData.get("timezone") ?? defaultTimezone),
-        externalRef: String(formData.get("externalRef") ?? "") || null,
-        status: String(formData.get("status") ?? "scheduled")
-      })
-    });
-
-    const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-
-    if (!response.ok) {
-      throw new Error(payload?.error ?? "Unable to create event.");
-    }
-  }
-
-  async function updateEvent(eventId: string, formData: FormData) {
-    const response = await fetch(`/api/events/${eventId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: String(formData.get("title") ?? ""),
-        description: String(formData.get("description") ?? "") || null,
-        startAt: new Date(String(formData.get("startAt") ?? "")).toISOString(),
-        endAt: new Date(String(formData.get("endAt") ?? "")).toISOString(),
-        timezone: String(formData.get("timezone") ?? defaultTimezone),
-        externalRef: String(formData.get("externalRef") ?? "") || null,
-        status: String(formData.get("status") ?? "scheduled")
-      })
-    });
-
-    const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-
-    if (!response.ok) {
-      throw new Error(payload?.error ?? "Unable to update event.");
-    }
-  }
-
-  async function deleteEvent(eventId: string) {
-    const response = await fetch(`/api/events/${eventId}`, { method: "DELETE" });
-    const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-
-    if (!response.ok) {
-      throw new Error(payload?.error ?? "Unable to delete event.");
-    }
+    resetActionState();
   }
 
   async function handleCreateSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    setError(null);
-    setIsSubmitting(true);
+    const didCreate = await createEvent(formData, copy.eventForms.createError);
 
-    try {
-      await createEvent(formData);
+    if (didCreate) {
       closeModal();
       router.refresh();
-    } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : copy.eventForms.createError);
-      setIsSubmitting(false);
     }
   }
 
@@ -230,33 +177,21 @@ export function CalendarOps({
     event.preventDefault();
     if (!editingEvent) return;
     const formData = new FormData(event.currentTarget);
+    const didUpdate = await updateEvent(editingEvent.id, formData, copy.eventForms.saveError);
 
-    setError(null);
-    setIsSubmitting(true);
-
-    try {
-      await updateEvent(editingEvent.id, formData);
+    if (didUpdate) {
       closeModal();
       router.refresh();
-    } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : copy.eventForms.saveError);
-      setIsSubmitting(false);
     }
   }
 
   async function handleDeleteClick() {
     if (!editingEvent) return;
+    const didDelete = await deleteEvent(editingEvent.id, copy.common.deleteEvent);
 
-    setError(null);
-    setIsSubmitting(true);
-
-    try {
-      await deleteEvent(editingEvent.id);
+    if (didDelete) {
       closeModal();
       router.refresh();
-    } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : copy.common.deleteEvent);
-      setIsSubmitting(false);
     }
   }
 

@@ -271,8 +271,11 @@ Current state:
   `components/dashboard/calendar-modal.tsx`
 - third split completed: shared create/edit event fields now live in
   `components/dashboard/calendar-event-form-fields.tsx`
+- fourth split completed: create/update/delete fetch calls, API error parsing,
+  and submit state now live in
+  `components/dashboard/use-calendar-event-actions.ts`
 - `components/dashboard/calendar-ops.tsx` still owns create/edit/day-agenda
-  modal state, submit handlers, and delete handling
+  modal visibility and post-success refresh decisions
 
 Recommended outcome:
 
@@ -286,7 +289,7 @@ Suggested split:
 - `components/dashboard/calendar-modal.tsx` completed
 - `components/dashboard/calendar-event-form-fields.tsx` completed
 - `components/dashboard/calendar-event-form.tsx`
-- `components/dashboard/use-calendar-event-actions.ts`
+- `components/dashboard/use-calendar-event-actions.ts` completed
 
 ### 11. Split global CSS into focused files
 
