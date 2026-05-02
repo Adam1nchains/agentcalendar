@@ -14,12 +14,12 @@
     padding-right: 0;
   }
 
-  .onboarding-panel {
+  .onboarding-summary {
     grid-template-columns: 1fr;
   }
 
   .onboarding-actions {
-    justify-items: start;
+    justify-content: flex-start;
   }
 
   .calendar-caption {

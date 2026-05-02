@@ -56,35 +56,43 @@ export function AgentOnboardingGuide({
 
   return (
     <article className={isComplete ? "panel onboarding-panel is-complete" : "panel onboarding-panel"}>
-      <div className="onboarding-copy">
-        <p className="eyebrow subtle">{copy.dashboard.onboardingEyebrow}</p>
-        <h2>{isComplete ? copy.dashboard.onboardingCompleteTitle : copy.dashboard.onboardingTitle}</h2>
-        <p>
-          {isComplete
-            ? copy.dashboard.onboardingCompleteBody
-            : copy.dashboard.onboardingBody}
-        </p>
+      <div className="onboarding-summary">
+        <div className="onboarding-copy">
+          <p className="eyebrow subtle">{copy.dashboard.onboardingEyebrow}</p>
+          <h2>{isComplete ? copy.dashboard.onboardingCompleteTitle : copy.dashboard.onboardingTitle}</h2>
+          <p>
+            {isComplete
+              ? copy.dashboard.onboardingCompleteBody
+              : copy.dashboard.onboardingBody}
+          </p>
+        </div>
+        <div className="onboarding-actions">
+          <span className="session-chip">
+            {copy.dashboard.onboardingProgress(completedCount, steps.length)}
+          </span>
+          <button
+            type="button"
+            className="button primary button-compact"
+            onClick={handleCopyPrompt}
+          >
+            {copied ? copy.dashboard.copied : copy.dashboard.copySetupPrompt}
+          </button>
+        </div>
       </div>
-      <ol className="onboarding-steps">
-        {steps.map((step, index) => (
-          <li key={step.label} className={step.complete ? "is-complete" : ""}>
-            <span>{step.complete ? "\u2713" : index + 1}</span>
-            <p>{step.label}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="onboarding-actions">
-        <span className="session-chip">
-          {copy.dashboard.onboardingProgress(completedCount, steps.length)}
-        </span>
-        <button
-          type="button"
-          className="button primary button-compact"
-          onClick={handleCopyPrompt}
-        >
-          {copied ? copy.dashboard.copied : copy.dashboard.copySetupPrompt}
-        </button>
-      </div>
+      <details className="onboarding-details">
+        <summary className="onboarding-details-summary">
+          <span>{copy.dashboard.onboardingChecklist}</span>
+          <span className="collapse-plus" aria-hidden="true">+</span>
+        </summary>
+        <ol className="onboarding-steps">
+          {steps.map((step, index) => (
+            <li key={step.label} className={step.complete ? "is-complete" : ""}>
+              <span>{step.complete ? "\u2713" : index + 1}</span>
+              <p>{step.label}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
     </article>
   );
 }

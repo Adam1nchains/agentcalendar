@@ -120,12 +120,16 @@ Acceptance check:
 Current state:
 
 - the system works end to end
-- the owner dashboard now includes a first-use checklist with the sequence:
+- the owner dashboard now includes a compact first-use setup strip above the
+  calendar
+- the strip keeps setup progress and the copyable agent setup prompt visible
+- the full checklist is folded into the strip to keep the calendar higher on the
+  page
+- the checklist sequence is:
   1. create agent
   2. create API key
   3. give API docs and key to the agent
   4. verify the agent-created event on the calendar
-- the checklist also shows a copy action for the agent setup prompt
 
 Recommended outcome:
 

@@ -30,14 +30,19 @@ Expected outcome:
 Current state:
 
 - the system works end to end
-- the dashboard now shows a four-step first-use checklist above the calendar
+- the dashboard now shows a compact first-agent setup strip above the calendar
+- the strip keeps progress and the setup-prompt copy action visible
+- the detailed four-step checklist is folded into the strip so the calendar
+  remains the primary visual area
 - the checklist tracks whether the owner has created an agent, created an
-  active API key, copied the setup prompt, and received an agent-created event
+  active API key, handed the setup prompt to an agent, and received an
+  agent-created event
 
 Why this matters:
 
 - onboarding friction slows down testing
 - collaborators and beta users will otherwise need handholding
+- onboarding should not push the main calendar too far down the page
 
 Expected outcome:
 

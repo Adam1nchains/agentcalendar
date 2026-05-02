@@ -150,6 +150,7 @@ const dictionaries = {
       onboardingStepCreateKey: "Create an API key for that agent",
       onboardingStepGivePrompt: "Give the setup prompt and key to the agent",
       onboardingStepVerifyCalendar: "Verify the agent-created event in the calendar",
+      onboardingChecklist: "Setup checklist",
       onboardingProgress: (done: number, total: number) => `${done}/${total} complete`,
       reenabled:
         "Agent re-enabled. Create a fresh API key before reconnecting the runtime.",
@@ -443,6 +444,7 @@ const dictionaries = {
       onboardingStepCreateKey: "为这个 agent 创建 API key",
       onboardingStepGivePrompt: "把接入提示词和 key 交给 agent",
       onboardingStepVerifyCalendar: "在日历中确认 agent 创建的日程",
+      onboardingChecklist: "接入清单",
       onboardingProgress: (done: number, total: number) => `已完成 ${done}/${total}`,
       reenabled: "Agent 已重新启用。请先创建新的 API key，再重新连接运行时。",
       noActiveKeys: "当前没有有效 API key。",
