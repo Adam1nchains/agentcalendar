@@ -188,6 +188,9 @@ Current state:
   safer horizontal overflow on small screens
 - month navigation now preserves scroll position so the page does not jump back
   to the top when users switch months
+- third calendar polish pass completed: the main calendar panel now uses
+  adaptive spacing, denser day cells, tighter event chips, and lighter hover-only
+  empty-day prompts
 
 Why this matters:
 

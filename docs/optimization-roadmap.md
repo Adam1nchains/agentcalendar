@@ -213,6 +213,9 @@ Current state:
   been tightened
 - month navigation now preserves scroll position so users stay focused on the
   calendar body when switching months
+- third calendar polish pass completed: the calendar panel uses adaptive spacing,
+  slightly denser day cells, tighter event chips, and lighter empty-day prompts
+  so the main surface wastes less space without changing behavior
 
 Recommended outcome:
 

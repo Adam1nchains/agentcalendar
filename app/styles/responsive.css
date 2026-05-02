@@ -102,7 +102,7 @@
   }
 
   .calendar-cell {
-    min-height: 150px;
+    min-height: 148px;
   }
 }
 
@@ -171,6 +171,6 @@
   }
 
   .calendar-board {
-    min-width: 760px;
+    min-width: 740px;
   }
 }
