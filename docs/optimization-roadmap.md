@@ -120,11 +120,11 @@ Acceptance check:
 Current state:
 
 - the system works end to end
-- the owner dashboard now includes a compact first-use setup strip above the
-  calendar
+- the owner dashboard now includes a compact first-use setup strip inside the
+  left owner workspace
 - the strip keeps setup progress and the copyable agent setup prompt visible
-- the full checklist is folded into the strip to keep the calendar higher on the
-  page
+- the full checklist is folded into the strip, and the main workspace now starts
+  directly with the calendar
 - the checklist sequence is:
   1. create agent
   2. create API key

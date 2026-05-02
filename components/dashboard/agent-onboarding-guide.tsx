@@ -11,6 +11,7 @@ type AgentOnboardingGuideProps = {
   hasAgentEvents: boolean;
   firstAgentName?: string;
   defaultTimezone: string;
+  placement?: "main" | "rail";
 };
 
 export function AgentOnboardingGuide({
@@ -19,7 +20,8 @@ export function AgentOnboardingGuide({
   hasActiveApiKey,
   hasAgentEvents,
   firstAgentName,
-  defaultTimezone
+  defaultTimezone,
+  placement = "main"
 }: AgentOnboardingGuideProps) {
   const copy = getDictionary(locale);
   const [copied, setCopied] = useState(false);
@@ -43,6 +45,11 @@ export function AgentOnboardingGuide({
   ];
   const completedCount = steps.filter((step) => step.complete).length;
   const isComplete = completedCount === steps.length;
+  const panelClassName = [
+    placement === "main" ? "panel" : "onboarding-panel-rail",
+    "onboarding-panel",
+    isComplete ? "is-complete" : ""
+  ].filter(Boolean).join(" ");
   const prompt = buildAgentSetupPrompt({
     agentName: firstAgentName ?? "YOUR_AGENT_NAME",
     timezone: defaultTimezone
@@ -55,7 +62,7 @@ export function AgentOnboardingGuide({
   }
 
   return (
-    <article className={isComplete ? "panel onboarding-panel is-complete" : "panel onboarding-panel"}>
+    <article className={panelClassName}>
       <div className="onboarding-summary">
         <div className="onboarding-copy">
           <p className="eyebrow subtle">{copy.dashboard.onboardingEyebrow}</p>

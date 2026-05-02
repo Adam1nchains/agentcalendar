@@ -276,6 +276,8 @@
   display: grid;
   gap: 10px;
   padding: 12px 14px;
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  border-radius: 10px;
   border-color: rgba(37, 99, 235, 0.14);
   background: rgba(255, 255, 255, 0.8);
 }
@@ -283,6 +285,11 @@
 .onboarding-panel.is-complete {
   border-color: rgba(22, 163, 74, 0.16);
   background: rgba(255, 255, 255, 0.82);
+}
+
+.onboarding-panel-rail {
+  margin-top: 14px;
+  box-shadow: none;
 }
 
 .onboarding-summary {
@@ -389,6 +396,18 @@
   gap: 8px;
   align-items: center;
   justify-content: flex-end;
+}
+
+.onboarding-panel-rail .onboarding-summary {
+  grid-template-columns: 1fr;
+}
+
+.onboarding-panel-rail .onboarding-actions {
+  justify-content: flex-start;
+}
+
+.onboarding-panel-rail .onboarding-steps {
+  grid-template-columns: 1fr;
 }
 
 .status-row {

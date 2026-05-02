@@ -3,7 +3,6 @@ import { requireUserSession } from "@/lib/auth";
 import { DashboardActivityPanels } from "@/components/dashboard/dashboard-activity-panels";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
-import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
 import {
   addMonths,
@@ -105,18 +104,13 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           closedEventCount={closedEvents.length}
           upcomingEvents={upcomingEvents}
           mostRecentAgentActivity={mostRecentAgentActivity}
+          hasActiveApiKey={hasActiveApiKey}
+          hasAgentEvents={agentEventCount > 0}
+          firstAgentName={firstAgentName}
           enabledAgentId={params?.status === "enabled" ? params.agent : undefined}
         />
 
         <div className="dashboard-main">
-          <AgentOnboardingGuide
-            locale={locale}
-            hasAgents={agents.length > 0}
-            hasActiveApiKey={hasActiveApiKey}
-            hasAgentEvents={agentEventCount > 0}
-            firstAgentName={firstAgentName}
-            defaultTimezone={session.user.timezone}
-          />
           <CalendarOps
             days={days.map((day) => ({
               date: day.date.toISOString(),

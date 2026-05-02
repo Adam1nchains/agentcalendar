@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AgentAccessPanel } from "@/components/dashboard/agent-access-panel";
 import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
+import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
 import { CreateAgentForm } from "@/components/dashboard/create-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
@@ -32,6 +33,9 @@ type DashboardSidebarProps = {
   closedEventCount: number;
   upcomingEvents: SidebarEvent[];
   mostRecentAgentActivity: Date | null;
+  hasActiveApiKey: boolean;
+  hasAgentEvents: boolean;
+  firstAgentName?: string;
   enabledAgentId?: string;
 };
 
@@ -46,6 +50,9 @@ export function DashboardSidebar({
   closedEventCount,
   upcomingEvents,
   mostRecentAgentActivity,
+  hasActiveApiKey,
+  hasAgentEvents,
+  firstAgentName,
   enabledAgentId
 }: DashboardSidebarProps) {
   const copy = getDictionary(locale);
@@ -93,6 +100,15 @@ export function DashboardSidebar({
           </p>
         </div>
         <CreateAgentForm locale={locale} />
+        <AgentOnboardingGuide
+          locale={locale}
+          hasAgents={agents.length > 0}
+          hasActiveApiKey={hasActiveApiKey}
+          hasAgentEvents={hasAgentEvents}
+          firstAgentName={firstAgentName}
+          defaultTimezone={timezone}
+          placement="rail"
+        />
       </article>
 
       <article className="panel panel-rail">
