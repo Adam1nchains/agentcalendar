@@ -206,6 +206,9 @@ Current state:
   events on that date without leaving the dashboard
 - create/edit event forms now hide timezone, status, external reference, and
   raw metadata behind advanced options so ordinary owner scheduling stays simple
+- second calendar polish pass completed: the month header, weekday strip, board
+  framing, day density, event chip weight, and mobile overflow behavior have
+  been tightened
 
 Recommended outcome:
 

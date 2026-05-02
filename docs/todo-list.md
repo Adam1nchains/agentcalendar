@@ -149,6 +149,9 @@ Current state:
 - create/edit event forms now keep agent-oriented technical fields inside an
   advanced-options section, leaving the default form focused on title, time,
   assignment, and notes
+- second calendar polish pass completed: the calendar now has a clearer board
+  frame, stronger month header, tighter day cells, lighter event chips, and
+  safer horizontal overflow on small screens
 
 Why this matters:
 
