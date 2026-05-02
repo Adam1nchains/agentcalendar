@@ -216,6 +216,9 @@ Current state:
 - third calendar polish pass completed: the calendar panel uses adaptive spacing,
   slightly denser day cells, tighter event chips, and lighter empty-day prompts
   so the main surface wastes less space without changing behavior
+- fourth calendar polish pass completed: the dashboard workspace now uses a very
+  light blue background while the calendar panel stays white, giving the primary
+  schedule surface a clearer visual frame
 
 Recommended outcome:
 
