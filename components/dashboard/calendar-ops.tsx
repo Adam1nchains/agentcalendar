@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
+import { CalendarEventFormFields } from "@/components/dashboard/calendar-event-form-fields";
 import { CalendarGrid } from "@/components/dashboard/calendar-grid";
 import { CalendarModal } from "@/components/dashboard/calendar-modal";
 import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
@@ -280,53 +281,12 @@ export function CalendarOps({
       {createDraft ? (
         <CalendarModal locale={locale} title={`${copy.eventForms.createEvent} · ${createDraft.dateKey}`} onClose={closeModal}>
           <form className="stack-form" onSubmit={handleCreateSubmit}>
-            <label>
-              {copy.eventForms.agentOwner}
-              <select name="agentId" defaultValue={createDraft.agentId}>
-                <option value="">{copy.common.personalOnly}</option>
-                {agents.map((agent) => (
-                  <option key={agent.id} value={agent.id}>
-                    {agent.name} ({agent.slug})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {copy.eventForms.title}
-              <input type="text" name="title" defaultValue={createDraft.title} required />
-            </label>
-            <label>
-              {copy.eventForms.description}
-              <textarea name="description" defaultValue={createDraft.description} rows={3} />
-            </label>
-            <label>
-              {copy.eventForms.startTime}
-              <input type="datetime-local" name="startAt" defaultValue={createDraft.startAt} required />
-            </label>
-            <label>
-              {copy.eventForms.endTime}
-              <input type="datetime-local" name="endAt" defaultValue={createDraft.endAt} required />
-            </label>
-            <details className="advanced-fields">
-              <summary>{copy.dashboard.advancedEventOptions}</summary>
-              <p>{copy.dashboard.advancedEventHelp}</p>
-              <label>
-                {copy.eventForms.timezone}
-                <input type="text" name="timezone" defaultValue={createDraft.timezone} required />
-              </label>
-              <label>
-                {copy.eventForms.status}
-                <select name="status" defaultValue={createDraft.status}>
-                  <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
-                  <option value="completed">{translateStatus(locale, "completed")}</option>
-                  <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
-                </select>
-              </label>
-              <label>
-                {copy.eventForms.externalRef}
-                <input type="text" name="externalRef" defaultValue={createDraft.externalRef} />
-              </label>
-            </details>
+            <CalendarEventFormFields
+              locale={locale}
+              values={createDraft}
+              agents={agents}
+              showAgentSelect
+            />
             {error ? <p className="notice error">{error}</p> : null}
             <div className="detail-actions">
               <button type="submit" className="button primary" disabled={isSubmitting}>
@@ -399,45 +359,19 @@ export function CalendarOps({
             <a href={`/events/${editingEvent.id}`} className="text-link inline">
               {copy.common.openFullDetailPage}
             </a>
-            <label>
-              {copy.eventForms.title}
-              <input type="text" name="title" defaultValue={editingEvent.title} required />
-            </label>
-            <label>
-              {copy.eventForms.description}
-              <textarea name="description" defaultValue={editingEvent.description ?? ""} rows={3} />
-            </label>
-            <label>
-              {copy.eventForms.startTime}
-              <input type="datetime-local" name="startAt" defaultValue={toDateTimeLocalValue(new Date(editingEvent.startAt))} required />
-            </label>
-            <label>
-              {copy.eventForms.endTime}
-              <input type="datetime-local" name="endAt" defaultValue={toDateTimeLocalValue(new Date(editingEvent.endAt))} required />
-            </label>
-            <details className="advanced-fields">
-              <summary>{copy.dashboard.advancedEventOptions}</summary>
-              <p>{copy.dashboard.advancedEventHelp}</p>
-              <label>
-                {copy.eventForms.timezone}
-                <input type="text" name="timezone" defaultValue={editingEvent.timezone} required />
-              </label>
-              <label>
-                {copy.eventForms.status}
-                <select name="status" defaultValue={editingEvent.status}>
-                  <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
-                  <option value="completed">{translateStatus(locale, "completed")}</option>
-                  <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
-                </select>
-              </label>
-              <label>
-                {copy.eventForms.externalRef}
-                <input type="text" name="externalRef" defaultValue={editingEvent.externalRef ?? ""} />
-              </label>
-              {editingEvent.metadataJson ? (
-                <pre className="json-inline">{JSON.stringify(editingEvent.metadataJson, null, 2)}</pre>
-              ) : null}
-            </details>
+            <CalendarEventFormFields
+              locale={locale}
+              values={{
+                title: editingEvent.title,
+                description: editingEvent.description ?? "",
+                startAt: toDateTimeLocalValue(new Date(editingEvent.startAt)),
+                endAt: toDateTimeLocalValue(new Date(editingEvent.endAt)),
+                timezone: editingEvent.timezone,
+                externalRef: editingEvent.externalRef ?? "",
+                status: editingEvent.status,
+                metadataJson: editingEvent.metadataJson
+              }}
+            />
             {error ? <p className="notice error">{error}</p> : null}
             <div className="detail-actions">
               <button type="submit" className="button primary" disabled={isSubmitting}>

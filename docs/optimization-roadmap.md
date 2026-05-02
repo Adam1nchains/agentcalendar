@@ -269,6 +269,8 @@ Current state:
   `components/dashboard/calendar-grid.tsx`
 - second split completed: the shared modal shell now lives in
   `components/dashboard/calendar-modal.tsx`
+- third split completed: shared create/edit event fields now live in
+  `components/dashboard/calendar-event-form-fields.tsx`
 - `components/dashboard/calendar-ops.tsx` still owns create/edit/day-agenda
   modal state, submit handlers, and delete handling
 
@@ -282,6 +284,7 @@ Suggested split:
 - `components/dashboard/calendar-grid.tsx` completed
 - `components/dashboard/calendar-cell.tsx`
 - `components/dashboard/calendar-modal.tsx` completed
+- `components/dashboard/calendar-event-form-fields.tsx` completed
 - `components/dashboard/calendar-event-form.tsx`
 - `components/dashboard/use-calendar-event-actions.ts`
 
