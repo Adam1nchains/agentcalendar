@@ -1,0 +1,176 @@
+@media (max-width: 1100px) {
+  .hero-split,
+  .dashboard-layout,
+  .feature-grid-strong,
+  .dashboard-monitor-grid,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .onboarding-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-actions {
+    justify-items: start;
+  }
+
+  .calendar-caption {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .dashboard-topbar,
+  .detail-header,
+  .panel,
+  .card,
+  .auth-card {
+    padding: 24px;
+  }
+
+  .dashboard-topbar,
+  .detail-header,
+  .calendar-header,
+  .panel-heading,
+  .agent-topline,
+  .key-row,
+  .status-row,
+  .event-list li,
+  .audit-row {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .dashboard-title-group {
+    align-items: center;
+  }
+
+  .dashboard-quickbar {
+    right: 140px;
+  }
+
+  .preview-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .onboarding-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendar-header-side {
+    justify-items: start;
+  }
+
+  .calendar-title-row {
+    flex-wrap: wrap;
+  }
+
+  .preview-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(28, 25, 22, 0.08);
+  }
+
+  .calendar-panel {
+    overflow-x: auto;
+  }
+
+  .calendar-board {
+    min-width: 780px;
+  }
+
+  .calendar-grid,
+  .calendar-weekdays {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendar-cell {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    width: min(100%, calc(100% - 20px));
+  }
+
+  .language-switcher {
+    top: 12px;
+    right: 12px;
+  }
+
+  .dashboard-quickbar {
+    top: 56px;
+    right: 12px;
+    left: 12px;
+    justify-content: flex-end;
+  }
+
+  .language-chip {
+    min-height: 32px;
+    padding: 0 8px;
+  }
+
+  .shell,
+  .dashboard-shell,
+  .auth-shell,
+  .detail-shell {
+    padding: 24px 0 44px;
+  }
+
+  .hero h1,
+  .auth-card h1,
+  .dashboard-topbar h1,
+  .detail-header h1 {
+    font-size: clamp(2.2rem, 12vw, 4rem);
+  }
+
+  .dashboard-title-group {
+    gap: 14px;
+  }
+
+  .dashboard-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .preview-grid,
+  .admin-metric-grid,
+  .onboarding-steps,
+  .preview-weekdays {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .admin-record-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-record-stats {
+    justify-content: flex-start;
+  }
+
+  .preview-cell {
+    min-height: auto;
+  }
+
+  .calendar-board {
+    min-width: 760px;
+  }
+}

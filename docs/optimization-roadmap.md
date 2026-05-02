@@ -306,21 +306,26 @@ Suggested split:
 
 Current state:
 
-- `app/globals.css` contains app-wide tokens, layout, forms, dashboard, calendar,
-  modal, audit, and responsive styles
+- `app/globals.css` is now an import manifest rather than a 2000-line stylesheet
+- app-wide visual code is split into focused files under `app/styles/`
+- the split preserves the original class names and cascade order, so it is a
+  low-risk collaboration refactor rather than a visual redesign
 
-Recommended outcome:
-
-- keep global tokens central
-- split large visual areas into focused CSS files or CSS modules
-
-Suggested split:
+Completed split:
 
 - `app/styles/tokens.css`
 - `app/styles/base.css`
-- `app/styles/forms.css`
+- `app/styles/home.css`
 - `app/styles/dashboard.css`
 - `app/styles/calendar.css`
+- `app/styles/admin-detail.css`
+- `app/styles/responsive.css`
+
+Maintenance rule:
+
+- add new styles to the narrowest matching file before adding to `base.css`
+- keep media-query overrides in `responsive.css` unless a component-local file
+  becomes necessary later
 
 ## Phase 5: Control and Observability
 
@@ -435,7 +440,7 @@ Recommended outcome:
 6. Add contributor onboarding and PR review guardrails.
 7. Split the dashboard page into smaller components.
 8. Split the calendar client component.
-9. Split the large global stylesheet.
+9. Use the split stylesheet structure for future UI work.
 10. Add login logs.
 11. Add a minimal super admin model.
 12. Improve API usage visibility.

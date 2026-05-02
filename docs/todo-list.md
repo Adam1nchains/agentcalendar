@@ -111,6 +111,29 @@ Expected outcome:
 
 ## P1: Product UI
 
+### Style organization baseline
+
+Current state:
+
+- the former 2000-line `app/globals.css` has been split into focused files in
+  `app/styles/`
+- `app/globals.css` now only imports tokens, base styles, home, dashboard,
+  calendar, admin/detail, and responsive styles
+- class names and cascade order were preserved, so this is a maintainability
+  refactor rather than a visual behavior change
+
+Why this matters:
+
+- future UI work is less likely to create merge conflicts
+- contributors can find the relevant style area before editing
+- visual polish can proceed without turning one global file into a bottleneck
+
+Expected outcome:
+
+- add new UI styles to the narrowest matching file
+- keep the current split unless a component becomes large enough to justify a
+  dedicated stylesheet
+
 ### 6. Continue improving the left management rail UI
 
 Current state:
