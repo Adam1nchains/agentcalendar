@@ -219,6 +219,10 @@ Current state:
 - fourth calendar polish pass completed: the dashboard workspace now uses a very
   light blue background while the calendar panel stays white, giving the primary
   schedule surface a clearer visual frame
+- fifth calendar polish pass completed: the workspace blue was softened, non-
+  calendar dashboard panels now recede with translucent surfaces, the calendar
+  panel has a stronger white-canvas frame, and the top language/session controls
+  no longer follow page scroll
 
 Recommended outcome:
 

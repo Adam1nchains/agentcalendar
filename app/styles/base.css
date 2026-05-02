@@ -30,7 +30,7 @@ main {
 }
 
 .language-switcher {
-  position: fixed;
+  position: absolute;
   top: 16px;
   right: 16px;
   z-index: 100;
@@ -146,7 +146,7 @@ main {
 }
 
 .dashboard-quickbar {
-  position: fixed;
+  position: absolute;
   top: 16px;
   right: 152px;
   z-index: 100;

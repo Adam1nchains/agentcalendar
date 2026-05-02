@@ -5,7 +5,7 @@
 
 .dashboard-shell {
   background:
-    radial-gradient(circle at 16% 4%, rgba(37, 99, 235, 0.08), transparent 28%),
+    radial-gradient(circle at 16% 4%, rgba(37, 99, 235, 0.05), transparent 28%),
     linear-gradient(180deg, var(--workspace-bg) 0%, var(--workspace-bg-deep) 100%);
   box-shadow: 0 0 0 100vmax var(--workspace-bg);
   clip-path: inset(0 -100vmax);
@@ -28,6 +28,12 @@
   align-items: start;
 }
 
+.dashboard-shell .panel:not(.calendar-panel) {
+  border-color: rgba(37, 99, 235, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.035);
+}
+
 .dashboard-sidebar,
 .dashboard-main {
   display: grid;
@@ -47,7 +53,7 @@
 }
 
 .panel-hero {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.76);
 }
 
 .panel-heading {
@@ -64,7 +70,7 @@
 
 .access-panel {
   background:
-    linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 251, 255, 0.66) 100%);
 }
 
 .status-stack {
