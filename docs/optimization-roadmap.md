@@ -236,6 +236,9 @@ Current state:
 - fourth split completed: agent status, API key controls, revocation actions,
   and agent quick-start handoff now live in
   `components/dashboard/agent-access-panel.tsx`
+- fifth split completed: calendar range calculation, filter parsing, Prisma
+  dashboard queries, and dashboard-derived state now live in
+  `lib/dashboard-data.ts`
 
 Why this matters:
 
@@ -255,7 +258,7 @@ Suggested split:
 - `components/dashboard/dashboard-sidebar.tsx` completed
 - `components/dashboard/agent-access-panel.tsx` completed
 - `components/dashboard/dashboard-activity-panels.tsx` completed
-- `lib/dashboard-data.ts`
+- `lib/dashboard-data.ts` completed
 
 ### 10. Split the calendar client component
 
