@@ -1,8 +1,6 @@
 import Link from "next/link";
-import {
-  AgentAccessPanel,
-  type AgentAccessPanelAgent
-} from "@/components/dashboard/agent-access-panel";
+import { AgentAccessPanel } from "@/components/dashboard/agent-access-panel";
+import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-types";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
 import { CreateAgentForm } from "@/components/dashboard/create-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";

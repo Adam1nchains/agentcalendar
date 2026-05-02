@@ -265,6 +265,9 @@ Suggested split:
 - `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx` completed
 - `components/dashboard/agent-access-panel.tsx` completed
+- `components/dashboard/agent-access-card.tsx` completed
+- `components/dashboard/agent-access-types.ts` completed
+- `components/dashboard/agent-access-utils.ts` completed
 - `components/dashboard/dashboard-activity-panels.tsx` completed
 - `lib/dashboard-data.ts` completed
 

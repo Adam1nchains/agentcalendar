@@ -145,6 +145,9 @@ Current state:
 - key rows are flatter and easier to scan
 - second rail polish pass completed: agent cards now separate identity, status,
   metrics, API key permissions, and key creation into clearer sections
+- the agent access panel has been split so `agent-access-panel.tsx` owns the
+  access-control shell while `agent-access-card.tsx` owns each individual agent
+  card, key list, and key creation controls
 
 Why this matters:
 
