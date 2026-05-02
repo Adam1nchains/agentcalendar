@@ -153,6 +153,9 @@ Current state:
   team
 - upcoming events in the left rail now show both date and time, which is clearer
   when the queue spans multiple days
+- upcoming events now use a compact date/time badge plus a separate title/source
+  block, making the live queue easier to scan without adding new component
+  layers
 
 Why this matters:
 

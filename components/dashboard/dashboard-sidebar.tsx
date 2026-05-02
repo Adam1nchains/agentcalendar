@@ -129,24 +129,28 @@ export function DashboardSidebar({
           <span className="session-chip">{copy.dashboard.queued(upcomingEvents.length)}</span>
         </div>
         {upcomingEvents.length ? (
-          <ul className="event-list event-list-compact">
+          <ul className="event-list event-list-compact upcoming-list">
             {upcomingEvents.map((event) => (
-              <li key={event.id}>
-                <span>
+              <li key={event.id} className="upcoming-row">
+                <span className="upcoming-time">
                   {new Intl.DateTimeFormat(intlLocale, {
                     month: "short",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit"
+                    day: "numeric"
                   }).format(event.startAt)}
+                  <small>
+                    {new Intl.DateTimeFormat(intlLocale, {
+                      hour: "2-digit",
+                      minute: "2-digit"
+                    }).format(event.startAt)}
+                  </small>
                 </span>
-                <div>
+                <div className="upcoming-summary">
                   <strong>
                     <Link href={`/events/${event.id}`} className="event-link">
                       {event.title}
                     </Link>
                   </strong>
-                  <p>
+                  <p className="upcoming-source">
                     {event.agent?.name ?? copy.common.personal} · {event.timezone}
                   </p>
                 </div>

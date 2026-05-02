@@ -177,6 +177,8 @@ Current state:
 - second left-rail polish pass completed: each agent card now separates identity,
   status action, metric cards, API key permissions, and key creation into
   distinct sections
+- upcoming events now use a compact date/time badge plus title/source text, so
+  cross-day queues are easier to scan
 
 Recommended outcome:
 
