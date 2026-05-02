@@ -209,6 +209,8 @@ Current state:
 - second calendar polish pass completed: the month header, weekday strip, board
   framing, day density, event chip weight, and mobile overflow behavior have
   been tightened
+- month navigation now preserves scroll position so users stay focused on the
+  calendar body when switching months
 
 Recommended outcome:
 

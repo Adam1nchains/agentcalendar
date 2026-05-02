@@ -152,6 +152,8 @@ Current state:
 - second calendar polish pass completed: the calendar now has a clearer board
   frame, stronger month header, tighter day cells, lighter event chips, and
   safer horizontal overflow on small screens
+- month navigation now preserves scroll position so the page does not jump back
+  to the top when users switch months
 
 Why this matters:
 
