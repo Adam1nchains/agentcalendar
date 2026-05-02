@@ -174,6 +174,9 @@ Current state:
 - agent metadata now appears as compact tags rather than one dense text line
 - agent/key action buttons are more consistent
 - API key rows are flatter and easier to scan
+- second left-rail polish pass completed: each agent card now separates identity,
+  status action, metric cards, API key permissions, and key creation into
+  distinct sections
 
 Recommended outcome:
 

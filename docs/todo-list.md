@@ -120,6 +120,8 @@ Current state:
 - agent metadata is split into compact scan-friendly tags
 - agent/key action buttons now use a more consistent size
 - key rows are flatter and easier to scan
+- second rail polish pass completed: agent cards now separate identity, status,
+  metrics, API key permissions, and key creation into clearer sections
 
 Why this matters:
 
