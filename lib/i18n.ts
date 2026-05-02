@@ -104,7 +104,7 @@ const dictionaries = {
       createError: "Unable to create account."
     },
     dashboard: {
-      eyebrow: "Protected owner area",
+      eyebrow: "Owner workspace",
       title: "Agent Calendar",
       signedInAs: (email: string) =>
         `Signed in as ${email}. Owners control access on the left, while the live calendar stays visible in the main field.`,
@@ -398,7 +398,7 @@ const dictionaries = {
       createError: "暂时无法创建账户。"
     },
     dashboard: {
-      eyebrow: "受保护的主人区域",
+      eyebrow: "主人工作台",
       title: "Agent Calendar",
       signedInAs: (email: string) =>
         `当前登录账户：${email}。左侧负责管理权限和 agent，右侧主区域保持实时日历视图。`,

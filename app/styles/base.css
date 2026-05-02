@@ -141,8 +141,8 @@ main {
 
 .dashboard-title-group {
   display: flex;
-  align-items: flex-start;
-  gap: 18px;
+  align-items: center;
+  gap: 12px;
 }
 
 .dashboard-quickbar {
@@ -159,21 +159,6 @@ main {
   background: rgba(255, 255, 255, 0.92);
   box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
-}
-
-.dashboard-logo-wrap {
-  flex: 0 0 auto;
-}
-
-.dashboard-logo {
-  display: block;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: #fff;
-  object-fit: cover;
-  box-shadow: var(--shadow);
 }
 
 .actions {

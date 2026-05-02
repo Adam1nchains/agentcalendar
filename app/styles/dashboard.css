@@ -1,6 +1,6 @@
 .dashboard-stage {
   display: grid;
-  gap: 20px;
+  gap: 16px;
 }
 
 .dashboard-shell {
@@ -12,13 +12,32 @@
 }
 
 .dashboard-topbar {
-  border-radius: 12px;
-  padding: 24px 28px;
+  border-radius: 10px;
+  padding: 16px 20px;
   display: flex;
-  gap: 20px;
-  align-items: flex-start;
+  gap: 14px;
+  align-items: center;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 251, 255, 0.86) 100%);
+}
+
+.dashboard-topbar .eyebrow {
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.dashboard-topbar h1 {
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.dashboard-topbar .lede {
+  max-width: 760px;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .dashboard-layout {

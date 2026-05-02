@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { type Locale, getDictionary } from "@/lib/i18n";
@@ -22,16 +21,6 @@ export function DashboardHeader({
     <>
       <section className="dashboard-topbar">
         <div className="dashboard-title-group">
-          <div className="dashboard-logo-wrap">
-            <Image
-              src="/logo.jpg"
-              alt="AgentCalendar logo"
-              width={88}
-              height={88}
-              className="dashboard-logo"
-              priority
-            />
-          </div>
           <div>
             <p className="eyebrow">{copy.dashboard.eyebrow}</p>
             <h1>{copy.dashboard.title}</h1>

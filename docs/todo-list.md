@@ -198,6 +198,8 @@ Current state:
   dashboard panels use translucent surfaces, the calendar panel has a stronger
   white-canvas frame, and the language/session controls stay at the page top
   instead of following scroll
+- dashboard header polish completed: the large circular logo and oversized
+  owner-area hero were removed in favor of a compact workspace header
 
 Why this matters:
 

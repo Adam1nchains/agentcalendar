@@ -223,6 +223,8 @@ Current state:
   calendar dashboard panels now recede with translucent surfaces, the calendar
   panel has a stronger white-canvas frame, and the top language/session controls
   no longer follow page scroll
+- dashboard header polish completed: the large logo-led owner hero was reduced
+  to a compact workspace header so the main calendar gets more vertical space
 
 Recommended outcome:
 
