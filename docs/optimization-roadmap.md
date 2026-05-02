@@ -267,6 +267,8 @@ Current state:
 - first split completed: the visual calendar panel, month navigation, day cells,
   event pills, event grouping, and overflow entry now live in
   `components/dashboard/calendar-grid.tsx`
+- second split completed: the shared modal shell now lives in
+  `components/dashboard/calendar-modal.tsx`
 - `components/dashboard/calendar-ops.tsx` still owns create/edit/day-agenda
   modal state, submit handlers, and delete handling
 
@@ -279,7 +281,7 @@ Suggested split:
 
 - `components/dashboard/calendar-grid.tsx` completed
 - `components/dashboard/calendar-cell.tsx`
-- `components/dashboard/calendar-event-modal.tsx`
+- `components/dashboard/calendar-modal.tsx` completed
 - `components/dashboard/calendar-event-form.tsx`
 - `components/dashboard/use-calendar-event-actions.ts`
 

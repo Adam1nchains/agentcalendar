@@ -1,16 +1,12 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import type { FormEvent } from "react";
 import { useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { CalendarGrid } from "@/components/dashboard/calendar-grid";
-import {
-  type Locale,
-  getDictionary,
-  getIntlLocale,
-  translateStatus
-} from "@/lib/i18n";
+import { CalendarModal } from "@/components/dashboard/calendar-modal";
+import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
 
 type AgentOption = {
   id: string;
@@ -458,33 +454,5 @@ export function CalendarOps({
         </CalendarModal>
       ) : null}
     </>
-  );
-}
-
-type CalendarModalProps = {
-  locale: Locale;
-  title: string;
-  onClose: () => void;
-  children: ReactNode;
-};
-
-function CalendarModal({ locale, title, onClose, children }: CalendarModalProps) {
-  const copy = getDictionary(locale);
-
-  return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true">
-      <div className="modal-card">
-        <div className="modal-header">
-          <div>
-            <p className="eyebrow subtle">{copy.dashboard.visualSchedule}</p>
-            <h2>{title}</h2>
-          </div>
-          <button type="button" className="button secondary button-compact" onClick={onClose}>
-            {copy.common.close}
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
   );
 }
