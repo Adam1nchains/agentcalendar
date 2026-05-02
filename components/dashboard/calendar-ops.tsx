@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
+import { CalendarDayAgenda } from "@/components/dashboard/calendar-day-agenda";
 import { CalendarEventFormFields } from "@/components/dashboard/calendar-event-form-fields";
 import { CalendarGrid } from "@/components/dashboard/calendar-grid";
 import { CalendarModal } from "@/components/dashboard/calendar-modal";
@@ -247,41 +248,13 @@ export function CalendarOps({
           )}
           onClose={closeModal}
         >
-          <div className="day-agenda">
-            <div className="day-agenda-header">
-              <p className="inline-note">{copy.dashboard.dayEventsCount(dayAgenda.events.length)}</p>
-              <button type="button" className="button secondary button-compact" onClick={() => openCreate(dayAgenda.dateKey)}>
-                {copy.eventForms.createEvent}
-              </button>
-            </div>
-            {dayAgenda.events.length ? (
-              <div className="day-agenda-list">
-                {dayAgenda.events.map((event) => (
-                  <button
-                    key={event.id}
-                    type="button"
-                    className={`day-agenda-item status-${event.status}`}
-                    onClick={() => openEdit(event)}
-                  >
-                    <span className="day-agenda-time">
-                      {new Intl.DateTimeFormat(intlLocale, {
-                        hour: "2-digit",
-                        minute: "2-digit"
-                      }).format(new Date(event.startAt))}
-                    </span>
-                    <span className="day-agenda-body">
-                      <strong>{event.title}</strong>
-                      <small>
-                        {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
-                      </small>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <p className="empty-state">{copy.dashboard.noDayEvents}</p>
-            )}
-          </div>
+          <CalendarDayAgenda
+            locale={locale}
+            dateKey={dayAgenda.dateKey}
+            events={dayAgenda.events}
+            onCreate={openCreate}
+            onEdit={openEdit}
+          />
         </CalendarModal>
       ) : null}
 

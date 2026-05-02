@@ -274,6 +274,8 @@ Current state:
 - fourth split completed: create/update/delete fetch calls, API error parsing,
   and submit state now live in
   `components/dashboard/use-calendar-event-actions.ts`
+- fifth split completed: day agenda modal content now lives in
+  `components/dashboard/calendar-day-agenda.tsx`
 - `components/dashboard/calendar-ops.tsx` still owns create/edit/day-agenda
   modal visibility and post-success refresh decisions
 
@@ -285,6 +287,7 @@ Recommended outcome:
 Suggested split:
 
 - `components/dashboard/calendar-grid.tsx` completed
+- `components/dashboard/calendar-day-agenda.tsx` completed
 - `components/dashboard/calendar-cell.tsx`
 - `components/dashboard/calendar-modal.tsx` completed
 - `components/dashboard/calendar-event-form-fields.tsx` completed
