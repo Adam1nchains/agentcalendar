@@ -322,7 +322,28 @@ Suggested split:
 
 ## Phase 5: Control and Observability
 
-### 11. Add user login logs
+### 11. Keep contributor workflow lightweight
+
+Current state:
+
+- GitHub private-repository collaboration is active
+- `CONTRIBUTING.md` now gives new collaborators a single onboarding entry point
+- `.github/pull_request_template.md` now asks contributors to state change type,
+  validation, and deployment impact before review
+- `docs/collaboration-rules.md` remains the concise project policy reference
+
+Recommended outcome:
+
+- keep normal contributors working through branches and pull requests
+- avoid requiring direct Tencent Cloud server access for ordinary development
+- keep PRs small enough to review before automatic beta deployment
+
+Acceptance check:
+
+- a new collaborator can find setup, testing, PR, and deployment expectations
+  without asking for a separate explanation
+
+### 12. Add user login logs
 
 Current state:
 
@@ -335,7 +356,7 @@ Recommended outcome:
 - validate live logging after the beta deployment
 - add super-admin-level login review before opening broader registration
 
-### 12. Add a super admin model
+### 13. Add a super admin model
 
 Current state:
 
@@ -351,7 +372,7 @@ Recommended outcome:
 - validate that non-admin owners cannot access `/admin`
 - add mutation tools later only when the admin workflow is clear
 
-### 13. Improve API usage visibility
+### 14. Improve API usage visibility
 
 Current state:
 
@@ -369,7 +390,7 @@ Recommended outcome:
 
 ## Phase 6: Account Opening
 
-### 14. Keep closed beta for now
+### 15. Keep closed beta for now
 
 Current state:
 
@@ -382,7 +403,7 @@ Recommended outcome:
 - do not open public registration before login logs, account recovery, and
   stronger registration controls are designed
 
-### 15. Plan mature authentication later
+### 16. Plan mature authentication later
 
 Current state:
 
@@ -405,13 +426,14 @@ Recommended outcome:
 3. Add and maintain the lightweight automated testing baseline.
 4. Redesign the left management rail.
 5. Refine the calendar pane.
-6. Split the dashboard page into smaller components.
-7. Split the calendar client component.
-8. Split the large global stylesheet.
-9. Add login logs.
-10. Add a minimal super admin model.
-11. Improve API usage visibility.
-12. Revisit public registration.
+6. Add contributor onboarding and PR review guardrails.
+7. Split the dashboard page into smaller components.
+8. Split the calendar client component.
+9. Split the large global stylesheet.
+10. Add login logs.
+11. Add a minimal super admin model.
+12. Improve API usage visibility.
+13. Revisit public registration.
 
 ## Definition of Done for Each Optimization
 

@@ -11,6 +11,10 @@ Do not push risky or incomplete work directly to `main`.
 
 ## Recommended Contribution Flow
 
+For the full contributor onboarding workflow, start with `CONTRIBUTING.md`.
+Pull requests now use `.github/pull_request_template.md` so reviewers can see
+change type, validation, and deployment impact consistently.
+
 1. Pull the latest repository state
 2. Create a short-lived feature branch
 3. Make and test your changes locally

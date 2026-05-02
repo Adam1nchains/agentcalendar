@@ -75,6 +75,7 @@ Seeded demo account:
 - Password: `AgentCalendarDemo2026!`
 
 Detailed acceptance steps are in [docs/offline-acceptance.md](docs/offline-acceptance.md).
+Contributor onboarding is in [CONTRIBUTING.md](CONTRIBUTING.md).
 Git basics for this repository are in [docs/git-basics.md](docs/git-basics.md).
 Tencent Cloud deployment prep is in [docs/tencent-cloud-deploy.md](docs/tencent-cloud-deploy.md).
 GitHub Actions deployment setup is in [docs/github-actions-deploy.md](docs/github-actions-deploy.md).
