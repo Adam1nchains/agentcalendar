@@ -1,0 +1,59 @@
+name: Feature task
+description: Plan a focused product or platform feature.
+title: "[Feature]: "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep feature work focused. If the task touches auth, deployment, or database schema, call that out clearly.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user need
+      description: What user, owner, agent, or operator problem does this solve?
+      placeholder: "Owners need to... / Agents need to..."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: What should be true when this feature is complete?
+      placeholder: "After this change, a user can..."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Suggested scope
+      description: List the likely files, pages, APIs, or docs involved. Keep this small if possible.
+      placeholder: "app/dashboard/page.tsx, components/dashboard/..., docs/..."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Product area
+      options:
+        - Dashboard calendar
+        - Agent API
+        - Agent access / API keys
+        - Human auth / accounts
+        - Admin / operations
+        - Deployment / infrastructure
+        - Documentation / collaboration
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Acceptance checklist
+      options:
+        - label: User-visible behavior is clear and testable
+        - label: Relevant docs are updated if behavior changes
+        - label: Deployment impact is understood before merge
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / references
+      description: Add screenshots, links, prior discussion, or constraints.

@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible problem in the beta app, API, or deployment.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is broken?
+      placeholder: "When I..., the app..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give exact steps so another contributor can reproduce it.
+      placeholder: |
+        1. Go to...
+        2. Click...
+        3. See...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened? Include error messages if available.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Local development
+        - Offline demo
+        - beta.agentcalendar.net
+        - api.agentcalendar.net
+        - GitHub Actions deployment
+        - Tencent Cloud server
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Add screenshots, browser console output, logs, or API responses if useful.
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - label: Blocks human owner login or dashboard use
+        - label: Blocks agent API usage
+        - label: Affects data correctness
+        - label: Affects deployment or uptime
+        - label: Security-sensitive

@@ -332,11 +332,14 @@ Current state:
 - `CONTRIBUTING.md` now gives new collaborators a single onboarding entry point
 - `.github/pull_request_template.md` now asks contributors to state change type,
   validation, and deployment impact before review
+- `.github/ISSUE_TEMPLATE/` now provides structured forms for feature tasks,
+  bug reports, and UI polish work
 - `docs/collaboration-rules.md` remains the concise project policy reference
 
 Recommended outcome:
 
 - keep normal contributors working through branches and pull requests
+- assign work through scoped GitHub issues with clear acceptance criteria
 - avoid requiring direct Tencent Cloud server access for ordinary development
 - keep PRs small enough to review before automatic beta deployment
 
@@ -344,6 +347,7 @@ Acceptance check:
 
 - a new collaborator can find setup, testing, PR, and deployment expectations
   without asking for a separate explanation
+- a new issue can be assigned without recreating the task context in chat
 
 ### 12. Add user login logs
 

@@ -1,0 +1,48 @@
+name: UI polish
+description: Improve visual hierarchy, interaction clarity, or responsive behavior.
+title: "[UI]: "
+labels: ["ui"]
+body:
+  - type: textarea
+    id: target
+    attributes:
+      label: Target area
+      description: Which page, component, or interaction needs polish?
+      placeholder: "Dashboard calendar / left management rail / modal / mobile layout..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current issue
+      description: What feels confusing, inconsistent, ugly, dense, or hard to use?
+    validations:
+      required: true
+  - type: textarea
+    id: direction
+    attributes:
+      label: Desired direction
+      description: Describe the intended visual or interaction improvement.
+      placeholder: "Cleaner spacing, clearer hierarchy, fewer rounded corners, better mobile behavior..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: Keep the white, clean visual direction
+        - label: Keep the calendar as the main center/right surface
+        - label: Preserve existing behavior unless explicitly changing it
+        - label: Check both English and Chinese copy if text changes
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know the polish worked?
+      placeholder: "Looks aligned at desktop width; remains readable on mobile; buttons are consistent..."
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / references
+      description: Add screenshots or references if available.

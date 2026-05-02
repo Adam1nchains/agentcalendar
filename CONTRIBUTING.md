@@ -28,6 +28,17 @@ Use a short prefix that matches the work:
 - `docs/...` for documentation-only work
 - `refactor/...` for behavior-preserving code cleanup
 
+## Creating Issues
+
+Use the GitHub issue forms when opening work for collaborators:
+
+- `Feature task` for product or platform work
+- `Bug report` for reproducible problems
+- `UI polish` for visual hierarchy, interaction clarity, or responsive behavior
+
+Write the expected outcome and acceptance criteria before implementation starts.
+This keeps issues assignable without extra chat context.
+
 ## Local Setup
 
 Requirements:
