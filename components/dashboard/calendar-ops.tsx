@@ -1,10 +1,10 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
+import { CalendarGrid } from "@/components/dashboard/calendar-grid";
 import {
   type Locale,
   getDictionary,
@@ -83,13 +83,6 @@ function toDateTimeLocalValue(date: Date) {
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
-function toDateKey(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 function startEndDraftFromDate(dateKey: string) {
   const start = new Date(`${dateKey}T09:00:00`);
   const end = new Date(`${dateKey}T10:00:00`);
@@ -122,19 +115,6 @@ export function CalendarOps({
   const [dayAgenda, setDayAgenda] = useState<DayAgenda | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const eventsByDay = useMemo(() => {
-    const map = new Map<string, CalendarEvent[]>();
-
-    for (const event of events) {
-      const key = toDateKey(new Date(event.startAt));
-      const existing = map.get(key) ?? [];
-      existing.push(event);
-      map.set(key, existing);
-    }
-
-    return map;
-  }, [events]);
 
   function openCreate(dateKey: string) {
     const { startAt, endAt } = startEndDraftFromDate(dateKey);
@@ -285,115 +265,21 @@ export function CalendarOps({
 
   return (
     <>
-      <article className="panel calendar-panel">
-        <div className="calendar-header">
-          <div className="calendar-heading">
-            <p className="eyebrow subtle">{copy.dashboard.visualSchedule}</p>
-            <div className="calendar-title-row">
-              <Link href={previousMonthHref} className="calendar-nav" aria-label={copy.dashboard.monthNavPrevious}>
-                {"<"}
-              </Link>
-              <h2>{monthLabel}</h2>
-              <Link href={nextMonthHref} className="calendar-nav" aria-label={copy.dashboard.monthNavNext}>
-                {">"}
-              </Link>
-            </div>
-          </div>
-          <div className="calendar-header-side">
-            <Link href={currentMonthHref} className="button secondary button-compact">
-              {copy.common.today}
-            </Link>
-            <p className="calendar-caption">{caption}</p>
-          </div>
-        </div>
-        <p className="calendar-hint">{copy.dashboard.calendarHint}</p>
-        <div className="calendar-weekdays">
-          {weekDays.map((label) => (
-            <span key={label}>{label}</span>
-          ))}
-        </div>
-        <div className="calendar-grid">
-          {days.map((day) => {
-            const dayEvents = eventsByDay.get(day.key) ?? [];
-            const dayDate = new Date(day.date);
-            const isToday = day.key === todayKey;
-            const isWeekend = [0, 6].includes(dayDate.getDay());
-            const visibleEvents = dayEvents.slice(0, 3);
-
-            return (
-              <article
-                key={day.key}
-                className={[
-                  "calendar-cell",
-                  day.inCurrentMonth ? "" : "is-muted",
-                  isToday ? "is-today" : "",
-                  isWeekend ? "is-weekend" : "",
-                  dayEvents.length ? "has-events" : ""
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                onDoubleClick={() => openCreate(day.key)}
-                aria-label={`${day.key}, ${dayEvents.length} events`}
-              >
-                <div className="calendar-cell-topline">
-                  <span className="calendar-day-number">{dayDate.getDate()}</span>
-                  {dayEvents.length ? <span className="calendar-day-count">{dayEvents.length}</span> : null}
-                </div>
-                {dayEvents.length ? (
-                  <div className="calendar-event-stack">
-                    {visibleEvents.map((event) => (
-                      <button
-                        key={event.id}
-                        type="button"
-                        className={`calendar-event-pill status-${event.status}`}
-                        aria-label={`${event.title}, ${translateStatus(locale, event.status)}`}
-                        onDoubleClick={(mouseEvent) => {
-                          mouseEvent.stopPropagation();
-                          openEdit(event);
-                        }}
-                        onClick={(mouseEvent) => {
-                          mouseEvent.stopPropagation();
-                          openEdit(event);
-                        }}
-                      >
-                        <span className="calendar-event-main">
-                          <span className="calendar-event-time">
-                            {new Intl.DateTimeFormat(intlLocale, {
-                              hour: "2-digit",
-                              minute: "2-digit"
-                            }).format(new Date(event.startAt))}
-                          </span>
-                          <strong>{event.title}</strong>
-                        </span>
-                        <small className="calendar-event-agent">{event.agent?.name ?? copy.common.personal}</small>
-                      </button>
-                    ))}
-                    {dayEvents.length > visibleEvents.length ? (
-                      <button
-                        type="button"
-                        className="calendar-more"
-                        aria-label={copy.dashboard.openDayEvents}
-                        onDoubleClick={(mouseEvent) => {
-                          mouseEvent.stopPropagation();
-                          openDayAgenda(day.key, dayEvents);
-                        }}
-                        onClick={(mouseEvent) => {
-                          mouseEvent.stopPropagation();
-                          openDayAgenda(day.key, dayEvents);
-                        }}
-                      >
-                        {copy.dashboard.moreItems(dayEvents.length - visibleEvents.length)}
-                      </button>
-                    ) : null}
-                  </div>
-                ) : (
-                  <p className="calendar-empty">{copy.dashboard.dayDoubleClick}</p>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </article>
+      <CalendarGrid
+        locale={locale}
+        days={days}
+        weekDays={weekDays}
+        events={events}
+        caption={caption}
+        monthLabel={monthLabel}
+        todayKey={todayKey}
+        previousMonthHref={previousMonthHref}
+        nextMonthHref={nextMonthHref}
+        currentMonthHref={currentMonthHref}
+        onCreate={openCreate}
+        onEdit={openEdit}
+        onOpenDayAgenda={openDayAgenda}
+      />
 
       {createDraft ? (
         <CalendarModal locale={locale} title={`${copy.eventForms.createEvent} · ${createDraft.dateKey}`} onClose={closeModal}>
