@@ -57,7 +57,9 @@ export function DashboardSidebar({
           <span className="agent-invite-caret" aria-hidden="true">▾</span>
         </summary>
         <div className="sidebar-primary-action-body">
-          <InviteAgentForm locale={locale} defaultTimezone={timezone} />
+          <div className="sidebar-primary-action-body-inner">
+            <InviteAgentForm locale={locale} defaultTimezone={timezone} />
+          </div>
         </div>
       </details>
 
