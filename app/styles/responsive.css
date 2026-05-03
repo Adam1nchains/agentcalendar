@@ -24,6 +24,7 @@
 @media (max-width: 900px) {
   .dashboard-shell {
     width: min(100%, calc(100% - 32px));
+    padding-top: 24px;
   }
 
   .hero,
@@ -116,6 +117,7 @@
 
   .dashboard-shell {
     width: min(100%, calc(100% - 20px));
+    padding-top: 18px;
   }
 
   .shell,
