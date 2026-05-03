@@ -105,7 +105,6 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
     try {
       await navigator.clipboard.writeText(value);
       setCopyState(nextState);
-      window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
       setError(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy it manually.");
     }
@@ -128,7 +127,12 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
           <div className="invite-package-actions">
             <button
               type="button"
-              className="button primary button-compact"
+              className={[
+                "button primary button-compact invite-copy-button",
+                copyState === "prompt" ? "is-copied" : ""
+              ]
+                .filter(Boolean)
+                .join(" ")}
               onClick={() => copyText(setupPrompt, "prompt")}
             >
               {copyState === "prompt" ? copy.dashboard.copied : copy.dashboard.copyAgentInvitePrompt}
@@ -136,7 +140,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
           </div>
           <p>{copy.dashboard.prefixStored(invitePackage.apiKey.keyPrefix)}</p>
           <div className="invite-package-secondary-actions">
-            <button type="button" className="button secondary button-compact" onClick={finishInviteFlow}>
+            <button type="button" className="button secondary button-compact button-block" onClick={finishInviteFlow}>
               {copy.dashboard.inviteDone}
             </button>
           </div>
