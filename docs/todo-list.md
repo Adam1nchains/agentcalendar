@@ -291,6 +291,8 @@ Current state:
 - deployment now waits for the local health route after restarting the app
 - `.dockerignore` now keeps Docker builds aligned with deployable source files
   even if stale files remain on the beta server from earlier SCP uploads
+- the current stale-file guard also excludes removed onboarding surfaces such
+  as the old create-agent form, language switcher, and create-agent-only route
 - broader uptime alerting is still mostly manual
 
 Why this matters:

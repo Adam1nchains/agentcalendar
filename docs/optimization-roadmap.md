@@ -61,6 +61,8 @@ Current state:
   remote files left by overwrite-only SCP uploads
 - the agent creation surface has been simplified to the one-step invite flow;
   the old create-agent-only UI and route have been removed
+- deleted onboarding files are explicitly excluded from Docker builds while the
+  current SCP deployment remains overwrite-only
 
 Why this matters:
 

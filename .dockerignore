@@ -39,4 +39,7 @@ topic-2-initial-framework.md
 # because the current SCP deploy overwrites files but does not delete stale
 # ones. Excluding them keeps Docker builds aligned with the current repository.
 components/dashboard/agent-quickstart-card.tsx
+components/dashboard/create-agent-form.tsx
 components/dashboard/create-api-key-form.tsx
+components/shared/language-switcher.tsx
+app/api/agents/route.ts
