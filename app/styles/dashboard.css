@@ -4,6 +4,7 @@
 }
 
 .dashboard-shell {
+  width: min(1880px, calc(100% - 48px));
   background:
     radial-gradient(circle at 16% 4%, rgba(37, 99, 235, 0.05), transparent 28%),
     linear-gradient(180deg, var(--workspace-bg) 0%, var(--workspace-bg-deep) 100%);
@@ -65,8 +66,8 @@
 
 .dashboard-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(272px, 320px) minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 
