@@ -129,6 +129,9 @@ Current state:
   left owner workspace
 - the owner workspace now offers an `Invite an agent` flow that creates the
   agent plus first API key together
+- the invite flow is promoted to the top of the left rail as the primary action
+- agent filtering is presented as an `Agent calendars` checklist so owners can
+  quickly decide which agent schedules are visible
 - the strip keeps setup progress and the copyable agent setup prompt visible
 - the full checklist is folded into the strip, and the main workspace now starts
   directly with the calendar

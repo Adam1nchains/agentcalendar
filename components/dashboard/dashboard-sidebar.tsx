@@ -60,7 +60,18 @@ export function DashboardSidebar({
 
   return (
     <aside className="dashboard-sidebar">
-      <article className="panel panel-rail panel-hero">
+      <details className="sidebar-primary-action">
+        <summary className="agent-invite-summary">
+          <span className="agent-invite-plus" aria-hidden="true">+</span>
+          <span>{copy.dashboard.inviteAgentTitle}</span>
+          <span className="agent-invite-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div className="sidebar-primary-action-body">
+          <InviteAgentForm locale={locale} defaultTimezone={timezone} />
+        </div>
+      </details>
+
+      <article className="panel panel-rail panel-hero workspace-snapshot">
         <p className="eyebrow">{copy.dashboard.ownerControls}</p>
         <h2>{monthLabel}</h2>
         <div className="status-stack section-gap-tight">
@@ -77,29 +88,23 @@ export function DashboardSidebar({
             <strong>{closedEventCount}</strong>
           </div>
         </div>
-        <div className="section-gap-tight filter-stack">
-          <div className="panel-heading compact-heading">
-            <div>
-              <p className="eyebrow subtle">{copy.dashboard.scope}</p>
-              <h2>{copy.dashboard.agentFilter}</h2>
-            </div>
-          </div>
-          <AgentFilterPanel
-            locale={locale}
-            agents={agents.map((agent) => ({ id: agent.id, name: agent.name }))}
-            selectedAgentIds={selectedAgentIds}
-          />
-          <p className="empty-state">
-            {selectedAgents.length === 1
-              ? copy.dashboard.viewingOnly(selectedAgents[0].name)
-              : selectedAgents.length > 1
-                ? (locale === "zh"
-                    ? `当前查看 ${selectedAgents.length} 个 agent 的组合日程。`
-                    : `Viewing the combined schedule for ${selectedAgents.length} agents.`)
-                : copy.dashboard.viewingAll}
-          </p>
-        </div>
-        <InviteAgentForm locale={locale} defaultTimezone={timezone} />
+      </article>
+
+      <article className="panel panel-rail agent-calendar-card">
+        <AgentFilterPanel
+          locale={locale}
+          agents={agents.map((agent) => ({ id: agent.id, name: agent.name }))}
+          selectedAgentIds={selectedAgentIds}
+        />
+        <p className="empty-state">
+          {selectedAgents.length === 1
+            ? copy.dashboard.viewingOnly(selectedAgents[0].name)
+            : selectedAgents.length > 1
+              ? (locale === "zh"
+                  ? `当前查看 ${selectedAgents.length} 个 agent 的组合日程。`
+                  : `Viewing the combined schedule for ${selectedAgents.length} agents.`)
+              : copy.dashboard.viewingAll}
+        </p>
         <AgentOnboardingGuide
           locale={locale}
           hasAgents={agents.length > 0}

@@ -114,6 +114,7 @@ const dictionaries = {
       needsReview: "Needs review",
       scope: "Scope",
       agentFilter: "Agent filter",
+      agentCalendars: "Agent calendars",
       allAgents: "All agents",
       viewingOnly: (name: string) => `Viewing only ${name}.`,
       viewingAll:
@@ -420,6 +421,7 @@ const dictionaries = {
       needsReview: "待复核",
       scope: "范围",
       agentFilter: "Agent 筛选",
+      agentCalendars: "Agent 日历",
       allAgents: "全部 agent",
       viewingOnly: (name: string) => `当前仅查看 ${name}。`,
       viewingAll: "当前展示所有已启用 agent 的组合日程。",

@@ -36,6 +36,10 @@ Current state:
   owner workspace
 - the primary agent creation path is now `Invite an agent`, which creates both
   the agent identity and its first API key
+- `Invite an agent` is now promoted as the first left-rail action, similar to a
+  calendar app's primary create button
+- agent filtering now appears as an `Agent calendars` checklist, closer to the
+  way calendar products expose selectable calendars
 - the strip keeps progress and the setup-prompt copy action visible
 - the detailed four-step checklist is folded into the strip so the calendar
   starts as the first panel in the main workspace and remains the primary visual
