@@ -142,14 +142,16 @@ Current state:
 - the invite flow now uses one main copy action because the generated prompt
   already includes the docs URL and API key
 - the post-submit state now hides the input fields, shows that the invite
-  package is ready, and closes the panel after the owner copies the agent prompt
+  package is ready, keeps the panel open after copying the prompt, and closes
+  only when the owner clicks `Done`
 - agent filtering is presented as an `Agent calendars` checklist so owners can
   quickly decide which agent schedules are visible
 - the previous `First agent setup` strip has been removed from the left rail
   because it duplicated the now-primary invite flow
 - invite packages now emphasize one recommended handoff action: keep the raw
   API key visible for transparency, but ask owners to copy the complete prompt
-  for agents instead of copying the key separately
+  for agents instead of copying the key separately; the extra invite-another
+  action has been removed to keep the completion state simple
 - agent calendar cards now avoid repeating the slug under the display name, and
   clicking an agent from the default all-agents state focuses that agent instead
   of behaving like an accidental exclusion

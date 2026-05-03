@@ -101,15 +101,10 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
     window.setTimeout(resetInviteFlow, 180);
   }
 
-  async function copyText(value: string, nextState: "prompt", finishAfterCopy = false) {
+  async function copyText(value: string, nextState: "prompt") {
     try {
       await navigator.clipboard.writeText(value);
       setCopyState(nextState);
-      if (finishAfterCopy) {
-        window.setTimeout(finishInviteFlow, 900);
-        return;
-      }
-
       window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
       setError(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy it manually.");
@@ -134,7 +129,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
             <button
               type="button"
               className="button primary button-compact"
-              onClick={() => copyText(setupPrompt, "prompt", true)}
+              onClick={() => copyText(setupPrompt, "prompt")}
             >
               {copyState === "prompt" ? copy.dashboard.copied : copy.dashboard.copyAgentInvitePrompt}
             </button>
@@ -143,9 +138,6 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
           <div className="invite-package-secondary-actions">
             <button type="button" className="button secondary button-compact" onClick={finishInviteFlow}>
               {copy.dashboard.inviteDone}
-            </button>
-            <button type="button" className="button secondary button-compact" onClick={resetInviteFlow}>
-              {copy.dashboard.inviteAnother}
             </button>
           </div>
         </div>

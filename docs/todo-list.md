@@ -41,15 +41,16 @@ Current state:
 - the invite flow now exposes one main copy action: a prompt that already
   includes the API docs URL and the generated key
 - after an invite is generated, the form now switches to a completion state
-  instead of asking for the agent name again; copying the agent prompt closes the
-  invite panel so the owner can continue working from the calendar
+  instead of asking for the agent name again; copying the agent prompt only
+  confirms the copy action, and the panel closes when the owner clicks `Done`
 - agent filtering now appears as an `Agent calendars` checklist, closer to the
   way calendar products expose selectable calendars
 - the previous `First agent setup` strip has been removed from the left rail
   because it duplicated the now-primary invite flow
 - the invite package now keeps the one-time API key visible but removes the
   lower-value standalone copy-key button; owners use the single prompt-copy
-  action as the recommended handoff path
+  action as the recommended handoff path, followed by one explicit `Done`
+  action
 - the `Agent calendars` list now shows only useful counts under each agent name
   and treats an agent click from `All agents` mode as a focus action for that
   one agent
