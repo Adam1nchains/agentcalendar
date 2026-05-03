@@ -52,10 +52,6 @@
     right: 140px;
   }
 
-  .preview-layout {
-    grid-template-columns: 1fr;
-  }
-
   .admin-metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -73,9 +69,8 @@
     flex-wrap: wrap;
   }
 
-  .preview-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid rgba(28, 25, 22, 0.08);
+  .hero-preview {
+    min-height: 340px;
   }
 
   .calendar-panel {
@@ -89,10 +84,6 @@
   .calendar-grid,
   .calendar-weekdays {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-
-  .preview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .calendar-cell {
@@ -136,10 +127,17 @@
     gap: 10px;
   }
 
-  .preview-grid,
-  .admin-metric-grid,
-  .preview-weekdays {
+  .admin-metric-grid {
     grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .hero-preview {
+    min-height: 260px;
+    padding: 0;
+  }
+
+  .hero-illustration {
+    width: 112%;
   }
 
   .admin-record-row {
@@ -157,10 +155,6 @@
 
   .admin-action-row {
     justify-content: flex-start;
-  }
-
-  .preview-cell {
-    min-height: auto;
   }
 
   .calendar-board {

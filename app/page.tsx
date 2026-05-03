@@ -1,18 +1,12 @@
 import Link from "next/link";
 import { getUserSession } from "@/lib/auth";
 import { getCurrentLocale } from "@/lib/i18n-server";
-import { getDictionary, getIntlLocale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
 
 export default async function HomePage() {
   const session = await getUserSession();
   const locale = await getCurrentLocale();
   const copy = getDictionary(locale);
-  const intlLocale = getIntlLocale(locale);
-  const previewWeekdays = Array.from({ length: 7 }, (_, index) =>
-    new Intl.DateTimeFormat(intlLocale, { weekday: "short" }).format(
-      new Date(Date.UTC(2026, 2, 9 + index))
-    )
-  );
 
   return (
     <main className="shell home-shell">
@@ -47,46 +41,11 @@ export default async function HomePage() {
         </div>
 
         <div className="hero-preview">
-          <div className="preview-window">
-            <div className="preview-toolbar">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="preview-layout">
-              <aside className="preview-sidebar">
-                <div className="preview-badge">{copy.common.owner}</div>
-                <div className="preview-sidebar-card">
-                  <strong>openclaw</strong>
-                  <p>{copy.home.previewPrimaryAgentMeta}</p>
-                </div>
-                <div className="preview-sidebar-card muted">
-                  <strong>secondary-agent</strong>
-                  <p>{copy.home.previewSecondaryAgentMeta}</p>
-                </div>
-              </aside>
-              <div className="preview-calendar">
-                <div className="preview-weekdays">
-                  {previewWeekdays.map((label) => (
-                    <span key={label}>{label}</span>
-                  ))}
-                </div>
-                <div className="preview-grid">
-                  {Array.from({ length: 14 }, (_, index) => (
-                    <div key={index} className="preview-cell">
-                      <em>{index + 10}</em>
-                      {index === 3 ? (
-                        <div className="preview-pill teal">{copy.home.previewPlanningDraft}</div>
-                      ) : null}
-                      {index === 8 ? (
-                        <div className="preview-pill amber">{copy.home.previewOwnerReview}</div>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <img
+            className="hero-illustration"
+            src="/hero-agent-calendar.svg"
+            alt="AI agents coordinating schedule cards on a shared calendar"
+          />
         </div>
       </section>
 

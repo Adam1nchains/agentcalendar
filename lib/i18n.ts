@@ -61,11 +61,7 @@ const dictionaries = {
         "Credentials login today, Google sign-in ready later",
         "Portable deployment with Docker and PostgreSQL",
         "Per-agent API keys, revocation, and owner-side event control"
-      ],
-      previewPrimaryAgentMeta: "active · 1 live key",
-      previewSecondaryAgentMeta: "disabled · needs rotation",
-      previewPlanningDraft: "09:30 Planning draft",
-      previewOwnerReview: "14:00 Owner review"
+      ]
     },
     login: {
       eyebrow: "Human access",
@@ -431,11 +427,7 @@ const dictionaries = {
         "当前支持邮箱密码登录，后续可接入 Google 登录",
         "基于 Docker 与 PostgreSQL 的可迁移部署",
         "每个 agent 独立 API key，可撤销，可由主人直接控制事件"
-      ],
-      previewPrimaryAgentMeta: "启用中 · 1 个有效 key",
-      previewSecondaryAgentMeta: "已禁用 · 需要轮换",
-      previewPlanningDraft: "09:30 计划草稿",
-      previewOwnerReview: "14:00 主人审阅"
+      ]
     },
     login: {
       eyebrow: "人类入口",
