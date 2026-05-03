@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getCurrentLocale } from "@/lib/i18n-server";
-import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,10 +16,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale === "zh" ? "zh-CN" : "en"}>
-      <body>
-        <LanguageSwitcher locale={locale} />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

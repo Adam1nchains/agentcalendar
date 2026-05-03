@@ -5,16 +5,17 @@ type LoginFormProps = {
   locale: Locale;
   error?: string;
   registered?: boolean;
-  allowRegistration?: boolean;
+  registrationMode?: "open" | "preview";
 };
 
 export function LoginForm({
   locale,
   error,
   registered = false,
-  allowRegistration = false
+  registrationMode = "preview"
 }: LoginFormProps) {
   const copy = getDictionary(locale);
+  const registrationIsOpen = registrationMode === "open";
   const errorMessages: Record<string, string> = {
     CredentialsSignin: copy.login.errorCredentials,
     default: copy.login.errorDefault
@@ -58,16 +59,17 @@ export function LoginForm({
         </button>
       </form>
       <p className="inline-note">{copy.login.googleNote}</p>
-      {allowRegistration ? (
-        <p className="switch-link">
-          {copy.login.registrationEnabledPrompt}{" "}
-          <Link href="/register" className="text-link inline">
-            {copy.login.createOne}
-          </Link>
-        </p>
-      ) : (
-        <p className="switch-link">{copy.login.closedBetaPrompt}</p>
-      )}
+      <p className="switch-link">
+        {registrationIsOpen
+          ? copy.login.registrationEnabledPrompt
+          : copy.login.registrationPreviewPrompt}{" "}
+        <Link href="/register" className="text-link inline">
+          {registrationIsOpen ? copy.login.createOne : copy.login.previewRegistration}
+        </Link>
+      </p>
+      {!registrationIsOpen ? (
+        <p className="inline-note">{copy.login.closedBetaPrompt}</p>
+      ) : null}
     </>
   );
 }

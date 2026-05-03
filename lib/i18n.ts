@@ -75,6 +75,8 @@ const dictionaries = {
       errorCredentials: "Email or password is incorrect.",
       errorDefault: "Unable to sign in right now.",
       registrationEnabledPrompt: "Need an account?",
+      registrationPreviewPrompt: "Want to see registration?",
+      previewRegistration: "Preview registration",
       createOne: "Create one",
       closedBetaPrompt:
         "Closed beta mode is enabled. Ask the owner for a pre-issued test account.",
@@ -98,6 +100,11 @@ const dictionaries = {
         "Use 14+ characters with uppercase, lowercase, number, and symbol. Do not include your email name.",
       submit: "Create account",
       submitLoading: "Creating account...",
+      previewSubmit: "Preview account request",
+      previewNotice:
+        "Demo request captured locally. Public self-service registration is still closed for beta.",
+      previewModeNote:
+        "This is a demo registration screen. It shows the intended onboarding flow without creating a live account.",
       note:
         "Password accounts ship first. Google one-tap can be layered onto this user model later.",
       alreadyRegistered: "Already registered?",
@@ -387,6 +394,8 @@ const dictionaries = {
       errorCredentials: "邮箱或密码不正确。",
       errorDefault: "暂时无法登录。",
       registrationEnabledPrompt: "还没有账户？",
+      registrationPreviewPrompt: "想查看注册流程？",
+      previewRegistration: "预览注册",
       createOne: "创建一个",
       closedBetaPrompt: "当前处于封闭测试阶段，请向管理员获取预置测试账户。",
       googleNote: "后续可以在不替换当前账户模型的前提下接入 Google 登录。"
@@ -407,6 +416,10 @@ const dictionaries = {
         "请使用 14 位以上字符，并包含大小写字母、数字和符号。不要包含邮箱名前缀。",
       submit: "创建账户",
       submitLoading: "正在创建账户...",
+      previewSubmit: "预览账户申请",
+      previewNotice: "演示申请已在本页确认。封闭测试期间仍不会创建真实账户。",
+      previewModeNote:
+        "这是演示注册界面，用来展示未来开户注册流程，不会创建真实账户。",
       note: "第一阶段先提供密码账户，后续可在此模型上增加 Google 一键登录。",
       alreadyRegistered: "已经注册过？",
       createError: "暂时无法创建账户。"

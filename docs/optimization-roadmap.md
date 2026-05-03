@@ -443,6 +443,10 @@ Current state:
 
 - public registration is disabled
 - beta users are manually issued
+- the login page now exposes a registration preview entry so demos can show the
+  intended signup path
+- the disabled-registration state renders a realistic form preview, but it does
+  not call the registration API or create accounts
 
 Recommended outcome:
 
@@ -466,6 +470,19 @@ Recommended outcome:
   abuse controls are designed
 - later evaluate Google sign-in once the credentials flow is operationally safe
 
+### 17. Re-enable bilingual UI later
+
+Current state:
+
+- the Chinese dictionary and language switcher component remain in the project
+- the demo build hides the language switcher and pins the UI to English
+
+Recommended outcome:
+
+- treat bilingual support as the lowest-priority demo item
+- restore it only when the team is ready to QA every visible auth, dashboard,
+  modal, and agent handoff string in both languages
+
 ## Recommended Execution Order
 
 1. Review and reduce database port exposure.
@@ -481,6 +498,7 @@ Recommended outcome:
 11. Add a minimal super admin model.
 12. Improve API usage visibility.
 13. Revisit public registration.
+14. Re-enable bilingual UI after the core demo is stable.
 
 ## Definition of Done for Each Optimization
 

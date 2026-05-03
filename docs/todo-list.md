@@ -128,6 +128,10 @@ Current state:
 
 - the project is still in closed beta
 - public registration is intentionally disabled
+- the sign-in page links to a demo registration screen so the onboarding path
+  can be shown during demos without opening self-service signup
+- when public registration is disabled, the registration form is a non-mutating
+  preview and does not create real accounts
 - password policy is centralized in `lib/password-policy.json`
 - the registration API enforces the shared password policy
 - the closed-beta user generator reads the same policy
@@ -140,6 +144,7 @@ Why this matters:
 Expected outcome:
 
 - keep public registration closed for now
+- use the registration preview only for product demos and onboarding discussion
 - add email verification, password reset, and abuse controls before opening
   self-service signup
 - keep account security rules current in `docs/account-security.md`
@@ -352,3 +357,25 @@ Expected outcome:
 
 - keep a clear note of where the current model intentionally stops
 - revisit when team/shared-account scenarios become real
+
+## P3: Deferred Demo Polish
+
+### 14. Revisit bilingual UI after the core demo
+
+Current state:
+
+- English and Chinese dictionaries still exist in the codebase
+- the visible language switcher is hidden for the current demo
+- the server-side locale is pinned to English so the demo remains consistent
+
+Why this matters:
+
+- bilingual support is useful for later Chinese beta users
+- it is not necessary for the current demo and adds QA surface area
+
+Expected outcome:
+
+- keep the bilingual code path dormant for now
+- restore the language switcher only after the main product flows are stable
+- when restored, test all dashboard, auth, modal, and agent invite copy in both
+  languages

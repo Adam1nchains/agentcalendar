@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           locale={locale}
           error={params?.error}
           registered={params?.registered === "1"}
-          allowRegistration={registrationEnabled}
+          registrationMode={registrationEnabled ? "open" : "preview"}
         />
         <Link href="/" className="text-link">
           {copy.common.backToHome}

@@ -14,19 +14,13 @@ export default async function RegisterPage() {
       <section className="auth-card">
         <p className="eyebrow">{copy.register.eyebrow}</p>
         <h1>{registrationEnabled ? copy.register.titleOpen : copy.register.titleClosed}</h1>
-        {registrationEnabled ? (
-          <RegisterForm locale={locale} />
-        ) : (
-          <>
-            <p className="notice">{copy.register.closedNote}</p>
-            <p className="switch-link">
-              {copy.register.alreadyHaveTestAccount}{" "}
-              <Link href="/login" className="text-link inline">
-                {copy.register.signIn}
-              </Link>
-            </p>
-          </>
-        )}
+        {!registrationEnabled ? (
+          <p className="notice">{copy.register.closedNote}</p>
+        ) : null}
+        <RegisterForm
+          locale={locale}
+          mode={registrationEnabled ? "open" : "preview"}
+        />
         <Link href="/" className="text-link">
           {copy.common.backToHome}
         </Link>
