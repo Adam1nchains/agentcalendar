@@ -14,14 +14,6 @@
     padding-right: 0;
   }
 
-  .onboarding-summary {
-    grid-template-columns: 1fr;
-  }
-
-  .onboarding-actions {
-    justify-content: flex-start;
-  }
-
   .calendar-caption {
     max-width: none;
     text-align: left;
@@ -64,10 +56,6 @@
   }
 
   .admin-metric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .onboarding-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -141,7 +129,6 @@
 
   .preview-grid,
   .admin-metric-grid,
-  .onboarding-steps,
   .preview-weekdays {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }

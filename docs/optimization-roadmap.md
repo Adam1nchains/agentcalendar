@@ -136,8 +136,6 @@ Acceptance check:
 Current state:
 
 - the system works end to end
-- the owner dashboard now includes a compact first-use setup strip inside the
-  left owner workspace
 - the owner workspace now offers an `Invite an agent` flow that creates the
   agent plus first API key together
 - the invite flow is promoted to the top of the left rail as the primary action
@@ -147,14 +145,8 @@ Current state:
   package is ready, and closes the panel after the owner copies the agent prompt
 - agent filtering is presented as an `Agent calendars` checklist so owners can
   quickly decide which agent schedules are visible
-- the strip keeps setup progress and the copyable agent setup prompt visible
-- the full checklist is folded into the strip, and the main workspace now starts
-  directly with the calendar
-- the checklist sequence is:
-  1. create agent
-  2. create API key
-  3. give API docs and key to the agent
-  4. verify the agent-created event on the calendar
+- the previous `First agent setup` strip has been removed from the left rail
+  because it duplicated the now-primary invite flow
 
 Recommended outcome:
 

@@ -32,8 +32,6 @@ Expected outcome:
 Current state:
 
 - the system works end to end
-- the dashboard now nests a compact first-agent setup strip inside the left
-  owner workspace
 - the primary agent creation path is now `Invite an agent`, which creates both
   the agent identity and its first API key
 - `Invite an agent` is now promoted as the first left-rail action, similar to a
@@ -47,13 +45,8 @@ Current state:
   invite panel so the owner can continue working from the calendar
 - agent filtering now appears as an `Agent calendars` checklist, closer to the
   way calendar products expose selectable calendars
-- the strip keeps progress and the setup-prompt copy action visible
-- the detailed four-step checklist is folded into the strip so the calendar
-  starts as the first panel in the main workspace and remains the primary visual
-  area
-- the checklist tracks whether the owner has created an agent, created an
-  active API key, handed the setup prompt to an agent, and received an
-  agent-created event
+- the previous `First agent setup` strip has been removed from the left rail
+  because it duplicated the now-primary invite flow
 
 Why this matters:
 

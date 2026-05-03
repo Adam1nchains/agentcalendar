@@ -124,8 +124,7 @@ export async function loadDashboardData({
     calendarEvents,
     upcomingEvents,
     recentChanges,
-    closedEvents,
-    agentEventCount
+    closedEvents
   ] = await Promise.all([
     prisma.agent.findMany({
       where: {
@@ -244,19 +243,10 @@ export async function loadDashboardData({
           }
         }
       }
-    }),
-    prisma.event.count({
-      where: {
-        userId,
-        deletedAt: null,
-        source: "agent"
-      }
     })
   ]);
 
   const selectedAgents = agents.filter((agent) => selectedAgentIds.includes(agent.id));
-  const hasActiveApiKey = agents.some((agent) => agent.apiKeys.length > 0);
-  const firstAgentName = agents[0]?.name;
   const scheduledThisMonthCount = calendarEvents.filter(
     (event) => event.status === "scheduled"
   ).length;
@@ -275,10 +265,7 @@ export async function loadDashboardData({
     upcomingEvents,
     recentChanges,
     closedEvents,
-    agentEventCount,
     selectedAgents,
-    hasActiveApiKey,
-    firstAgentName,
     scheduledThisMonthCount
   };
 }

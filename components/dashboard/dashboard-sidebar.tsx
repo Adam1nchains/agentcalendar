@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
-import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
 import { InviteAgentForm } from "@/components/dashboard/invite-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
@@ -31,9 +30,6 @@ type DashboardSidebarProps = {
   scheduledThisMonthCount: number;
   closedEventCount: number;
   upcomingEvents: SidebarEvent[];
-  hasActiveApiKey: boolean;
-  hasAgentEvents: boolean;
-  firstAgentName?: string;
   enabledAgentId?: string;
 };
 
@@ -47,9 +43,6 @@ export function DashboardSidebar({
   scheduledThisMonthCount,
   closedEventCount,
   upcomingEvents,
-  hasActiveApiKey,
-  hasAgentEvents,
-  firstAgentName,
   enabledAgentId
 }: DashboardSidebarProps) {
   const copy = getDictionary(locale);
@@ -104,15 +97,6 @@ export function DashboardSidebar({
                   : `Viewing the combined schedule for ${selectedAgents.length} agents.`)
               : copy.dashboard.viewingAll}
         </p>
-        <AgentOnboardingGuide
-          locale={locale}
-          hasAgents={agents.length > 0}
-          hasActiveApiKey={hasActiveApiKey}
-          hasAgentEvents={hasAgentEvents}
-          firstAgentName={firstAgentName}
-          defaultTimezone={timezone}
-          placement="rail"
-        />
       </article>
 
       <article className="panel panel-rail">

@@ -28,6 +28,7 @@ export function AgentManagementCard({
   onCalendarVisibilityChange
 }: AgentManagementCardProps) {
   const copy = getDictionary(locale);
+  const statusLabel = translateStatus(locale, agent.status);
 
   return (
     <section className="agent-card rail-agent-card">
@@ -48,10 +49,11 @@ export function AgentManagementCard({
           <div className="agent-identity">
             <div className="agent-name-row">
               <EditableAgentName locale={locale} agentId={agent.id} name={agent.name} />
-              <span className={agent.status === "active" ? "badge" : "badge warning"}>
-                {translateStatus(locale, agent.status)}
-              </span>
             </div>
+            <p className={`agent-status-line status-${agent.status}`}>
+              <span aria-hidden="true" />
+              {statusLabel}
+            </p>
             <p className="agent-slug">
               {copy.dashboard.agentMeta(agent.slug, agent._count.events, agent._count.apiKeys)}
             </p>

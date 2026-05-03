@@ -40,10 +40,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     upcomingEvents,
     recentChanges,
     closedEvents,
-    agentEventCount,
     selectedAgents,
-    hasActiveApiKey,
-    firstAgentName,
     scheduledThisMonthCount
   } = await loadDashboardData({
     userId: session.user.id,
@@ -102,9 +99,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           scheduledThisMonthCount={scheduledThisMonthCount}
           closedEventCount={closedEvents.length}
           upcomingEvents={upcomingEvents}
-          hasActiveApiKey={hasActiveApiKey}
-          hasAgentEvents={agentEventCount > 0}
-          firstAgentName={firstAgentName}
           enabledAgentId={params?.status === "enabled" ? params.agent : undefined}
         />
 
