@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useMemo, useRef, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { buildAgentSetupPrompt } from "@/lib/agent-quickstart-shared";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
 type InviteAgentFormProps = {
   locale: Locale;
   defaultTimezone: string;
+  onDone?: () => void;
 };
 
 type InvitePackage = {
@@ -23,10 +24,9 @@ type InvitePackage = {
   };
 };
 
-export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProps) {
+export function InviteAgentForm({ locale, defaultTimezone, onDone }: InviteAgentFormProps) {
   const router = useRouter();
   const copy = getDictionary(locale);
-  const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [invitePackage, setInvitePackage] = useState<InvitePackage | null>(null);
@@ -85,11 +85,6 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
     router.refresh();
   }
 
-  function closeInvitePanel() {
-    const details = formRef.current?.closest("details");
-    details?.removeAttribute("open");
-  }
-
   function resetInviteFlow() {
     setInvitePackage(null);
     setCopyState("idle");
@@ -97,7 +92,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
   }
 
   function finishInviteFlow() {
-    closeInvitePanel();
+    onDone?.();
     window.setTimeout(resetInviteFlow, 180);
   }
 
@@ -111,7 +106,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
   }
 
   return (
-    <form ref={formRef} className="stack-form compact invite-agent-form" onSubmit={handleSubmit}>
+    <form className="stack-form compact invite-agent-form" onSubmit={handleSubmit}>
       <div className="agent-section-heading">
         <strong>{copy.dashboard.inviteAgentTitle}</strong>
         <span>{copy.dashboard.inviteAgentBody}</span>

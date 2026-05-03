@@ -24,6 +24,12 @@ select {
   font: inherit;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: rgba(100, 116, 139, 0.72);
+  font-weight: 400;
+}
+
 main {
   width: min(1560px, calc(100% - 32px));
   margin: 0 auto;

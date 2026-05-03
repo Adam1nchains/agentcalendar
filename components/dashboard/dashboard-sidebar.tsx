@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { AgentInviteDisclosure } from "@/components/dashboard/agent-invite-disclosure";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
-import { InviteAgentForm } from "@/components/dashboard/invite-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
@@ -50,18 +50,7 @@ export function DashboardSidebar({
 
   return (
     <aside className="dashboard-sidebar">
-      <details className="sidebar-primary-action">
-        <summary className="agent-invite-summary">
-          <span className="agent-invite-plus" aria-hidden="true">+</span>
-          <span>{copy.dashboard.inviteAgentTitle}</span>
-          <span className="agent-invite-caret" aria-hidden="true">▾</span>
-        </summary>
-        <div className="sidebar-primary-action-body">
-          <div className="sidebar-primary-action-body-inner">
-            <InviteAgentForm locale={locale} defaultTimezone={timezone} />
-          </div>
-        </div>
-      </details>
+      <AgentInviteDisclosure locale={locale} timezone={timezone} />
 
       <article className="panel panel-rail panel-hero workspace-snapshot">
         <p className="eyebrow">{copy.dashboard.ownerControls}</p>
