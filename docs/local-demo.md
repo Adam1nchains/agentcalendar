@@ -1,4 +1,4 @@
-# Offline Acceptance
+# Local Demo
 
 ## Fastest Path
 
@@ -13,7 +13,7 @@ That command will:
 1. Start PostgreSQL with Docker Compose
 2. Generate Prisma client
 3. Seed a demo owner account and demo calendar data
-4. Build the app for a clean offline acceptance run
+4. Build the app for a clean local demo run
 5. Start the local site on `http://localhost:3000`
 
 ## What To Open
@@ -34,9 +34,9 @@ Use this seeded owner account:
 1. Homepage loads correctly
 2. You can log in with the seeded owner account
 3. Dashboard shows the graphical monthly calendar
-4. Left rail shows agent controls and API key controls
+4. Left rail shows the invite flow and agent calendar controls
 5. Event detail pages open from the calendar
-6. Audit log is reachable
+6. Settings is reachable and links to the activity log
 7. Agent filter and month switching work
 
 ## Optional Manual Flow

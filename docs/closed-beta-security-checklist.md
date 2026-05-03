@@ -1,6 +1,6 @@
 # Closed Beta Security Checklist
 
-This is the minimum security bar if the current MVP is run as a small controlled
+This is the minimum security bar for the current live beta when it is run as a small controlled
 beta. AgentCalendar now supports self-service registration, but registration can
 still be paused with an environment switch when a stricter closed-beta posture is
 needed.
@@ -72,7 +72,7 @@ For your case, Cloudflare Access is the preferred path.
 
 ## Still Not Enough For Public Launch
 
-This MVP still does not qualify as hardened public infrastructure.
+This beta still does not qualify as hardened public infrastructure.
 
 Reasons:
 
@@ -93,7 +93,7 @@ Reasons:
 
 ## Practical Conclusion
 
-If you deploy this MVP with:
+If you deploy this beta with:
 
 - controlled registration or closed registration
 - Cloudflare Access

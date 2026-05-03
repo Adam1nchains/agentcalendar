@@ -1,12 +1,12 @@
 # Git Basics For This Project
 
-This repository now has a stable MVP baseline and a separate development branch.
+This repository now has a stable live beta branch and historical milestone tags.
 
 ## Current Structure
 
 - Stable branch: `main`
 - New work should be done on short-lived `codex/...` feature branches
-- Stable MVP tag: `v0.1.0-offline-mvp`
+- Historical offline MVP tag: `v0.1.0-offline-mvp`
 
 ## Commands You Will Actually Use
 
@@ -63,7 +63,7 @@ Return to the active development branch:
 git checkout -b codex/my-feature
 ```
 
-## Recover The MVP Baseline
+## Inspect The Historical Offline MVP Baseline
 
 If you only want to inspect the MVP baseline:
 

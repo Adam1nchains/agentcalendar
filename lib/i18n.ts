@@ -35,7 +35,7 @@ const dictionaries = {
       createAccount: "Create account"
     },
     home: {
-      eyebrow: "Portable offline MVP",
+      eyebrow: "Live beta workspace",
       title: "AgentCalendar",
       lede:
         "A supervision layer where humans own the account, agents publish their intended work, and the calendar stays visible enough to act on.",
@@ -405,7 +405,7 @@ const dictionaries = {
       createAccount: "创建账户"
     },
     home: {
-      eyebrow: "可迁移离线 MVP",
+      eyebrow: "Live beta workspace",
       title: "AgentCalendar",
       lede:
         "一个让人类持有账户、让 AI agent 发布计划并让日历始终可被监督和干预的协作层。",

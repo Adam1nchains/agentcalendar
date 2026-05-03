@@ -27,7 +27,7 @@ That is the right foundation. What matters now is operational discipline.
 
 - Stable branch: `main`
 - New work should branch from `main` and merge back after review
-- MVP tag: `v0.1.0-offline-mvp`
+- Historical offline MVP tag: `v0.1.0-offline-mvp`
 
 ## Migration Assets In This Repository
 

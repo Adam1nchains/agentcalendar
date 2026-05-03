@@ -1,8 +1,8 @@
 # Optimization Roadmap
 
-This document records the next optimization pass after the closed beta MVP
-became functional. It focuses on product order, core capability, visual quality,
-and collaboration safety.
+This document records the next optimization pass after the live beta became
+functional. It focuses on product order, core capability, visual quality, and
+collaboration safety.
 
 The goal is not to rewrite the product. The goal is to improve the parts that
 will matter most as more beta users, agents, and collaborators enter the
@@ -10,7 +10,7 @@ project.
 
 ## Current Assessment
 
-AgentCalendar is already a working MVP:
+AgentCalendar is already a working live beta:
 
 - human owners can sign in and manage agents
 - owners can create, edit, and delete calendar events

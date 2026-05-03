@@ -1,17 +1,18 @@
-# Tencent Cloud Deployment Plan
+# Tencent Cloud Deployment Notes
 
-This is the first deployment plan for the current MVP.
+This document records the current Tencent Cloud beta deployment shape and the
+portable steps needed to recreate it.
 
 Target environment:
 
 - Tencent Cloud server in Singapore
 - 2 vCPU / 4 GB RAM
 - Single machine deployment
-- Cloudflare-managed domain later
+- Cloudflare-managed domain and tunnel routing
 
 ## Deployment Goal
 
-For the first server deployment, the goal is not full public launch.
+For the current beta deployment, the goal is not a full public launch.
 
 The goal is:
 
@@ -20,7 +21,7 @@ The goal is:
 3. Keep rollback simple
 4. Protect the site before opening it publicly
 
-## Recommended First Shape
+## Recommended Shape
 
 Use one Linux server with:
 
@@ -30,7 +31,7 @@ Use one Linux server with:
 - PostgreSQL container bound to localhost only
 - Reverse proxy container later if needed
 
-For the first deployment, a single-machine Docker Compose setup is enough.
+For the current beta, a single-machine Docker Compose setup is enough.
 
 ## Suggested Rollout Order
 
@@ -145,8 +146,8 @@ Before public release, protect access in one of these ways:
 2. Reverse proxy basic auth
 3. Security group restriction to your own IP
 
-For the first external test, Cloudflare Access is the current preferred option
-for the human-facing hostname.
+Cloudflare Access is the current preferred option for the human-facing beta
+hostname.
 
 ## Recommended Cloudflare Split
 

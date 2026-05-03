@@ -1,8 +1,8 @@
 # AgentCalendar
 
-Portable offline MVP for a human-supervised, agent-first calendar.
+Live beta for a human-supervised, agent-first calendar.
 
-## Current MVP
+## Current Live Beta
 
 This repository now includes:
 
@@ -31,7 +31,7 @@ This repository now includes:
 - Automated Vitest baseline for password, agent handoff, event validation, rate-limit, and health payload logic
 - Public health-check route for deployment smoke checks
 
-## Beta Snapshot
+## Live Beta Snapshot
 
 The current `main` branch is a stable beta/demo baseline for SC6105 and small
 closed-beta testing. The complete product loop is now available:
@@ -76,7 +76,7 @@ The following production-path checks have already been validated:
 - AI agents can read `https://api.agentcalendar.net/api/agent/quickstart`
 - The deployment script verifies `http://127.0.0.1:3000/api/agent/health` after restart
 
-## Offline Acceptance
+## Local Demo
 
 The shortest path is:
 
@@ -84,8 +84,8 @@ The shortest path is:
 npm run demo:run
 ```
 
-This uses a production build (`next build` + `next start`) so offline acceptance
-is not affected by development hot-reload artifacts.
+This uses a production build (`next build` + `next start`) so the local demo is
+not affected by development hot-reload artifacts.
 
 Then open:
 
@@ -96,7 +96,7 @@ Seeded demo account:
 - Email: `demo-owner@agentcalendar.local`
 - Password: `AgentCalendarDemo2026!`
 
-Detailed acceptance steps are in [docs/offline-acceptance.md](docs/offline-acceptance.md).
+Detailed local demo steps are in [docs/local-demo.md](docs/local-demo.md).
 Contributor onboarding is in [CONTRIBUTING.md](CONTRIBUTING.md).
 Git basics for this repository are in [docs/git-basics.md](docs/git-basics.md).
 Tencent Cloud deployment prep is in [docs/tencent-cloud-deploy.md](docs/tencent-cloud-deploy.md).
