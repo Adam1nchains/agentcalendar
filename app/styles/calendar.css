@@ -83,6 +83,8 @@
 }
 
 .calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   margin-bottom: 0;
   padding: 8px 0;
   border: 0;
@@ -93,6 +95,10 @@
 
 .calendar-weekdays span {
   padding: 0 10px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
 }
 
 .calendar-grid {
