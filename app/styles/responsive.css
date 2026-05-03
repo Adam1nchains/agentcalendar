@@ -52,8 +52,13 @@
     align-items: center;
   }
 
+  .dashboard-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .dashboard-quickbar {
-    right: 140px;
+    justify-content: flex-start;
   }
 
   .admin-metric-grid {
@@ -98,13 +103,6 @@
 @media (max-width: 640px) {
   main {
     width: min(100%, calc(100% - 20px));
-  }
-
-  .dashboard-quickbar {
-    top: 56px;
-    right: 12px;
-    left: 12px;
-    justify-content: flex-end;
   }
 
   .dashboard-shell {

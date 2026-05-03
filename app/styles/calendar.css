@@ -249,9 +249,9 @@
 
 .calendar-event-main {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
 }
 
 .calendar-event-main strong {
@@ -271,6 +271,7 @@
 
 .calendar-event-time {
   font-weight: 900;
+  white-space: nowrap;
 }
 
 .calendar-more {

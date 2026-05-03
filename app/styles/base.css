@@ -131,19 +131,11 @@ main {
 }
 
 .dashboard-quickbar {
-  position: absolute;
-  top: 16px;
-  right: 152px;
-  z-index: 100;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 10px;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
 }
 
 .actions {

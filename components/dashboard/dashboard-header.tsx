@@ -18,19 +18,17 @@ export function DashboardHeader({
   const copy = getDictionary(locale);
 
   return (
-    <>
-      <section className="dashboard-topbar">
-        <div className="dashboard-title-group">
-          <div>
-            <div className="dashboard-kicker-row">
-              <p className="eyebrow">{copy.dashboard.eyebrow}</p>
-              <span>{copy.dashboard.demoVersion}</span>
-            </div>
-            <h1>{copy.dashboard.title}</h1>
-            <p className="lede">{copy.dashboard.signedInAs(email)}</p>
+    <section className="dashboard-topbar">
+      <div className="dashboard-title-group">
+        <div>
+          <div className="dashboard-kicker-row">
+            <p className="eyebrow">{copy.dashboard.eyebrow}</p>
+            <span>{copy.dashboard.demoVersion}</span>
           </div>
+          <h1>{copy.dashboard.title}</h1>
+          <p className="lede">{copy.dashboard.signedInAs(email)}</p>
         </div>
-      </section>
+      </div>
 
       <div className="dashboard-quickbar">
         {role === "super_admin" ? (
@@ -44,6 +42,6 @@ export function DashboardHeader({
         </Link>
         <SignOutButton locale={locale} compact />
       </div>
-    </>
+    </section>
   );
 }

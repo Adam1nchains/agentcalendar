@@ -17,9 +17,15 @@
   padding: 16px 20px;
   display: flex;
   gap: 14px;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: space-between;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 251, 255, 0.86) 100%);
+}
+
+.dashboard-topbar .dashboard-quickbar {
+  flex: 0 0 auto;
+  padding-top: 2px;
 }
 
 .dashboard-topbar .eyebrow {
