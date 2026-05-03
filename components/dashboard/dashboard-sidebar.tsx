@@ -2,7 +2,6 @@ import Link from "next/link";
 import { AgentInviteDisclosure } from "@/components/dashboard/agent-invite-disclosure";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
-import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
 type SidebarAgent = AgentManagementAgent;
@@ -88,31 +87,6 @@ export function DashboardSidebar({
                   : `Viewing the combined schedule for ${selectedAgents.length} agents.`)
               : copy.dashboard.viewingAll}
         </p>
-      </article>
-
-      <article className="panel panel-rail">
-        <details className="collapse-card">
-          <summary className="collapse-summary">
-            <div>
-              <p className="eyebrow subtle">{copy.dashboard.humanScheduling}</p>
-              <h2>{copy.dashboard.createOwnerEvent}</h2>
-            </div>
-            <span className="collapse-plus" aria-hidden="true">
-              +
-            </span>
-          </summary>
-          <div className="collapse-body">
-            <CreateOwnerEventForm
-              locale={locale}
-              agents={agents.map((agent) => ({
-                id: agent.id,
-                name: agent.name,
-                slug: agent.slug
-              }))}
-              defaultTimezone={timezone}
-            />
-          </div>
-        </details>
       </article>
 
       <article className="panel panel-rail">

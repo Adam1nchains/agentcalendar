@@ -176,8 +176,6 @@ const dictionaries = {
       viewingOnly: (name: string) => `Viewing only ${name}.`,
       viewingAll:
         "Viewing the combined schedule for every active workspace agent.",
-      humanScheduling: "Human scheduling",
-      createOwnerEvent: "Create owner event",
       liveQueue: "Live queue",
       upcomingEvents: "Upcoming events",
       queued: (count: number) => `${count} queued`,
@@ -531,8 +529,6 @@ const dictionaries = {
       allAgents: "全部 agent",
       viewingOnly: (name: string) => `当前仅查看 ${name}。`,
       viewingAll: "当前展示所有已启用 agent 的组合日程。",
-      humanScheduling: "人工排期",
-      createOwnerEvent: "创建 owner 日程",
       liveQueue: "实时队列",
       upcomingEvents: "即将开始",
       queued: (count: number) => `${count} 条`,

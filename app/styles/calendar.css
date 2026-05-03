@@ -106,7 +106,7 @@
 }
 
 .calendar-cell {
-  min-height: clamp(138px, 10.5vw, 172px);
+  min-height: clamp(124px, 9.6vw, 158px);
   padding: 9px 8px;
   border-radius: 0;
   background: #ffffff;
