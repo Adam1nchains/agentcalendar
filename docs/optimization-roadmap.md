@@ -446,22 +446,24 @@ Recommended outcome:
 
 ## Phase 6: Account Opening
 
-### 15. Keep closed beta for now
+### 15. Open controlled account registration
 
 Current state:
 
-- public registration is disabled
-- beta users are manually issued
-- the login page now exposes a registration preview entry so demos can show the
-  intended signup path
-- the disabled-registration state renders a realistic form preview, but it does
-  not call the registration API or create accounts
+- self-service owner registration is available as a peer to sign-in
+- the registration page creates real owner accounts and redirects back to
+  sign-in
+- the form only asks for email and password; workspace timezone is detected in
+  the browser and sent as a hidden field
+- registration still respects `ALLOW_PUBLIC_REGISTRATION="false"` as an
+  operational kill switch
 
 Recommended outcome:
 
-- keep this model while core onboarding and safety improve
-- do not open public registration before login logs, account recovery, and
-  stronger registration controls are designed
+- validate the live signup path with a small group before inviting broader
+  testers
+- add email verification, password reset, and stronger abuse controls before a
+  public launch
 
 ### 16. Plan mature authentication later
 
@@ -470,13 +472,14 @@ Current state:
 - credentials login works
 - NextAuth-compatible tables and routes exist for future OAuth direction
 - password rules are centralized in `lib/password-policy.json`
-- the registration API and closed-beta account generator use the shared policy
+- the registration API and manually issued account generator use the shared
+  policy
 
 Recommended outcome:
 
 - document that current production login is credentials-based
-- keep public registration closed until email verification, password reset, and
-  abuse controls are designed
+- keep self-service registration controlled until email verification, password
+  reset, and abuse controls are designed
 - later evaluate Google sign-in once the credentials flow is operationally safe
 
 ### 17. Re-enable bilingual UI later

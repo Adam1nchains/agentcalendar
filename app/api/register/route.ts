@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   if (!isPublicRegistrationEnabled()) {
     return NextResponse.json(
-      { error: "Public registration is currently closed." },
+      { error: "Account creation is temporarily unavailable." },
       {
         status: 403,
         headers: rateLimitHeaders(rateLimit)

@@ -1,6 +1,7 @@
 # Closed Beta Security Checklist
 
-This is the minimum security bar for putting the current MVP online for a small closed beta.
+This is the minimum security bar if the current MVP is temporarily run as a
+small closed beta instead of controlled self-service registration.
 
 ## Status Judgment
 
@@ -8,7 +9,7 @@ Current target:
 
 - small private beta
 - pre-issued owner accounts
-- public registration closed
+- public registration paused with the environment kill switch
 
 Current non-target:
 
@@ -18,7 +19,7 @@ Current non-target:
 
 ## Minimum Requirements Before Exposure
 
-1. Public registration disabled
+1. Public registration disabled with `ALLOW_PUBLIC_REGISTRATION="false"`
 2. Only pre-issued test accounts allowed
 3. HTTPS enabled
 4. Site access protected by an outer gate
@@ -46,7 +47,7 @@ For your case, Cloudflare Access is the preferred path.
 
 ## Required Environment Rules
 
-- `ALLOW_PUBLIC_REGISTRATION="false"`
+- `ALLOW_PUBLIC_REGISTRATION="false"` if you intentionally want closed mode
 - strong random `NEXTAUTH_SECRET`
 - do not expose `.env`
 - do not reuse local development secrets on the server
@@ -57,7 +58,7 @@ For your case, Cloudflare Access is the preferred path.
 - signed httpOnly session cookie
 - API keys stored by hash
 - agent keys can be revoked
-- public registration can be disabled
+- public registration can be disabled with an environment switch
 - login and agent API rate limiting
 - login success/failure history is recorded
 - `owner` and `super_admin` roles are separated

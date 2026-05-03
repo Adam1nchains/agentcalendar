@@ -128,27 +128,28 @@ Expected outcome:
 
 Current state:
 
-- the project is still in closed beta
-- public registration is intentionally disabled
-- the sign-in page links to a demo registration screen so the onboarding path
-  can be shown during demos without opening self-service signup
-- when public registration is disabled, the registration form is a non-mutating
-  preview and does not create real accounts
+- self-service owner registration is now available through the same account
+  entry surface as sign-in
+- the home page, sign-in page, and registration page no longer foreground
+  closed-beta language in the ordinary user path
+- registration can still be disabled operationally with
+  `ALLOW_PUBLIC_REGISTRATION="false"` if abuse or testing constraints require it
+- the registration form creates real owner accounts and automatically captures
+  the browser timezone instead of asking the user to type one
 - password policy is centralized in `lib/password-policy.json`
 - the registration API enforces the shared password policy
 - the closed-beta user generator reads the same policy
 
 Why this matters:
 
-- this becomes a hard requirement before opening registration
+- this is the entry point for broader user testing
 - it affects trust, abuse prevention, and account recovery
 
 Expected outcome:
 
-- keep public registration closed for now
-- use the registration preview only for product demos and onboarding discussion
-- add email verification, password reset, and abuse controls before opening
-  self-service signup
+- validate self-service signup on the live beta site
+- add email verification, password reset, and abuse controls before a public
+  launch
 - keep account security rules current in `docs/account-security.md`
 
 ## P1: Product UI

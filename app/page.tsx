@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { getUserSession } from "@/lib/auth";
-import { isPublicRegistrationEnabled } from "@/lib/config";
 import { getCurrentLocale } from "@/lib/i18n-server";
 import { getDictionary, getIntlLocale } from "@/lib/i18n";
 
 export default async function HomePage() {
   const session = await getUserSession();
-  const registrationEnabled = isPublicRegistrationEnabled();
   const locale = await getCurrentLocale();
   const copy = getDictionary(locale);
   const intlLocale = getIntlLocale(locale);
@@ -43,17 +41,12 @@ export default async function HomePage() {
                 <Link href="/login" className="button primary">
                   {copy.home.humanLogin}
                 </Link>
-                {registrationEnabled ? (
-                  <Link href="/register" className="button secondary">
-                    {copy.home.createOwnerAccount}
-                  </Link>
-                ) : null}
+                <Link href="/register" className="button secondary">
+                  {copy.home.createOwnerAccount}
+                </Link>
               </>
             )}
           </div>
-          {!session?.user && !registrationEnabled ? (
-            <p className="inline-note">{copy.home.closedBetaNote}</p>
-          ) : null}
         </div>
 
         <div className="hero-preview">

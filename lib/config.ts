@@ -31,7 +31,7 @@ export function readEnv() {
 }
 
 export function isPublicRegistrationEnabled() {
-  return process.env.ALLOW_PUBLIC_REGISTRATION === "true";
+  return process.env.ALLOW_PUBLIC_REGISTRATION !== "false";
 }
 
 export function getAgentApiHost() {
