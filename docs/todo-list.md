@@ -289,10 +289,12 @@ Current state:
 - audit logs exist
 - the app now exposes a minimal health route at `/api/agent/health`
 - deployment now waits for the local health route after restarting the app
-- `.dockerignore` now keeps Docker builds aligned with deployable source files
-  even if stale files remain on the beta server from earlier SCP uploads
-- the current stale-file guard also excludes removed onboarding surfaces such
-  as the old create-agent form, language switcher, and create-agent-only route
+- GitHub Actions now deploys into fresh commit-specific release directories
+  under `~/apps/agentcalendar/releases/<commit-sha>/`
+- `COMPOSE_PROJECT_NAME=agentcalendar` keeps the existing Docker containers and
+  database volume stable across release directories
+- the shared production `.env` remains outside releases at
+  `~/apps/agentcalendar/.env`
 - broader uptime alerting is still mostly manual
 
 Why this matters:
@@ -307,8 +309,8 @@ Expected outcome:
 - add basic uptime monitoring
 - deployment failure visibility
 - essential alerts for downtime and obvious runtime failures
-- later replace overwrite-only SCP sync with a clean release-directory or image
-  registry workflow when deployment discipline becomes more important
+- later add reviewed release pruning or move to an image registry workflow when
+  deployment discipline becomes more important
 
 ### 11. Validate backup and restore as a real operational drill
 

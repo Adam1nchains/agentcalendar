@@ -57,19 +57,18 @@ Current state:
 - collaboration rules exist
 - system model exists
 - prioritized TODO list exists
-- `.dockerignore` documents deployable build boundaries and filters known stale
-  remote files left by overwrite-only SCP uploads
+- GitHub Actions deploys into commit-specific release directories instead of a
+  persistent overwrite-only source directory
 - the agent creation surface has been simplified to the one-step invite flow;
   the old create-agent-only UI and route have been removed
-- deleted onboarding files are explicitly excluded from Docker builds while the
-  current SCP deployment remains overwrite-only
+- Docker Compose uses a fixed `COMPOSE_PROJECT_NAME=agentcalendar` so the
+  database volume stays stable across release directories
 
 Why this matters:
 
 - new contributors need a map before editing
 - otherwise they will push logic into the nearest large file
-- deployment should not depend on historical files that are no longer tracked
-  by Git
+- deployment should not depend on historical files that are no longer tracked by Git
 - agent onboarding should not have a hidden partial path that creates an agent
   without a usable key or setup prompt
 
@@ -78,8 +77,8 @@ Recommended outcome:
 - keep `README.md`, `docs/collaboration-rules.md`, `docs/system-model.md`,
   and this roadmap current
 - add architecture notes when large files are split
-- move to a clean release-directory sync or image registry if deleted source
-  files become a recurring deploy risk
+- add a reviewed release-pruning step or move to an image registry if release
+  directory storage becomes a concern
 
 ### 3. Clean local workspace boundaries
 

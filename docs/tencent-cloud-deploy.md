@@ -228,6 +228,16 @@ Code backup:
 
 - Git repository
 
+Deployment layout:
+
+- shared app root: `~/apps/agentcalendar`
+- shared production env file: `~/apps/agentcalendar/.env`
+- release directories: `~/apps/agentcalendar/releases/<commit-sha>/`
+- current release symlink: `~/apps/agentcalendar/current`
+
+This keeps each GitHub Actions deployment clean while preserving server-local
+configuration and Docker volumes.
+
 Database backup:
 
 - PostgreSQL dump before major deployments

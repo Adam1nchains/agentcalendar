@@ -6,8 +6,9 @@ This project can deploy the beta environment automatically after a push to
 ## Deployment Shape
 
 - GitHub Actions checks out the latest branch state
-- GitHub Actions copies the repository to the Tencent Cloud server
-- The server runs the checked-in deployment script
+- GitHub Actions copies the repository to a fresh release directory on the
+  Tencent Cloud server
+- The server runs the checked-in deployment script from that release directory
 - Docker Compose rebuilds the app and restarts the containers
 - The remote script waits for the local health endpoint before reporting success
 
@@ -25,11 +26,14 @@ removing the manual `rsync` step.
 The remote script runs:
 
 ```bash
+ln -sfn ~/apps/agentcalendar/.env .env
+export COMPOSE_PROJECT_NAME=agentcalendar
 docker compose up -d db
 docker compose build app
 docker compose run --rm app npm run prisma:deploy
 docker compose up -d app
 curl -fsS http://127.0.0.1:3000/api/agent/health
+ln -sfn "$APP_RELEASE_DIR" ~/apps/agentcalendar/current
 docker compose ps
 ```
 
@@ -55,14 +59,36 @@ Before enabling the workflow, make sure the server already has:
 
 - Docker installed
 - Docker Compose plugin installed
-- the project directory at `~/apps/agentcalendar`
-- a working `.env` file at `~/apps/agentcalendar/.env`
+- the project root at `~/apps/agentcalendar`
+- a working shared `.env` file at `~/apps/agentcalendar/.env`
 - Cloudflare Tunnel and Access already configured
 
 ## First-Time Setup Notes
 
 Because the workflow syncs files from GitHub, the server does not need to keep
 its own git clone of the project.
+
+Each push deploys to:
+
+```text
+~/apps/agentcalendar/releases/<commit-sha>/
+```
+
+The live release is also linked at:
+
+```text
+~/apps/agentcalendar/current
+```
+
+The shared production environment file stays outside the release directories at:
+
+```text
+~/apps/agentcalendar/.env
+```
+
+`COMPOSE_PROJECT_NAME=agentcalendar` is set during deployment so Docker Compose
+continues using the same containers and database volume even though the compose
+file is executed from a different release directory each time.
 
 The workflow copies repository files to the server, then Docker uses
 `.dockerignore` to keep non-runtime files out of the build context. The Docker
@@ -73,14 +99,15 @@ build intentionally excludes:
 - `.next`
 - `.env`
 - local course/report artifacts
-- historical dashboard files that were deleted from Git but may still exist on
-  the beta server after earlier SCP uploads
 
 This prevents shipping local noise, server secrets, and stale TypeScript files
-into the production build. The current SCP upload overwrites files but does not
-delete remote files that were removed from Git; if a future refactor deletes
-runtime source files, either add a temporary `.dockerignore` guard for known
-stale files or move the deploy pipeline to a clean release-directory sync.
+into the production build. Earlier deployments copied into one persistent
+directory, which could leave deleted files behind. The current release-directory
+shape avoids that by building from a fresh commit-specific directory.
+
+Old release directories are not pruned automatically yet. This avoids accidental
+destructive cleanup while the project is still small. If disk usage becomes an
+issue, add a reviewed cleanup step that keeps the latest few releases.
 
 ## Trigger Rules
 

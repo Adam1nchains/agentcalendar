@@ -2,14 +2,23 @@
 
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-$HOME/apps/agentcalendar}"
+APP_ROOT="${APP_ROOT:-$HOME/apps/agentcalendar}"
+RELEASE_DIR="${APP_RELEASE_DIR:-$PWD}"
+ENV_FILE="${APP_ENV_FILE:-$APP_ROOT/.env}"
+CURRENT_LINK="$APP_ROOT/current"
+export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-agentcalendar}"
 
-cd "$APP_DIR"
+cd "$RELEASE_DIR"
 
-if [ ! -f .env ]; then
-  echo "Missing $APP_DIR/.env" >&2
+if [ ! -f "$ENV_FILE" ]; then
+  echo "Missing $ENV_FILE" >&2
   exit 1
 fi
+
+ln -sfn "$ENV_FILE" .env
+
+echo "Deploying release: $RELEASE_DIR"
+echo "Compose project: $COMPOSE_PROJECT_NAME"
 
 docker compose up -d db
 docker compose build app
@@ -31,5 +40,8 @@ for attempt in $(seq 1 30); do
 
   sleep 2
 done
+
+ln -sfn "$RELEASE_DIR" "$CURRENT_LINK"
+echo "Current release linked at $CURRENT_LINK"
 
 docker compose ps
