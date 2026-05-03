@@ -1,4 +1,4 @@
-import { CreateApiKeyForm } from "@/components/dashboard/create-api-key-form";
+import { DeleteAgentButton } from "@/components/dashboard/delete-agent-button";
 import { RevokeKeyButton } from "@/components/dashboard/revoke-key-button";
 import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
 import {
@@ -9,7 +9,6 @@ import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
 
 type AgentAccessCardProps = {
   locale: Locale;
-  timezone: string;
   agent: AgentAccessPanelAgent;
   intlLocale: string;
   isReenabled: boolean;
@@ -17,7 +16,6 @@ type AgentAccessCardProps = {
 
 export function AgentAccessCard({
   locale,
-  timezone,
   agent,
   intlLocale,
   isReenabled
@@ -39,6 +37,7 @@ export function AgentAccessCard({
           </div>
           <div className="agent-controls">
             <ToggleAgentButton locale={locale} agentId={agent.id} status={agent.status} />
+            <DeleteAgentButton locale={locale} agentId={agent.id} agentName={agent.name} />
           </div>
         </div>
 
@@ -109,24 +108,9 @@ export function AgentAccessCard({
             </div>
           )}
         </div>
-
-        {agent.status === "active" ? (
-          <div className="agent-section agent-section-muted">
-            <CreateApiKeyForm
-              locale={locale}
-              agentId={agent.id}
-              agentName={agent.name}
-              defaultTimezone={timezone}
-              initialName={
-                agent.apiKeys.length === 0
-                  ? copy.dashboard.recoveryIntegrationKey
-                  : copy.dashboard.primaryIntegrationKey
-              }
-            />
-          </div>
-        ) : (
+        {agent.status !== "active" ? (
           <p className="empty-state section-gap-tight">{copy.dashboard.disabledAgentNote}</p>
-        )}
+        ) : null}
       </div>
     </section>
   );

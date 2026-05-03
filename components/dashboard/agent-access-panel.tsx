@@ -1,5 +1,4 @@
 import { AgentAccessCard } from "@/components/dashboard/agent-access-card";
-import { AgentQuickstartCard } from "@/components/dashboard/agent-quickstart-card";
 import {
   formatActivityTimestamp,
   type AgentAccessPanelAgent
@@ -8,7 +7,6 @@ import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
 type AgentAccessPanelProps = {
   locale: Locale;
-  timezone: string;
   agents: AgentAccessPanelAgent[];
   mostRecentAgentActivity: Date | null;
   enabledAgentId?: string;
@@ -16,7 +14,6 @@ type AgentAccessPanelProps = {
 
 export function AgentAccessPanel({
   locale,
-  timezone,
   agents,
   mostRecentAgentActivity,
   enabledAgentId
@@ -41,14 +38,12 @@ export function AgentAccessPanel({
             : copy.dashboard.neverSeen}
         </strong>
       </div>
-      <AgentQuickstartCard locale={locale} defaultTimezone={timezone} />
       {agents.length ? (
         <div className="agent-stack rail-agent-stack">
           {agents.map((agent) => (
             <AgentAccessCard
               key={agent.id}
               locale={locale}
-              timezone={timezone}
               agent={agent}
               intlLocale={intlLocale}
               isReenabled={enabledAgentId === agent.id}

@@ -2,10 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
-import {
-  AGENT_QUICKSTART_URL,
-  buildAgentSetupPrompt
-} from "@/lib/agent-quickstart-shared";
+import { buildAgentSetupPrompt } from "@/lib/agent-quickstart-shared";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
 type InviteAgentFormProps = {
@@ -32,7 +29,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [invitePackage, setInvitePackage] = useState<InvitePackage | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "key" | "prompt" | "url">("idle");
+  const [copyState, setCopyState] = useState<"idle" | "key" | "prompt">("idle");
 
   const setupPrompt = useMemo(() => {
     if (!invitePackage) return "";
@@ -87,7 +84,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
     router.refresh();
   }
 
-  async function copyText(value: string, nextState: "key" | "prompt" | "url") {
+  async function copyText(value: string, nextState: "key" | "prompt") {
     try {
       await navigator.clipboard.writeText(value);
       setCopyState(nextState);
@@ -147,13 +144,6 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
               onClick={() => copyText(setupPrompt, "prompt")}
             >
               {copyState === "prompt" ? copy.dashboard.copied : copy.dashboard.copyAgentInvitePrompt}
-            </button>
-            <button
-              type="button"
-              className="button secondary button-compact"
-              onClick={() => copyText(AGENT_QUICKSTART_URL, "url")}
-            >
-              {copyState === "url" ? copy.dashboard.copied : copy.dashboard.copyQuickstartUrl}
             </button>
           </div>
           <p>{copy.dashboard.prefixStored(invitePackage.apiKey.keyPrefix)}</p>

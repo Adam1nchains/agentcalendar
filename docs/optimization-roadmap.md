@@ -130,6 +130,8 @@ Current state:
 - the owner workspace now offers an `Invite an agent` flow that creates the
   agent plus first API key together
 - the invite flow is promoted to the top of the left rail as the primary action
+- the invite flow now uses one main copy action because the generated prompt
+  already includes the docs URL and API key
 - agent filtering is presented as an `Agent calendars` checklist so owners can
   quickly decide which agent schedules are visible
 - the strip keeps setup progress and the copyable agent setup prompt visible
@@ -145,6 +147,8 @@ Recommended outcome:
 
 - test the checklist with real first-time owners
 - keep reducing manual explanation around agent handoff
+- keep `Access control` focused on existing-agent safety: disable, re-enable,
+  revoke keys, and delete mistaken agent identities with confirmation
 
 ## Phase 2.5: Testing Baseline
 

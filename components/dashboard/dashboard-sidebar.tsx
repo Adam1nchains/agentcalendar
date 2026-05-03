@@ -185,7 +185,6 @@ export function DashboardSidebar({
 
       <AgentAccessPanel
         locale={locale}
-        timezone={timezone}
         agents={agents}
         mostRecentAgentActivity={mostRecentAgentActivity}
         enabledAgentId={enabledAgentId}

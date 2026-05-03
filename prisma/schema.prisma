@@ -196,6 +196,7 @@ enum AuditAction {
   create_agent
   disable_agent
   enable_agent
+  delete_agent
   rotate_key
   revoke_key
 }

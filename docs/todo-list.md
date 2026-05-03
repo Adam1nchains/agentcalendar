@@ -38,6 +38,8 @@ Current state:
   the agent identity and its first API key
 - `Invite an agent` is now promoted as the first left-rail action, similar to a
   calendar app's primary create button
+- the invite flow now exposes one main copy action: a prompt that already
+  includes the API docs URL and the generated key
 - agent filtering now appears as an `Agent calendars` checklist, closer to the
   way calendar products expose selectable calendars
 - the strip keeps progress and the setup-prompt copy action visible
@@ -59,9 +61,27 @@ Expected outcome:
 - validate the checklist with real beta users and agents such as OpenClaw
 - add more direct contextual actions only if testers still get stuck
 
+### 3. Keep agent management simple and safe
+
+Current state:
+
+- `Access control` focuses on existing agent management rather than onboarding
+- duplicate quickstart/key creation actions have been removed from the access
+  panel
+- owners can disable or re-enable an agent, revoke API keys, and delete an
+  accidentally created agent after a confirmation prompt
+- deleting an agent invalidates its API keys while preserving existing events as
+  owner-visible calendar history
+
+Why this matters:
+
+- beta users will make setup mistakes
+- the product needs a clear recovery path without making onboarding feel like a
+  developer console
+
 ## P0: Control and Safety
 
-### 3. Add a super admin account model
+### 4. Add a super admin account model
 
 Current state:
 
@@ -83,7 +103,7 @@ Expected outcome:
 - promote one trusted beta account after deployment and validate `/admin`
 - keep the first version read-only until the operational workflow is clearer
 
-### 4. Add user login logs
+### 5. Add user login logs
 
 Current state:
 
@@ -102,7 +122,7 @@ Expected outcome:
 - validate the login history after beta deployment
 - later expose broader platform-wide login review through the super admin model
 
-### 5. Improve registration and account security controls
+### 6. Improve registration and account security controls
 
 Current state:
 
@@ -149,7 +169,7 @@ Expected outcome:
 - keep the current split unless a component becomes large enough to justify a
   dedicated stylesheet
 
-### 6. Continue improving the left management rail UI
+### 7. Continue improving the left management rail UI
 
 Current state:
 
@@ -183,7 +203,7 @@ Expected outcome:
 - continue refining the visual density if real beta users still find this area
   hard to scan
 
-### 7. Continue improving the calendar pane UI
+### 8. Continue improving the calendar pane UI
 
 Current state:
 
@@ -230,7 +250,7 @@ Expected outcome:
 
 ## P1: Observability and Operations
 
-### 8. Keep the automated testing baseline healthy
+### 9. Keep the automated testing baseline healthy
 
 Current state:
 
@@ -253,7 +273,7 @@ Expected outcome:
   permission boundaries
 - postpone heavier browser E2E testing until the beta flow stabilizes further
 
-### 9. Add production monitoring and alerting
+### 10. Add production monitoring and alerting
 
 Current state:
 
@@ -277,7 +297,7 @@ Expected outcome:
 - deployment failure visibility
 - essential alerts for downtime and obvious runtime failures
 
-### 10. Validate backup and restore as a real operational drill
+### 11. Validate backup and restore as a real operational drill
 
 Current state:
 
@@ -296,7 +316,7 @@ Expected outcome:
 
 ## P2: API and Platform Insight
 
-### 11. Add better API usage visibility
+### 12. Add better API usage visibility
 
 Current state:
 
@@ -316,7 +336,7 @@ Expected outcome:
 - add request-level API logs only if beta debugging needs more detail
 - keep improving inspection of key activity and agent request behavior
 
-### 12. Revisit long-term account and workspace boundaries
+### 13. Revisit long-term account and workspace boundaries
 
 Current state:
 
