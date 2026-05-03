@@ -57,6 +57,15 @@
     flex-direction: column;
   }
 
+  .dashboard-title-row {
+    display: grid;
+    gap: 6px;
+  }
+
+  .dashboard-topbar .lede {
+    white-space: normal;
+  }
+
   .dashboard-quickbar {
     justify-content: flex-start;
   }
