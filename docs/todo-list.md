@@ -136,6 +136,11 @@ Current state:
   `ALLOW_PUBLIC_REGISTRATION="false"` if abuse or testing constraints require it
 - the registration form creates real owner accounts and automatically captures
   the browser timezone instead of asking the user to type one
+- registration failures now return stable error codes and the UI maps them to
+  friendlier messages for duplicate emails, weak passwords, rate limits, and
+  temporary account-creation failures
+- sign-in and registration placeholders now use lighter placeholder styling
+  instead of inheriting the heavier input weight
 - password policy is centralized in `lib/password-policy.json`
 - the registration API enforces the shared password policy
 - the closed-beta user generator reads the same policy
@@ -150,6 +155,8 @@ Expected outcome:
 - validate self-service signup on the live beta site
 - add email verification, password reset, and abuse controls before a public
   launch
+- keep authentication microcopy clear enough that testers can recover from
+  common mistakes without asking the team
 - keep account security rules current in `docs/account-security.md`
 
 ## P1: Product UI

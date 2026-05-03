@@ -15,6 +15,7 @@ export function LoginForm({
   const copy = getDictionary(locale);
   const errorMessages: Record<string, string> = {
     CredentialsSignin: copy.login.errorCredentials,
+    rate_limited: copy.login.errorRateLimited,
     default: copy.login.errorDefault
   };
 

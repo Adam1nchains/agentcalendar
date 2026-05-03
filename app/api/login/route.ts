@@ -26,12 +26,9 @@ export async function POST(request: Request) {
   });
 
   if (!rateLimit.ok) {
-    return NextResponse.json(
-      { error: "Too many login attempts. Please try again shortly." },
-      {
-        status: 429,
-        headers: rateLimitHeaders(rateLimit)
-      }
+    return NextResponse.redirect(
+      getPublicUrl(request, "/login?error=rate_limited"),
+      { headers: rateLimitHeaders(rateLimit) }
     );
   }
 

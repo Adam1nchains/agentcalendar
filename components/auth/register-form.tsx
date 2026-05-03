@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { type Locale, getDictionary } from "@/lib/i18n";
+import { type PasswordPolicyViolation } from "@/lib/password-policy";
 
 type RegisterFormProps = {
   locale: Locale;
@@ -15,6 +16,25 @@ export function RegisterForm({ locale }: RegisterFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const copy = getDictionary(locale);
+
+  function getRegistrationErrorMessage(payload: RegisterErrorPayload | null) {
+    if (!payload?.code) {
+      return payload?.error ?? copy.register.createError;
+    }
+
+    if (payload.code === "weak_password") {
+      const violations = payload.violations ?? [];
+      const details = violations
+        .map((violation) => copy.register.passwordViolations[violation])
+        .filter(Boolean);
+
+      return details.length
+        ? `${copy.register.passwordPolicyError} ${details.join(" ")}`
+        : copy.register.passwordPolicyError;
+    }
+
+    return copy.register.errors[payload.code] ?? copy.register.createError;
+  }
 
   useEffect(() => {
     const detectedTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -47,12 +67,12 @@ export function RegisterForm({ locale }: RegisterFormProps) {
     });
 
     const payload = (await response.json().catch(() => null)) as
-      | { error?: string }
+      | RegisterErrorPayload
       | null;
 
     if (!response.ok) {
       setIsSubmitting(false);
-      setError(payload?.error ?? copy.register.createError);
+      setError(getRegistrationErrorMessage(payload));
       return;
     }
 
@@ -102,3 +122,17 @@ export function RegisterForm({ locale }: RegisterFormProps) {
     </>
   );
 }
+
+type RegisterErrorCode =
+  | "rate_limited"
+  | "registration_unavailable"
+  | "invalid_fields"
+  | "weak_password"
+  | "duplicate_email"
+  | "create_failed";
+
+type RegisterErrorPayload = {
+  code?: RegisterErrorCode;
+  error?: string;
+  violations?: PasswordPolicyViolation[];
+};

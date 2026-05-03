@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
@@ -24,7 +25,10 @@ export async function POST(request: Request) {
 
   if (!rateLimit.ok) {
     return NextResponse.json(
-      { error: "Too many registration attempts. Please try again shortly." },
+      {
+        code: "rate_limited",
+        error: "Too many registration attempts. Please try again shortly."
+      },
       {
         status: 429,
         headers: rateLimitHeaders(rateLimit)
@@ -34,7 +38,10 @@ export async function POST(request: Request) {
 
   if (!isPublicRegistrationEnabled()) {
     return NextResponse.json(
-      { error: "Account creation is temporarily unavailable." },
+      {
+        code: "registration_unavailable",
+        error: "Account creation is temporarily unavailable."
+      },
       {
         status: 403,
         headers: rateLimitHeaders(rateLimit)
@@ -47,7 +54,10 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Please provide a valid email, password, and timezone." },
+      {
+        code: "invalid_fields",
+        error: "Please provide a valid email, password, and timezone."
+      },
       {
         status: 400,
         headers: rateLimitHeaders(rateLimit)
@@ -63,6 +73,7 @@ export async function POST(request: Request) {
   if (!passwordPolicy.ok) {
     return NextResponse.json(
       {
+        code: "weak_password",
         error: `Password does not meet the policy: ${passwordPolicySummary()}`,
         violations: passwordPolicy.violations
       },
@@ -79,7 +90,10 @@ export async function POST(request: Request) {
 
   if (existingUser) {
     return NextResponse.json(
-      { error: "An account with this email already exists." },
+      {
+        code: "duplicate_email",
+        error: "An account with this email already exists."
+      },
       {
         status: 409,
         headers: rateLimitHeaders(rateLimit)
@@ -89,21 +103,50 @@ export async function POST(request: Request) {
 
   const passwordHash = await hashPassword(parsed.data.password);
 
-  const user = await prisma.user.create({
-    data: {
-      email: parsed.data.email,
-      passwordHash,
-      timezone: parsed.data.timezone
-    },
-    select: {
-      id: true,
-      email: true,
-      timezone: true
-    }
-  });
+  try {
+    const user = await prisma.user.create({
+      data: {
+        email: parsed.data.email,
+        passwordHash,
+        timezone: parsed.data.timezone
+      },
+      select: {
+        id: true,
+        email: true,
+        timezone: true
+      }
+    });
 
-  return NextResponse.json(
-    { user },
-    { status: 201, headers: rateLimitHeaders(rateLimit) }
-  );
+    return NextResponse.json(
+      { user },
+      { status: 201, headers: rateLimitHeaders(rateLimit) }
+    );
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return NextResponse.json(
+        {
+          code: "duplicate_email",
+          error: "An account with this email already exists."
+        },
+        {
+          status: 409,
+          headers: rateLimitHeaders(rateLimit)
+        }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        code: "create_failed",
+        error: "Unable to create account."
+      },
+      {
+        status: 500,
+        headers: rateLimitHeaders(rateLimit)
+      }
+    );
+  }
 }

@@ -52,6 +52,8 @@ Current production path:
 - login success/failure logging
 - registration rate limiting
 - self-service registration with a shared password policy
+- stable registration error codes with user-friendly UI copy for common failure
+  cases such as duplicate email, weak password, invalid fields, and rate limits
 - Cloudflare Access on the human-facing beta hostname
 
 Current non-goals:

@@ -77,6 +77,7 @@ const dictionaries = {
       registrationSuccess: "Account created. Sign in with the credentials you just set.",
       errorCredentials: "Email or password is incorrect.",
       errorDefault: "Unable to sign in right now.",
+      errorRateLimited: "Too many sign-in attempts. Please wait a moment and try again.",
       registrationPrompt: "Need an account?",
       createOne: "Create one",
       googleNote:
@@ -97,7 +98,24 @@ const dictionaries = {
       note:
         "Password accounts ship first. Google one-tap can be layered onto this user model later.",
       alreadyRegistered: "Already registered?",
-      createError: "Unable to create account."
+      createError: "Unable to create account.",
+      passwordPolicyError: "Please update your password.",
+      errors: {
+        rate_limited: "Too many account creation attempts. Please wait a moment and try again.",
+        registration_unavailable: "Account creation is temporarily unavailable.",
+        invalid_fields: "Please enter a valid email and password.",
+        duplicate_email: "An account with this email already exists. Try signing in instead.",
+        create_failed: "Unable to create account right now. Please try again shortly."
+      },
+      passwordViolations: {
+        too_short: "Use at least 14 characters.",
+        too_long: "Use 128 characters or fewer.",
+        missing_lowercase: "Add a lowercase letter.",
+        missing_uppercase: "Add an uppercase letter.",
+        missing_number: "Add a number.",
+        missing_symbol: "Add a symbol.",
+        contains_email_local_part: "Do not include the first part of your email address."
+      }
     },
     dashboard: {
       eyebrow: "Owner workspace",
@@ -369,6 +387,7 @@ const dictionaries = {
       registrationSuccess: "账户已创建，请使用刚设置的凭据登录。",
       errorCredentials: "邮箱或密码不正确。",
       errorDefault: "暂时无法登录。",
+      errorRateLimited: "登录尝试过多，请稍等片刻再试。",
       registrationPrompt: "还没有账户？",
       createOne: "创建一个",
       googleNote: "后续可以在不替换当前账户模型的前提下接入 Google 登录。"
@@ -387,7 +406,24 @@ const dictionaries = {
       submitLoading: "正在创建账户...",
       note: "第一阶段先提供密码账户，后续可在此模型上增加 Google 一键登录。",
       alreadyRegistered: "已经注册过？",
-      createError: "暂时无法创建账户。"
+      createError: "暂时无法创建账户。",
+      passwordPolicyError: "请调整密码。",
+      errors: {
+        rate_limited: "创建账户尝试过多，请稍等片刻再试。",
+        registration_unavailable: "当前暂时无法创建账户。",
+        invalid_fields: "请输入有效的邮箱和密码。",
+        duplicate_email: "这个邮箱已经注册过，请直接登录。",
+        create_failed: "暂时无法创建账户，请稍后再试。"
+      },
+      passwordViolations: {
+        too_short: "至少使用 14 个字符。",
+        too_long: "请使用不超过 128 个字符。",
+        missing_lowercase: "请加入小写字母。",
+        missing_uppercase: "请加入大写字母。",
+        missing_number: "请加入数字。",
+        missing_symbol: "请加入符号。",
+        contains_email_local_part: "请不要包含邮箱名前缀。"
+      }
     },
     dashboard: {
       eyebrow: "主人工作台",

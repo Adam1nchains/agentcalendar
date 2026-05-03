@@ -457,6 +457,11 @@ Current state:
   the browser and sent as a hidden field
 - registration still respects `ALLOW_PUBLIC_REGISTRATION="false"` as an
   operational kill switch
+- registration errors now use API-level error codes and localized UI messages
+  for duplicate email, weak password, rate limiting, invalid fields, and
+  temporary creation failure
+- sign-in and registration input placeholders use lighter visual styling so the
+  hint text reads like hint text rather than real input
 
 Recommended outcome:
 

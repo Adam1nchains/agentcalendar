@@ -321,6 +321,12 @@ main {
   padding: 0 14px;
 }
 
+.auth-form input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+  opacity: 1;
+}
+
 .stack-form.compact {
   margin-top: 18px;
 }
