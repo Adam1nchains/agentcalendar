@@ -57,17 +57,23 @@ Current state:
 - collaboration rules exist
 - system model exists
 - prioritized TODO list exists
+- `.dockerignore` documents deployable build boundaries and filters known stale
+  remote files left by overwrite-only SCP uploads
 
 Why this matters:
 
 - new contributors need a map before editing
 - otherwise they will push logic into the nearest large file
+- deployment should not depend on historical files that are no longer tracked
+  by Git
 
 Recommended outcome:
 
 - keep `README.md`, `docs/collaboration-rules.md`, `docs/system-model.md`,
   and this roadmap current
 - add architecture notes when large files are split
+- move to a clean release-directory sync or image registry if deleted source
+  files become a recurring deploy risk
 
 ### 3. Clean local workspace boundaries
 

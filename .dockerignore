@@ -1,0 +1,42 @@
+# Build artifacts and dependency folders should never enter the Docker context.
+.git
+.next
+node_modules
+coverage
+
+# Local environment and OS/editor noise.
+.env
+.env.*
+!.env.example
+.DS_Store
+**/.DS_Store
+.swift-module-cache
+
+# Course/report artifacts and generated document assets that can live in the
+# workspace but are not part of the deployable web app.
+SC6122
+*.docx
+*.pdf
+*_paper_full_text*.txt
+diagram_assets
+docs/design-testing-draft.md
+docs/design-testing-figures
+scripts/build_design_testing_docx.py
+scripts/generate_design_testing_diagrams.py
+scripts/generate_srs_diagrams.py
+scripts/fill_srs_chapters_1_2.py
+scripts/polish_srs_submission.py
+scripts/refine_srs_full.py
+scripts/expand_srs_content*.py
+scripts/finalize_srs_submission.py
+scripts/fix_data_dictionary_block.py
+scripts/fix_srs_pagination.py
+scripts/insert_srs_diagrams.py
+scripts/reorder_srs_requirements.py
+topic-2-initial-framework.md
+
+# Historical dashboard files deleted from Git can remain on the beta server
+# because the current SCP deploy overwrites files but does not delete stale
+# ones. Excluding them keeps Docker builds aligned with the current repository.
+components/dashboard/agent-quickstart-card.tsx
+components/dashboard/create-api-key-form.tsx

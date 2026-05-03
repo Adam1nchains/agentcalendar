@@ -287,6 +287,8 @@ Current state:
 - audit logs exist
 - the app now exposes a minimal health route at `/api/agent/health`
 - deployment now waits for the local health route after restarting the app
+- `.dockerignore` now keeps Docker builds aligned with deployable source files
+  even if stale files remain on the beta server from earlier SCP uploads
 - broader uptime alerting is still mostly manual
 
 Why this matters:
@@ -301,6 +303,8 @@ Expected outcome:
 - add basic uptime monitoring
 - deployment failure visibility
 - essential alerts for downtime and obvious runtime failures
+- later replace overwrite-only SCP sync with a clean release-directory or image
+  registry workflow when deployment discipline becomes more important
 
 ### 11. Validate backup and restore as a real operational drill
 

@@ -64,16 +64,23 @@ Before enabling the workflow, make sure the server already has:
 Because the workflow syncs files from GitHub, the server does not need to keep
 its own git clone of the project.
 
-The workflow intentionally excludes:
+The workflow copies repository files to the server, then Docker uses
+`.dockerignore` to keep non-runtime files out of the build context. The Docker
+build intentionally excludes:
 
 - `.git`
-- `.github`
 - `node_modules`
 - `.next`
 - `.env`
-- `backups`
+- local course/report artifacts
+- historical dashboard files that were deleted from Git but may still exist on
+  the beta server after earlier SCP uploads
 
-This prevents overwriting server secrets and unnecessary build artifacts.
+This prevents shipping local noise, server secrets, and stale TypeScript files
+into the production build. The current SCP upload overwrites files but does not
+delete remote files that were removed from Git; if a future refactor deletes
+runtime source files, either add a temporary `.dockerignore` guard for known
+stale files or move the deploy pipeline to a clean release-directory sync.
 
 ## Trigger Rules
 
