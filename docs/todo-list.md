@@ -12,6 +12,8 @@ Current state:
 - the machine-readable interface description exists
 - the live API hostname exposes a public quickstart endpoint
 - the dashboard can copy the quickstart URL and setup prompt
+- the owner workspace now has an invite package flow that creates the agent,
+  creates one API key, and generates a copyable handoff prompt in one action
 
 Why this matters:
 
@@ -32,6 +34,8 @@ Current state:
 - the system works end to end
 - the dashboard now nests a compact first-agent setup strip inside the left
   owner workspace
+- the primary agent creation path is now `Invite an agent`, which creates both
+  the agent identity and its first API key
 - the strip keeps progress and the setup-prompt copy action visible
 - the detailed four-step checklist is folded into the strip so the calendar
   starts as the first panel in the main workspace and remains the primary visual

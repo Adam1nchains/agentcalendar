@@ -3,7 +3,7 @@ import { AgentAccessPanel } from "@/components/dashboard/agent-access-panel";
 import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
 import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
-import { CreateAgentForm } from "@/components/dashboard/create-agent-form";
+import { InviteAgentForm } from "@/components/dashboard/invite-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
@@ -99,7 +99,7 @@ export function DashboardSidebar({
                 : copy.dashboard.viewingAll}
           </p>
         </div>
-        <CreateAgentForm locale={locale} />
+        <InviteAgentForm locale={locale} defaultTimezone={timezone} />
         <AgentOnboardingGuide
           locale={locale}
           hasAgents={agents.length > 0}

@@ -107,6 +107,9 @@ Recommended outcome:
 
 - continue refining the handoff so the generated API key, docs, and setup
   prompt feel like one obvious flow
+- the owner workspace now includes an invite package flow that creates the
+  agent identity, creates its first API key, and produces a copyable handoff
+  prompt in one action
 - add a copyable curl example using `https://api.agentcalendar.net` if users
   still need lower-level debugging help
 
@@ -114,6 +117,8 @@ Acceptance check:
 
 - a user can create an agent, create an API key, copy one setup prompt, and hand
   it to an external agent without extra explanation
+- the preferred path is now one invite action rather than separate create-agent
+  and create-key steps
 
 ### 5. Improve first-use agent onboarding
 
@@ -122,6 +127,8 @@ Current state:
 - the system works end to end
 - the owner dashboard now includes a compact first-use setup strip inside the
   left owner workspace
+- the owner workspace now offers an `Invite an agent` flow that creates the
+  agent plus first API key together
 - the strip keeps setup progress and the copyable agent setup prompt visible
 - the full checklist is folded into the strip, and the main workspace now starts
   directly with the calendar

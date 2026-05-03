@@ -790,6 +790,28 @@
   align-items: stretch;
 }
 
+.invite-agent-form {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.invite-package {
+  gap: 8px;
+}
+
+.invite-package p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.invite-package-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .recovery-box {
   border: 1px solid rgba(180, 83, 9, 0.18);
   background: rgba(180, 83, 9, 0.08);
