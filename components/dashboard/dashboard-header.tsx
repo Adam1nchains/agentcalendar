@@ -39,6 +39,9 @@ export function DashboardHeader({
           </Link>
         ) : null}
         <div className="session-chip">{timezone}</div>
+        <Link href="/settings" className="button secondary button-compact">
+          {copy.common.settings}
+        </Link>
         <SignOutButton locale={locale} compact />
       </div>
     </>

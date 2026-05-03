@@ -17,6 +17,8 @@ are implemented and should be preserved during the next round of work:
   advanced agent access controls
 - minimal `super_admin` console for platform totals, account disable/restore,
   temporary password reset, and login activity review
+- lightweight owner `Settings` page for account overview, timezone preference,
+  password update, activity links, and Agent API reference
 - GitHub Actions beta deployment with release directories, shared `.env`, fixed
   `COMPOSE_PROJECT_NAME=agentcalendar`, and a health-check gate
 

@@ -12,6 +12,8 @@ This repository now includes:
 - Minimal `owner` / `super_admin` role model
 - Super admin console for platform totals, recent users, login activity, account
   disable/restore, and temporary password reset
+- Owner settings page for account overview, timezone preference, password
+  update, activity links, and Agent API reference
 - Agent creation, disable/enable, and API key revocation
 - Agent event write APIs
 - Owner event editing and cancellation
