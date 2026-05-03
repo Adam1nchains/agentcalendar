@@ -217,7 +217,7 @@ const dictionaries = {
       issueApiKey: "Create API key",
       issuing: "Creating...",
       issueApiKeyError: "Unable to create API key.",
-      deleteAgent: "Delete agent",
+      deleteAgent: "Delete",
       deletingAgent: "Deleting...",
       deleteAgentError: "Unable to delete agent.",
       confirmDeleteAgent: (name: string) =>
@@ -518,7 +518,7 @@ const dictionaries = {
       issueApiKey: "创建 API key",
       issuing: "创建中...",
       issueApiKeyError: "暂时无法创建 API key。",
-      deleteAgent: "删除 agent",
+      deleteAgent: "删除",
       deletingAgent: "删除中...",
       deleteAgentError: "暂时无法删除 agent。",
       confirmDeleteAgent: (name: string) =>

@@ -571,7 +571,7 @@
 }
 
 .rail-agent-stack {
-  gap: 14px;
+  gap: 10px;
 }
 
 .agent-card {
@@ -588,10 +588,10 @@
 
 .agent-surface {
   display: grid;
-  gap: 12px;
-  padding: 14px;
+  gap: 10px;
+  padding: 12px;
   border: 1px solid var(--line);
-  border-left: 3px solid rgba(37, 99, 235, 0.34);
+  border-left: 2px solid rgba(37, 99, 235, 0.24);
   border-radius: 6px;
   background: #ffffff;
   box-shadow: none;
@@ -627,8 +627,6 @@
 
 .agent-card-header {
   align-items: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
 }
 
 .key-row {
@@ -662,6 +660,10 @@
   white-space: nowrap;
 }
 
+.agent-card .agent-action-button {
+  min-width: 0;
+}
+
 .agent-summary,
 .agent-identity,
 .key-summary {
@@ -684,12 +686,99 @@
   line-height: 1.2;
 }
 
+.agent-name-edit-trigger {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: text;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.18;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.agent-name-edit-trigger:hover {
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.28);
+  text-underline-offset: 0.18em;
+}
+
+.agent-name-edit {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.agent-name-edit input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid rgba(37, 99, 235, 0.36);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 850;
+}
+
 .agent-slug {
   margin: 0;
   color: var(--muted);
   font-size: 0.83rem;
   font-weight: 800;
   letter-spacing: 0.02em;
+}
+
+.agent-last-seen-line {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.agent-last-seen-line strong {
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.agent-advanced-details {
+  display: grid;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.agent-advanced-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 900;
+  list-style: none;
+}
+
+.agent-advanced-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.agent-advanced-details summary span:last-child {
+  transition: transform 160ms ease;
+}
+
+.agent-advanced-details[open] summary span:last-child {
+  transform: rotate(180deg);
+}
+
+.agent-advanced-details .agent-section {
+  margin-top: 10px;
 }
 
 .agent-meta,

@@ -194,6 +194,7 @@ enum AuditAction {
   update_event
   delete_event
   create_agent
+  update_agent
   disable_agent
   enable_agent
   delete_agent

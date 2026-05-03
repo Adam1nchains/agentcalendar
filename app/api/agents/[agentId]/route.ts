@@ -4,9 +4,12 @@ import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { getUserSession } from "@/lib/auth";
 
-const updateAgentSchema = z.object({
-  status: z.enum(["active", "disabled"])
-});
+const updateAgentSchema = z
+  .object({
+    name: z.string().trim().min(2).max(50).optional(),
+    status: z.enum(["active", "disabled"]).optional()
+  })
+  .refine((data) => data.name !== undefined || data.status !== undefined);
 
 type RouteContext = {
   params: Promise<{
@@ -27,7 +30,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Agent status must be active or disabled." },
+      { error: "Agent name or status is invalid." },
       { status: 400 }
     );
   }
@@ -48,10 +51,14 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Agent not found." }, { status: 404 });
   }
 
-  if (existing.status === parsed.data.status) {
+  const nextName = parsed.data.name ?? existing.name;
+  const nextStatus = parsed.data.status ?? existing.status;
+
+  if (existing.name === nextName && existing.status === nextStatus) {
     return NextResponse.json({
       agent: {
         id: existing.id,
+        name: existing.name,
         status: existing.status
       }
     });
@@ -62,24 +69,35 @@ export async function PATCH(request: Request, context: RouteContext) {
       id: existing.id
     },
     data: {
-      status: parsed.data.status
+      name: nextName,
+      status: nextStatus
     },
     select: {
       id: true,
+      name: true,
       status: true
     }
   });
+
+  const action =
+    existing.status !== agent.status
+      ? agent.status === "active"
+        ? "enable_agent"
+        : "disable_agent"
+      : "update_agent";
 
   await createAuditLog({
     userId: session.user.id,
     agentId: agent.id,
     actorType: "human",
     actorId: session.user.id,
-    action: agent.status === "active" ? "enable_agent" : "disable_agent",
+    action,
     targetType: "agent",
     targetId: agent.id,
     payload: {
-      name: existing.name,
+      previousName: existing.name,
+      name: agent.name,
+      previousStatus: existing.status,
       status: agent.status
     }
   });

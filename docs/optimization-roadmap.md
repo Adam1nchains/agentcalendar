@@ -160,8 +160,9 @@ Recommended outcome:
 
 - test the checklist with real first-time owners
 - keep reducing manual explanation around agent handoff
-- keep `Access control` focused on existing-agent safety: disable, re-enable,
-  revoke keys, and delete mistaken agent identities with confirmation
+- keep `Access control` focused on existing-agent safety without visual clutter:
+  names are editable by double-click, mistaken agents can be deleted from the
+  primary row, and disable/revoke controls stay in collapsed advanced access
 
 ## Phase 2.5: Testing Baseline
 
