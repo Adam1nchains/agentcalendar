@@ -120,6 +120,7 @@ const dictionaries = {
     dashboard: {
       eyebrow: "Owner workspace",
       title: "Agent Calendar",
+      demoVersion: "SC6105 demo version",
       signedInAs: (email: string) =>
         `Signed in as ${email}. Owners control access on the left, while the live calendar stays visible in the main field.`,
       ownerControls: "Owner controls",
@@ -218,8 +219,8 @@ const dictionaries = {
       enableAgent: "Enable agent",
       revoking: "Revoking...",
       revoke: "Revoke",
-      agentMeta: (slug: string, events: number, keys: number) =>
-        `${slug} · ${events} events · ${keys} keys`,
+      agentMeta: (events: number, keys: number) =>
+        `${events} events · ${keys} keys`,
       createdOn: (label: string) => label
     },
     audit: {
@@ -428,6 +429,7 @@ const dictionaries = {
     dashboard: {
       eyebrow: "主人工作台",
       title: "Agent Calendar",
+      demoVersion: "SC6105 demo version",
       signedInAs: (email: string) =>
         `当前登录账户：${email}。左侧负责管理权限和 agent，右侧主区域保持实时日历视图。`,
       ownerControls: "主人控制",
@@ -514,8 +516,8 @@ const dictionaries = {
       enableAgent: "启用 agent",
       revoking: "撤销中...",
       revoke: "撤销",
-      agentMeta: (slug: string, events: number, keys: number) =>
-        `${slug} · ${events} 条日程 · ${keys} 把 key`,
+      agentMeta: (events: number, keys: number) =>
+        `${events} 条日程 · ${keys} 把 key`,
       createdOn: (label: string) => label
     },
     audit: {

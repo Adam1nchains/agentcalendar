@@ -55,7 +55,7 @@ export function AgentManagementCard({
               {statusLabel}
             </p>
             <p className="agent-slug">
-              {copy.dashboard.agentMeta(agent.slug, agent._count.events, agent._count.apiKeys)}
+              {copy.dashboard.agentMeta(agent._count.events, agent._count.apiKeys)}
             </p>
           </div>
           <div className="agent-controls">

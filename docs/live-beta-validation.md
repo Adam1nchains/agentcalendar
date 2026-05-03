@@ -45,6 +45,15 @@ The following loop has been validated:
 4. The client creates a live event
 5. Human owner sees that event appear in the dashboard calendar
 
+Current UI validation targets:
+
+- the dashboard header shows the `SC6105 demo version` marker for course
+  demonstration
+- the invite package shows the one-time API key for transparency, but the
+  primary owner action is copying the complete prompt for the agent
+- clicking an agent from the default all-agents calendar view focuses that
+  single agent, while `Show all` restores the combined schedule
+
 ## Why This Matters
 
 This proves the core AgentCalendar product loop is already working online:

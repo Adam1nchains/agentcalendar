@@ -22,7 +22,10 @@ export function DashboardHeader({
       <section className="dashboard-topbar">
         <div className="dashboard-title-group">
           <div>
-            <p className="eyebrow">{copy.dashboard.eyebrow}</p>
+            <div className="dashboard-kicker-row">
+              <p className="eyebrow">{copy.dashboard.eyebrow}</p>
+              <span>{copy.dashboard.demoVersion}</span>
+            </div>
             <h1>{copy.dashboard.title}</h1>
             <p className="lede">{copy.dashboard.signedInAs(email)}</p>
           </div>

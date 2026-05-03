@@ -22,9 +22,32 @@
 }
 
 .dashboard-topbar .eyebrow {
-  margin-bottom: 6px;
+  margin: 0;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
+}
+
+.dashboard-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.dashboard-kicker-row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.06);
+  color: var(--accent-strong);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .dashboard-topbar h1 {
@@ -826,6 +849,10 @@
   display: flex;
   gap: 10px;
   align-items: stretch;
+}
+
+.invite-key-display code {
+  width: 100%;
 }
 
 .invite-agent-form {

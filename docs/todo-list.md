@@ -47,6 +47,12 @@ Current state:
   way calendar products expose selectable calendars
 - the previous `First agent setup` strip has been removed from the left rail
   because it duplicated the now-primary invite flow
+- the invite package now keeps the one-time API key visible but removes the
+  lower-value standalone copy-key button; owners use the single prompt-copy
+  action as the recommended handoff path
+- the `Agent calendars` list now shows only useful counts under each agent name
+  and treats an agent click from `All agents` mode as a focus action for that
+  one agent
 
 Why this matters:
 

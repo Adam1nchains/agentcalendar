@@ -30,7 +30,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [invitePackage, setInvitePackage] = useState<InvitePackage | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "key" | "prompt">("idle");
+  const [copyState, setCopyState] = useState<"idle" | "prompt">("idle");
 
   const setupPrompt = useMemo(() => {
     if (!invitePackage) return "";
@@ -101,7 +101,7 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
     window.setTimeout(resetInviteFlow, 180);
   }
 
-  async function copyText(value: string, nextState: "key" | "prompt", finishAfterCopy = false) {
+  async function copyText(value: string, nextState: "prompt", finishAfterCopy = false) {
     try {
       await navigator.clipboard.writeText(value);
       setCopyState(nextState);
@@ -127,15 +127,8 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
         <div className="key-reveal invite-package">
           <strong>{copy.dashboard.invitePackageReady(invitePackage.agent.name)}</strong>
           <p>{copy.dashboard.invitePackageBody}</p>
-          <div className="key-reveal-row">
+          <div className="key-reveal-row invite-key-display">
             <code>{invitePackage.apiKey.value}</code>
-            <button
-              type="button"
-              className="button secondary button-compact"
-              onClick={() => copyText(invitePackage.apiKey.value, "key")}
-            >
-              {copyState === "key" ? copy.dashboard.copied : copy.dashboard.copyAction}
-            </button>
           </div>
           <div className="invite-package-actions">
             <button

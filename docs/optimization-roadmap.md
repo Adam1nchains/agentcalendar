@@ -147,6 +147,12 @@ Current state:
   quickly decide which agent schedules are visible
 - the previous `First agent setup` strip has been removed from the left rail
   because it duplicated the now-primary invite flow
+- invite packages now emphasize one recommended handoff action: keep the raw
+  API key visible for transparency, but ask owners to copy the complete prompt
+  for agents instead of copying the key separately
+- agent calendar cards now avoid repeating the slug under the display name, and
+  clicking an agent from the default all-agents state focuses that agent instead
+  of behaving like an accidental exclusion
 
 Recommended outcome:
 
