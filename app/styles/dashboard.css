@@ -149,6 +149,7 @@
 }
 
 .sidebar-primary-action-body {
+  display: grid;
   grid-template-rows: 0fr;
   margin-top: 0;
   overflow: hidden;
