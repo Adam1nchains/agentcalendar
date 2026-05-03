@@ -40,11 +40,15 @@ After the beta deployment finishes and migrations have run, promote one existing
 closed-beta owner account from the server:
 
 ```bash
-cd ~/apps/agentcalendar
-docker compose run --rm app npm run admin:promote -- beta-user@example.com
+cd /root/apps/agentcalendar/current
+COMPOSE_PROJECT_NAME=agentcalendar docker compose run --rm --no-deps app npm run admin:promote -- beta-user@example.com
 ```
 
 Replace `beta-user@example.com` with the actual owner email.
+
+The explicit `COMPOSE_PROJECT_NAME=agentcalendar` matters when running from the
+`current` symlink. Without it, Docker Compose may create a separate project name
+such as `current` and try to start a second database container on the same port.
 
 Expected output:
 

@@ -2,6 +2,37 @@
 
 This document tracks the highest-value unfinished work for AgentCalendar.
 
+## Current Stabilization Snapshot
+
+The current beta baseline is stable enough for SC6105 demonstration, small
+closed-beta testing, and collaborator onboarding. The following product loops
+are implemented and should be preserved during the next round of work:
+
+- owner sign-in and self-service account creation
+- graphical monthly calendar with owner-created and agent-created events
+- one-step `Invite an agent` handoff with API key and agent-readable prompt
+- agent HTTP API for event create/list/update/cancel/upsert
+- owner audit log and login history
+- merged `Agent calendars` panel for filtering, renaming, deleting, and
+  advanced agent access controls
+- minimal `super_admin` console for platform totals, account disable/restore,
+  temporary password reset, and login activity review
+- GitHub Actions beta deployment with release directories, shared `.env`, fixed
+  `COMPOSE_PROJECT_NAME=agentcalendar`, and a health-check gate
+
+Current priority is consolidation: keep the beta understandable, demonstrable,
+and easy for collaborators to extend. Avoid adding large new feature surfaces
+until real tester feedback identifies a clear need.
+
+Useful stabilization documents:
+
+- `README.md`: project status, local boot, and deployment shape
+- `docs/demo-script.md`: recommended demo walkthrough
+- `docs/admin-ops.md`: super admin operations
+- `docs/account-security.md`: account security baseline
+- `docs/github-actions-deploy.md`: beta deployment flow
+- `docs/collaboration-rules.md`: team workflow
+
 ## P0: Agent Enablement
 
 ### 1. Make the AI Agent Quick Start directly reachable

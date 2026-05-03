@@ -23,9 +23,11 @@ This document records the production-path checks that have already been complete
 - After Access approval, the site loads correctly
 - Human owner login works through the live hostname
 - Dashboard is reachable after login
-- Owner login history should be revalidated after the login-log deployment
-- `/admin` should be validated after one trusted beta user is promoted to
+- Owner login history is visible after sign-in
+- `/admin` has been validated after one trusted beta user was promoted to
   `super_admin`
+- Super admin account disable/restore and temporary password reset have been
+  added for controlled beta account recovery
 
 ### Agent API
 
@@ -40,7 +42,7 @@ This document records the production-path checks that have already been complete
 The following loop has been validated:
 
 1. Human owner logs into the live beta site
-2. Human owner creates an agent and issues an API key
+2. Human owner uses `Invite an agent` to create an agent and first API key
 3. A client uses that live API key against `api.agentcalendar.net`
 4. The client creates a live event
 5. Human owner sees that event appear in the dashboard calendar
@@ -66,9 +68,7 @@ This proves the core AgentCalendar product loop is already working online:
 
 ## Remaining Recommended Follow-Up
 
-1. promote one trusted beta user to `super_admin`
-2. validate `/admin` access for that user
-3. confirm a normal owner is redirected away from `/admin`
-4. validate disabling/restoring a test owner account from `/admin`
-5. validate a temporary password reset on a disposable test account
-6. rotate the Cloudflare Tunnel token when convenient
+1. confirm a normal owner is redirected away from `/admin`
+2. validate disabling/restoring a disposable test owner account from `/admin`
+3. validate a temporary password reset on a disposable test account
+4. rotate the Cloudflare Tunnel token when convenient

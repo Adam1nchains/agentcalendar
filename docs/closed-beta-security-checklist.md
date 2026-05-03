@@ -1,15 +1,18 @@
 # Closed Beta Security Checklist
 
-This is the minimum security bar if the current MVP is temporarily run as a
-small closed beta instead of controlled self-service registration.
+This is the minimum security bar if the current MVP is run as a small controlled
+beta. AgentCalendar now supports self-service registration, but registration can
+still be paused with an environment switch when a stricter closed-beta posture is
+needed.
 
 ## Status Judgment
 
-Current target:
+Current conservative target:
 
 - small private beta
-- pre-issued owner accounts
-- public registration paused with the environment kill switch
+- limited owner accounts
+- controlled self-service registration, or public registration paused with the
+  environment kill switch
 
 Current non-target:
 
@@ -19,8 +22,9 @@ Current non-target:
 
 ## Minimum Requirements Before Exposure
 
-1. Public registration disabled with `ALLOW_PUBLIC_REGISTRATION="false"`
-2. Only pre-issued test accounts allowed
+1. Decide whether registration is open for controlled testing or paused with
+   `ALLOW_PUBLIC_REGISTRATION="false"`
+2. Only invite known test users
 3. HTTPS enabled
 4. Site access protected by an outer gate
 5. Strong `NEXTAUTH_SECRET`
@@ -62,7 +66,8 @@ For your case, Cloudflare Access is the preferred path.
 - login and agent API rate limiting
 - login success/failure history is recorded
 - `owner` and `super_admin` roles are separated
-- super admin visibility is read-only in the first version
+- super admin can review platform activity, disable/restore accounts, and reset
+  temporary passwords for controlled beta recovery
 - registration enforces the shared password policy
 
 ## Still Not Enough For Public Launch
@@ -81,8 +86,8 @@ Reasons:
 
 1. deploy by server IP first
 2. verify login works over HTTPS
-3. verify registration is closed
-4. verify only the issued beta users can sign in
+3. verify registration mode matches the intended test plan
+4. verify only expected beta users can sign in
 5. add outer gate
 6. only then invite testers
 
@@ -90,11 +95,11 @@ Reasons:
 
 If you deploy this MVP with:
 
-- closed registration
+- controlled registration or closed registration
 - Cloudflare Access
 - HTTPS
 - strong secrets
-- limited beta accounts
+- limited beta users
 
 then it is reasonable for a small controlled beta.
 
@@ -107,8 +112,9 @@ The project has now reached this state:
 
 - human web is live behind Cloudflare Access
 - agent API is live on a separate hostname
-- public registration is closed
-- beta users are pre-issued manually
+- public registration is controlled by `ALLOW_PUBLIC_REGISTRATION`
+- beta users can be pre-issued manually or created through the registration page
+  when the environment switch allows it
 - agent-facing HTTP API has been verified on the live hostname
 - owner login history is available on the audit page
 - a minimal super admin console exists for platform-level visibility, account

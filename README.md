@@ -10,6 +10,8 @@ This repository now includes:
 - Protected dashboard routing
 - Shared password policy for owner account creation
 - Minimal `owner` / `super_admin` role model
+- Super admin console for platform totals, recent users, login activity, account
+  disable/restore, and temporary password reset
 - Agent creation, disable/enable, and API key revocation
 - Agent event write APIs
 - Owner event editing and cancellation
@@ -22,9 +24,27 @@ This repository now includes:
 - Closed beta deployment with Cloudflare Access for human web traffic
 - Separate agent API hostname for external agent HTTP access
 - Public agent quickstart endpoint and dashboard copy handoff
-- First-use dashboard checklist for connecting an agent end to end
+- One-step `Invite an agent` flow that creates an agent identity, creates its
+  first API key, and generates a copyable handoff prompt
 - Automated Vitest baseline for password, agent handoff, event validation, rate-limit, and health payload logic
 - Public health-check route for deployment smoke checks
+
+## Beta Snapshot
+
+The current `main` branch is a stable beta/demo baseline for SC6105 and small
+closed-beta testing. The complete product loop is now available:
+
+1. A human owner signs in or creates an owner account.
+2. The owner invites an agent from the left rail.
+3. The generated prompt gives the agent the live API docs URL and API key.
+4. The agent writes events through `https://api.agentcalendar.net`.
+5. The owner sees those events in the graphical calendar.
+6. A super admin can monitor platform activity and handle simple account
+   recovery from `/admin`.
+
+Avoid broad feature expansion on `main` without first checking
+[docs/todo-list.md](docs/todo-list.md) and
+[docs/optimization-roadmap.md](docs/optimization-roadmap.md).
 
 ## Current Deployment Status
 
@@ -83,6 +103,7 @@ Contributor workflow notes are in [docs/collaboration-rules.md](docs/collaborati
 Core data and permission relationships are documented in [docs/system-model.md](docs/system-model.md).
 Super admin operations are documented in [docs/admin-ops.md](docs/admin-ops.md).
 Account security rules are documented in [docs/account-security.md](docs/account-security.md).
+SC6105 / beta demonstration flow is documented in [docs/demo-script.md](docs/demo-script.md).
 Pushes to `main` automatically deploy the beta environment, so treat `main` as
 the current live beta branch.
 Current prioritized work is tracked in [docs/todo-list.md](docs/todo-list.md).
@@ -108,6 +129,23 @@ This project has been validated locally with Node.js `20.20.1`.
 4. Run `npm run prisma:deploy`
 5. Run `npm run demo:seed` if you want seeded acceptance data
 6. Run `npm run dev`
+
+## Beta Operations Quick Commands
+
+On the Tencent Cloud server, use the fixed Compose project name when operating
+from release directories or the `current` symlink:
+
+```bash
+cd /root/apps/agentcalendar/current
+COMPOSE_PROJECT_NAME=agentcalendar docker compose ps
+```
+
+Promote an existing owner to super admin:
+
+```bash
+cd /root/apps/agentcalendar/current
+COMPOSE_PROJECT_NAME=agentcalendar docker compose run --rm --no-deps app npm run admin:promote -- owner@example.com
+```
 
 ## Auth Direction
 
