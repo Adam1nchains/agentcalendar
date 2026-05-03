@@ -1,4 +1,4 @@
-export type AgentAccessPanelAgent = {
+export type AgentManagementAgent = {
   id: string;
   name: string;
   slug: string;

@@ -157,11 +157,6 @@
   margin-bottom: 10px;
 }
 
-.access-panel {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 251, 255, 0.66) 100%);
-}
-
 .status-stack {
   display: grid;
   gap: 4px;
@@ -626,6 +621,7 @@
 }
 
 .agent-card-header {
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
 }
 
@@ -662,6 +658,23 @@
 
 .agent-card .agent-action-button {
   min-width: 0;
+}
+
+.agent-calendar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  width: 28px;
+  height: 32px;
+}
+
+.agent-calendar-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .agent-summary,

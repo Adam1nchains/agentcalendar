@@ -257,17 +257,6 @@ export async function loadDashboardData({
   const selectedAgents = agents.filter((agent) => selectedAgentIds.includes(agent.id));
   const hasActiveApiKey = agents.some((agent) => agent.apiKeys.length > 0);
   const firstAgentName = agents[0]?.name;
-  const mostRecentAgentActivity = agents.reduce<Date | null>((latest, agent) => {
-    if (!agent.lastSeenAt) {
-      return latest;
-    }
-
-    if (!latest || agent.lastSeenAt > latest) {
-      return agent.lastSeenAt;
-    }
-
-    return latest;
-  }, null);
   const scheduledThisMonthCount = calendarEvents.filter(
     (event) => event.status === "scheduled"
   ).length;
@@ -290,7 +279,6 @@ export async function loadDashboardData({
     selectedAgents,
     hasActiveApiKey,
     firstAgentName,
-    mostRecentAgentActivity,
     scheduledThisMonthCount
   };
 }

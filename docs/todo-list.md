@@ -70,12 +70,13 @@ Expected outcome:
 
 Current state:
 
-- `Access control` focuses on existing agent management rather than onboarding
-- duplicate quickstart/key creation actions have been removed from the access
-  panel
-- the visible agent list now focuses on the common owner tasks: see agent names,
-  double-click a name to rename it, and delete an accidentally created agent
-  after a confirmation prompt
+- `Agent calendars` is now the single left-rail agent list for both calendar
+  filtering and existing-agent management
+- duplicate quickstart/key creation actions and the separate `Access control`
+  panel have been removed from the rail
+- each row focuses on the common owner tasks: check/uncheck an agent to control
+  calendar visibility, double-click a name to rename it, and delete an
+  accidentally created agent after a confirmation prompt
 - lower-frequency controls such as disabling/re-enabling an agent and revoking
   API keys are kept inside a collapsed advanced access section
 - deleting an agent invalidates its API keys while preserving existing events as
@@ -193,11 +194,14 @@ Current state:
 - key rows are flatter and easier to scan
 - second rail polish pass completed: agent cards now separate identity, status,
   metrics, API key permissions, and key creation into clearer sections
-- the agent access panel has been split so `agent-access-panel.tsx` owns the
-  access-control shell while `agent-access-card.tsx` owns each individual agent
-  card, key list, and key creation controls
-- small shared agent-access types and date formatting live together in
-  `agent-access-model.ts` to avoid unnecessary file fragmentation for a small
+- the separate `Access control` list has been merged into `Agent calendars` so
+  the owner sees one agent list for filtering, renaming, deleting, and advanced
+  access controls
+- `agent-management-card.tsx` owns each individual agent row, while
+  `agent-filter-panel.tsx` owns the combined calendar-filter and management
+  shell
+- small shared agent-management types and date formatting live together in
+  `agent-management-model.ts` to avoid unnecessary file fragmentation for a small
   team
 - upcoming events in the left rail now show both date and time, which is clearer
   when the queue spans multiple days

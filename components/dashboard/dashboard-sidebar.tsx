@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { AgentAccessPanel } from "@/components/dashboard/agent-access-panel";
-import { type AgentAccessPanelAgent } from "@/components/dashboard/agent-access-model";
+import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
 import { AgentOnboardingGuide } from "@/components/dashboard/agent-onboarding-guide";
 import { InviteAgentForm } from "@/components/dashboard/invite-agent-form";
 import { CreateOwnerEventForm } from "@/components/events/create-owner-event-form";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
-type SidebarAgent = AgentAccessPanelAgent;
+type SidebarAgent = AgentManagementAgent;
 
 type SidebarEvent = {
   id: string;
@@ -32,7 +31,6 @@ type DashboardSidebarProps = {
   scheduledThisMonthCount: number;
   closedEventCount: number;
   upcomingEvents: SidebarEvent[];
-  mostRecentAgentActivity: Date | null;
   hasActiveApiKey: boolean;
   hasAgentEvents: boolean;
   firstAgentName?: string;
@@ -49,7 +47,6 @@ export function DashboardSidebar({
   scheduledThisMonthCount,
   closedEventCount,
   upcomingEvents,
-  mostRecentAgentActivity,
   hasActiveApiKey,
   hasAgentEvents,
   firstAgentName,
@@ -93,8 +90,10 @@ export function DashboardSidebar({
       <article className="panel panel-rail agent-calendar-card">
         <AgentFilterPanel
           locale={locale}
-          agents={agents.map((agent) => ({ id: agent.id, name: agent.name }))}
+          agents={agents}
           selectedAgentIds={selectedAgentIds}
+          intlLocale={intlLocale}
+          enabledAgentId={enabledAgentId}
         />
         <p className="empty-state">
           {selectedAgents.length === 1
@@ -182,13 +181,6 @@ export function DashboardSidebar({
           <p className="empty-state">{copy.dashboard.noUpcoming}</p>
         )}
       </article>
-
-      <AgentAccessPanel
-        locale={locale}
-        agents={agents}
-        mostRecentAgentActivity={mostRecentAgentActivity}
-        enabledAgentId={enabledAgentId}
-      />
     </aside>
   );
 }

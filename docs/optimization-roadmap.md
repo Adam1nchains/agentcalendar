@@ -160,9 +160,10 @@ Recommended outcome:
 
 - test the checklist with real first-time owners
 - keep reducing manual explanation around agent handoff
-- keep `Access control` focused on existing-agent safety without visual clutter:
-  names are editable by double-click, mistaken agents can be deleted from the
-  primary row, and disable/revoke controls stay in collapsed advanced access
+- keep the merged `Agent calendars` panel focused on the user's mental model:
+  checkbox controls calendar visibility, names are editable by double-click,
+  mistaken agents can be deleted from the primary row, and disable/revoke
+  controls stay in collapsed advanced access
 
 ## Phase 2.5: Testing Baseline
 
@@ -282,14 +283,15 @@ Current state:
   calendar preparation, agent controls, and activity panels
 - first split completed: the top dashboard header and quick actions now live in
   `components/dashboard/dashboard-header.tsx`
-- second split completed: the owner controls, agent filter, owner-event form,
-  upcoming queue, and access-control rail now live in
+- second split completed: the owner controls, combined agent calendar manager,
+  owner-event form, and upcoming queue now live in
   `components/dashboard/dashboard-sidebar.tsx`
 - third split completed: recent changes and completed/cancelled activity panels
   now live in `components/dashboard/dashboard-activity-panels.tsx`
 - fourth split completed: agent status, API key controls, revocation actions,
-  and agent quick-start handoff now live in
-  `components/dashboard/agent-access-panel.tsx`
+  rename/delete actions, and calendar visibility controls now live through the
+  combined `components/dashboard/agent-filter-panel.tsx` and
+  `components/dashboard/agent-management-card.tsx` path
 - fifth split completed: calendar range calculation, filter parsing, Prisma
   dashboard queries, and dashboard-derived state now live in
   `lib/dashboard-data.ts`
@@ -302,8 +304,8 @@ Why this matters:
 Recommended outcome:
 
 - extract dashboard data loading helpers
-- extract header, sidebar, access-control panel, activity panel, and calendar
-  section components
+- extract header, sidebar, combined agent calendar manager, activity panel, and
+  calendar section components
 - keep the page file as an orchestration layer
 - avoid additional micro-splitting unless a file becomes hard for a 2-3 person
   team to review or safely edit
@@ -312,9 +314,10 @@ Suggested split:
 
 - `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx` completed
-- `components/dashboard/agent-access-panel.tsx` completed
-- `components/dashboard/agent-access-card.tsx` completed
-- `components/dashboard/agent-access-model.ts` completed
+- `components/dashboard/agent-filter-panel.tsx` completed as the combined agent
+  calendar manager
+- `components/dashboard/agent-management-card.tsx` completed
+- `components/dashboard/agent-management-model.ts` completed
 - `components/dashboard/dashboard-activity-panels.tsx` completed
 - `lib/dashboard-data.ts` completed
 

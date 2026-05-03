@@ -3,21 +3,24 @@
 import { useMemo } from "react";
 import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { AgentManagementCard } from "@/components/dashboard/agent-management-card";
+import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
 type AgentFilterPanelProps = {
   locale: Locale;
-  agents: Array<{
-    id: string;
-    name: string;
-  }>;
+  agents: AgentManagementAgent[];
   selectedAgentIds: string[];
+  intlLocale: string;
+  enabledAgentId?: string;
 };
 
 export function AgentFilterPanel({
   locale,
   agents,
-  selectedAgentIds
+  selectedAgentIds,
+  intlLocale,
+  enabledAgentId
 }: AgentFilterPanelProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -65,21 +68,26 @@ export function AgentFilterPanel({
           className="text-button"
           onClick={() => updateFilter(allAgentIds)}
         >
-          {copy.dashboard.allAgents}
+          {locale === "zh" ? "显示全部" : "Show all"}
         </button>
       </div>
-      <div className="filter-option-list">
-        {agents.map((agent) => (
-          <label key={agent.id} className="filter-option">
-            <input
-              type="checkbox"
-              checked={visibleSelectedSet.has(agent.id)}
-              onChange={() => handleToggle(agent.id)}
+      {agents.length ? (
+        <div className="agent-stack rail-agent-stack">
+          {agents.map((agent) => (
+            <AgentManagementCard
+              key={agent.id}
+              locale={locale}
+              agent={agent}
+              intlLocale={intlLocale}
+              isReenabled={enabledAgentId === agent.id}
+              isCalendarVisible={visibleSelectedSet.has(agent.id)}
+              onCalendarVisibilityChange={() => handleToggle(agent.id)}
             />
-            <span>{agent.name}</span>
-          </label>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <p className="empty-state">{copy.dashboard.noAgents}</p>
+      )}
     </div>
   );
 }

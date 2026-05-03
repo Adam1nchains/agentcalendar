@@ -1,32 +1,50 @@
+"use client";
+
 import { DeleteAgentButton } from "@/components/dashboard/delete-agent-button";
 import { EditableAgentName } from "@/components/dashboard/editable-agent-name";
 import { RevokeKeyButton } from "@/components/dashboard/revoke-key-button";
 import { ToggleAgentButton } from "@/components/dashboard/toggle-agent-button";
 import {
   formatActivityTimestamp,
-  type AgentAccessPanelAgent
-} from "@/components/dashboard/agent-access-model";
+  type AgentManagementAgent
+} from "@/components/dashboard/agent-management-model";
 import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
 
-type AgentAccessCardProps = {
+type AgentManagementCardProps = {
   locale: Locale;
-  agent: AgentAccessPanelAgent;
+  agent: AgentManagementAgent;
   intlLocale: string;
   isReenabled: boolean;
+  isCalendarVisible?: boolean;
+  onCalendarVisibilityChange?: () => void;
 };
 
-export function AgentAccessCard({
+export function AgentManagementCard({
   locale,
   agent,
   intlLocale,
-  isReenabled
-}: AgentAccessCardProps) {
+  isReenabled,
+  isCalendarVisible,
+  onCalendarVisibilityChange
+}: AgentManagementCardProps) {
   const copy = getDictionary(locale);
 
   return (
     <section className="agent-card rail-agent-card">
       <div className="agent-surface">
         <div className="agent-card-header">
+          {onCalendarVisibilityChange ? (
+            <label className="agent-calendar-toggle">
+              <input
+                type="checkbox"
+                checked={Boolean(isCalendarVisible)}
+                onChange={onCalendarVisibilityChange}
+              />
+              <span className="sr-only">
+                {locale === "zh" ? `显示 ${agent.name} 的日程` : `Show ${agent.name} calendar`}
+              </span>
+            </label>
+          ) : null}
           <div className="agent-identity">
             <div className="agent-name-row">
               <EditableAgentName locale={locale} agentId={agent.id} name={agent.name} />
