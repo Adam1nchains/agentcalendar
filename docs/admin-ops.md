@@ -15,20 +15,24 @@ The model is intentionally small. It is not a full enterprise permission system.
 For the closed beta, this is enough to separate ordinary owner workspaces from
 platform-level operational visibility.
 
-## What Super Admin Can See
+## What Super Admin Can See and Do
 
-The first version of `/admin` shows:
+The `/admin` console shows:
 
 - total users
 - total agents
 - total non-deleted events
 - total active API keys
-- recent users with role, timezone, and basic counts
+- recent users with role, account status, timezone, and basic counts
 - recent platform-wide login records
 
-It does not yet allow destructive account actions. This is deliberate: visibility
-comes first, mutation tools can be added later when the operational workflow is
-clearer.
+The first mutation tools are intentionally limited:
+
+- disable or restore an owner account
+- reset an owner password and reveal a one-time temporary password
+
+Admins cannot disable or reset their own admin account from this screen. This
+keeps the small-team safety model simple and avoids accidental admin lockout.
 
 ## Promote an Existing User
 
@@ -64,14 +68,29 @@ A non-admin owner who tries to open `/admin` is redirected back to `/dashboard`.
 
 ## Current Boundary
 
-Super admin currently means platform visibility, not broad mutation power.
+Super admin currently means platform visibility plus narrow account-recovery
+power. It is still not a full enterprise RBAC system.
 
 Deferred until later:
 
 - creating/deleting users from the admin console
-- resetting passwords
-- disabling accounts
 - viewing full user workspaces as an operator
 - exporting platform-wide audit data
+- multi-admin approval for destructive actions
 
 These powers should be added carefully because they change the trust model.
+
+## Disabled Accounts
+
+Disabled users cannot sign in. The login attempt is recorded in `LoginLog` with
+the `account_disabled` reason so admins can distinguish disabled-account access
+from ordinary password failures.
+
+## Password Reset
+
+Password reset currently produces a temporary password in the admin UI. The
+administrator must copy it immediately and send it to the account owner through
+an agreed secure channel.
+
+This is a beta recovery tool, not the long-term public-account reset flow. A
+future mature implementation should use verified email-based password reset.

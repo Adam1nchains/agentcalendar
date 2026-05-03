@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireSuperAdminSession } from "@/lib/admin";
 import { getCurrentLocale } from "@/lib/i18n-server";
 import { getDictionary, getIntlLocale } from "@/lib/i18n";
+import { AdminUserActions } from "@/components/admin/admin-user-actions";
 
 function formatDateTime(value: Date, timezone: string, locale: string) {
   return new Intl.DateTimeFormat(locale, {
@@ -14,6 +15,10 @@ function formatDateTime(value: Date, timezone: string, locale: string) {
 
 function formatRole(role: "owner" | "super_admin", copy: ReturnType<typeof getDictionary>) {
   return role === "super_admin" ? copy.admin.superAdminRole : copy.admin.ownerRole;
+}
+
+function formatUserStatus(status: "active" | "disabled", copy: ReturnType<typeof getDictionary>) {
+  return status === "active" ? copy.admin.activeStatus : copy.admin.disabledStatus;
 }
 
 export default async function AdminPage() {
@@ -35,8 +40,18 @@ export default async function AdminPage() {
           id: true,
           email: true,
           role: true,
+          status: true,
           timezone: true,
           createdAt: true,
+          agents: {
+            select: {
+              _count: {
+                select: {
+                  apiKeys: true
+                }
+              }
+            }
+          },
           _count: {
             select: {
               agents: true,
@@ -111,13 +126,29 @@ export default async function AdminPage() {
                       {copy.admin.role}: {formatRole(user.role, copy)} · {copy.admin.timezone}: {user.timezone}
                     </p>
                     <p>
+                      {copy.admin.status}: {formatUserStatus(user.status, copy)}
+                    </p>
+                    <p>
                       {copy.admin.created}: {formatDateTime(user.createdAt, session.user.timezone, intlLocale)}
                     </p>
                   </div>
-                  <div className="admin-record-stats">
-                    <span>{copy.admin.agents}: {user._count.agents}</span>
-                    <span>{copy.admin.events}: {user._count.events}</span>
-                    <span>{copy.admin.logins}: {user._count.loginLogs}</span>
+                  <div className="admin-record-side">
+                    <div className="admin-record-stats">
+                      <span>{copy.admin.agents}: {user._count.agents}</span>
+                      <span>{copy.admin.events}: {user._count.events}</span>
+                      <span>
+                        {copy.admin.keys}:{" "}
+                        {user.agents.reduce((sum, agent) => sum + agent._count.apiKeys, 0)}
+                      </span>
+                      <span>{copy.admin.logins}: {user._count.loginLogs}</span>
+                    </div>
+                    <AdminUserActions
+                      locale={locale}
+                      userId={user.id}
+                      userEmail={user.email}
+                      status={user.status}
+                      isSelf={user.id === session.user.id}
+                    />
                   </div>
                 </div>
               ))}

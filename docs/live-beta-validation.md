@@ -69,4 +69,6 @@ This proves the core AgentCalendar product loop is already working online:
 1. promote one trusted beta user to `super_admin`
 2. validate `/admin` access for that user
 3. confirm a normal owner is redirected away from `/admin`
-4. rotate the Cloudflare Tunnel token when convenient
+4. validate disabling/restoring a test owner account from `/admin`
+5. validate a temporary password reset on a disposable test account
+6. rotate the Cloudflare Tunnel token when convenient

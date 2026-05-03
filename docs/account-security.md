@@ -54,21 +54,35 @@ Current production path:
 - self-service registration with a shared password policy
 - stable registration error codes with user-friendly UI copy for common failure
   cases such as duplicate email, weak password, invalid fields, and rate limits
+- super-admin account disabling for beta safety and support
+- super-admin temporary password reset for account recovery
 - Cloudflare Access on the human-facing beta hostname
 
 Current non-goals:
 
 - Google OAuth
 - email verification
-- password reset
-- account lockout workflow
+- email-based password reset
+- automated account lockout workflow
 
 These are intentionally deferred until the beta product loop is more stable.
+
+## Super-Admin Recovery Tools
+
+The `/admin` console can disable or restore owner accounts. Disabled accounts
+are rejected during sign-in and the failed attempt is written to `LoginLog` with
+the `account_disabled` reason.
+
+The `/admin` console can also reset an owner password and reveal a temporary
+password once. The temporary password follows the shared password policy. This is
+intended for controlled beta recovery, not for broad public launch.
 
 ## Next Recommended Account Work
 
 1. Validate live account creation with a small controlled group.
-2. Add password reset only after outbound email is configured.
+2. Replace temporary admin-issued passwords with email-based password reset
+   after outbound email is configured.
 3. Add email verification before broad public registration.
-4. Add a super-admin user management screen before disabling or resetting users.
+4. Add stronger abuse controls, such as lockouts or CAPTCHA, if public
+   registration creates noisy traffic.
 5. Revisit Google sign-in after the core credentials flow is operationally safe.

@@ -98,11 +98,12 @@ export async function getUserSession() {
       name: true,
       timezone: true,
       role: true,
+      status: true,
       image: true
     }
   });
 
-  if (!user) {
+  if (!user || user.status === "disabled") {
     return null;
   }
 

@@ -70,6 +70,21 @@ export async function POST(request: Request) {
     );
   }
 
+  if (user.status === "disabled") {
+    await createLoginLog({
+      request,
+      email: parsed.data.email,
+      outcome: "failure",
+      reason: "account_disabled",
+      userId: user.id
+    });
+
+    return NextResponse.redirect(
+      getPublicUrl(request, "/login?error=account_disabled"),
+      { headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const valid = await verifyPassword(parsed.data.password, user.passwordHash);
 
   if (!valid) {

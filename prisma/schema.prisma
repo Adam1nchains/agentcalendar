@@ -16,6 +16,7 @@ model User {
   passwordHash  String?
   timezone      String     @default("Asia/Singapore")
   role          UserRole   @default(owner)
+  status        UserStatus @default(active)
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
   accounts      Account[]
@@ -24,6 +25,8 @@ model User {
   events        Event[]
   auditLogs     AuditLog[]
   loginLogs     LoginLog[]
+
+  @@index([status])
 }
 
 model Account {
@@ -187,6 +190,11 @@ enum LoginOutcome {
 enum UserRole {
   owner
   super_admin
+}
+
+enum UserStatus {
+  active
+  disabled
 }
 
 enum AuditAction {

@@ -427,14 +427,19 @@ Current state:
 - users now have explicit `owner` and `super_admin` roles
 - ordinary users default to `owner`
 - `/admin` is restricted to `super_admin`
-- the first admin console is read-only and shows platform totals, recent users,
-  and recent login records
+- the admin console shows platform totals, recent users, and recent login
+  records
+- super admins can disable or restore owner accounts and issue a one-time
+  temporary password for account recovery
+- disabled accounts are blocked at sign-in and logged with the
+  `account_disabled` reason
 
 Recommended outcome:
 
 - promote one trusted beta account after deployment
 - validate that non-admin owners cannot access `/admin`
-- add mutation tools later only when the admin workflow is clear
+- keep deeper powers, such as deleting users or viewing full owner workspaces,
+  deferred until the admin workflow is clearer
 
 ### 14. Improve API usage visibility
 

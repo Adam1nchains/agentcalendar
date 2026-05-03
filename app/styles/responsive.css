@@ -141,6 +141,15 @@
     justify-content: flex-start;
   }
 
+  .admin-record-side,
+  .admin-user-actions {
+    justify-items: start;
+  }
+
+  .admin-action-row {
+    justify-content: flex-start;
+  }
+
   .preview-cell {
     min-height: auto;
   }

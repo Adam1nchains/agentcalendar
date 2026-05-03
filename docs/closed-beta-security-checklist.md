@@ -111,7 +111,8 @@ The project has now reached this state:
 - beta users are pre-issued manually
 - agent-facing HTTP API has been verified on the live hostname
 - owner login history is available on the audit page
-- a minimal super admin console exists for platform-level visibility
+- a minimal super admin console exists for platform-level visibility, account
+  disable/restore, and temporary password reset
 
 That is a reasonable closed-beta posture.
 

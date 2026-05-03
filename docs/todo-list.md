@@ -97,8 +97,13 @@ Current state:
 - the product now has explicit `owner` and `super_admin` user roles
 - ordinary users default to `owner`
 - `/admin` is restricted to `super_admin` users
-- the first admin console provides platform-level visibility into users, agents,
+- the admin console provides platform-level visibility into users, agents,
   events, active API keys, and recent login records
+- the admin console can disable or restore owner accounts
+- the admin console can reset an owner password and reveal a one-time temporary
+  password for controlled beta recovery
+- disabled accounts are blocked during sign-in and the attempt is recorded as
+  `account_disabled`
 
 Why this matters:
 
@@ -110,7 +115,8 @@ Why this matters:
 Expected outcome:
 
 - promote one trusted beta account after deployment and validate `/admin`
-- keep the first version read-only until the operational workflow is clearer
+- keep mutation tools narrow: account status and password recovery are enough
+  for the current small-team beta
 
 ### 5. Add user login logs
 

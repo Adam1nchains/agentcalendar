@@ -16,6 +16,7 @@ export function LoginForm({
   const errorMessages: Record<string, string> = {
     CredentialsSignin: copy.login.errorCredentials,
     rate_limited: copy.login.errorRateLimited,
+    account_disabled: copy.login.errorAccountDisabled,
     default: copy.login.errorDefault
   };
 

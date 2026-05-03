@@ -37,6 +37,7 @@ Important fields:
 - `passwordHash`
 - `timezone`
 - `role`: `owner` or `super_admin`
+- `status`: `active` or `disabled`
 
 Relations:
 
@@ -48,8 +49,11 @@ Relations:
 Role boundaries:
 
 - `owner` can operate only inside their own workspace
-- `super_admin` can access the read-only platform admin console at `/admin`
-- super admin destructive tools are intentionally not included yet
+- `super_admin` can access the platform admin console at `/admin`
+- `super_admin` can disable/restore owner accounts and issue temporary
+  passwords for beta account recovery
+- deeper destructive tools, such as deleting users or viewing full owner
+  workspaces, are intentionally not included yet
 
 ### Agent
 
