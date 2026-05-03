@@ -11,6 +11,7 @@ import { getLoginRateLimitConfig } from "@/lib/config";
 import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 import { getPublicUrl } from "@/lib/request-url";
 import { createLoginLog } from "@/lib/login-log";
+import { resolveLoginEligibility } from "@/lib/login-policy";
 
 const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -56,36 +57,32 @@ export async function POST(request: Request) {
     where: { email: parsed.data.email }
   });
 
-  if (!user?.passwordHash) {
+  const eligibility = resolveLoginEligibility(user);
+
+  if (!eligibility.ok) {
     await createLoginLog({
       request,
       email: parsed.data.email,
       outcome: "failure",
-      reason: "unknown_or_passwordless_user"
+      reason: eligibility.reason,
+      userId: eligibility.userId
     });
 
     return NextResponse.redirect(
-      getPublicUrl(request, "/login?error=CredentialsSignin"),
+      getPublicUrl(
+        request,
+        eligibility.reason === "account_disabled"
+          ? "/login?error=account_disabled"
+          : "/login?error=CredentialsSignin"
+      ),
       { headers: rateLimitHeaders(rateLimit) }
     );
   }
 
-  if (user.status === "disabled") {
-    await createLoginLog({
-      request,
-      email: parsed.data.email,
-      outcome: "failure",
-      reason: "account_disabled",
-      userId: user.id
-    });
-
-    return NextResponse.redirect(
-      getPublicUrl(request, "/login?error=account_disabled"),
-      { headers: rateLimitHeaders(rateLimit) }
-    );
-  }
-
-  const valid = await verifyPassword(parsed.data.password, user.passwordHash);
+  const valid = await verifyPassword(
+    parsed.data.password,
+    eligibility.user.passwordHash
+  );
 
   if (!valid) {
     await createLoginLog({
@@ -93,7 +90,7 @@ export async function POST(request: Request) {
       email: parsed.data.email,
       outcome: "failure",
       reason: "invalid_password",
-      userId: user.id
+      userId: eligibility.user.id
     });
 
     return NextResponse.redirect(
@@ -107,7 +104,7 @@ export async function POST(request: Request) {
     email: parsed.data.email,
     outcome: "success",
     reason: "credentials",
-    userId: user.id
+    userId: eligibility.user.id
   });
 
   const targetUrl = getPublicUrl(
@@ -120,7 +117,7 @@ export async function POST(request: Request) {
 
   response.cookies.set(
     SESSION_COOKIE_NAME,
-    createSessionValue(user.id),
+    createSessionValue(eligibility.user.id),
     getSessionCookieOptions()
   );
 

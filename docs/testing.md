@@ -38,6 +38,36 @@ Verifies that:
 - prompts include the supplied API key when available
 - prompts discourage agents from using `localhost` or the human beta hostname
 
+### Agent API Keys
+
+File: `tests/unit/agents.test.ts`
+
+Verifies that:
+
+- generated agent API keys use the expected `ac_live_` prefix
+- generated keys include the expected random secret length
+- API keys are hashed with a stable SHA-256 digest before storage
+- only a short key prefix is exposed for owner-facing identification
+
+### Account Access Configuration
+
+File: `tests/unit/config.test.ts`
+
+Verifies that:
+
+- public registration remains available unless explicitly disabled
+- invalid login rate-limit environment values fall back to safe defaults
+
+### Login Policy
+
+File: `tests/unit/login-policy.test.ts`
+
+Verifies that:
+
+- unknown and passwordless users receive the same login failure reason
+- disabled users are rejected before password verification
+- active users with a password hash can continue to password verification
+
 ### Event Validation
 
 File: `tests/unit/events.test.ts`
