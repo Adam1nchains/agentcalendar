@@ -79,6 +79,12 @@ main {
   line-height: 0.95;
 }
 
+.auth-card h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
 .hero h2,
 .panel h2,
 .card h2 {

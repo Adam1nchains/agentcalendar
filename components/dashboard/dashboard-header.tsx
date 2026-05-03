@@ -38,9 +38,6 @@ export function DashboardHeader({
             {copy.common.adminConsole}
           </Link>
         ) : null}
-        <Link href="/audit" className="button secondary button-compact">
-          {copy.common.auditLog}
-        </Link>
         <div className="session-chip">{timezone}</div>
         <SignOutButton locale={locale} compact />
       </div>

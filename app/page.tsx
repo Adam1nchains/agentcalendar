@@ -27,9 +27,6 @@ export default async function HomePage() {
                 <Link href="/dashboard" className="button primary">
                   {copy.home.openDashboard}
                 </Link>
-                <Link href="/audit" className="button secondary">
-                  {copy.common.auditLog}
-                </Link>
                 {session.user.role === "super_admin" ? (
                   <Link href="/admin" className="button secondary">
                     {copy.common.adminConsole}
