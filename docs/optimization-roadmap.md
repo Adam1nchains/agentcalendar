@@ -143,6 +143,8 @@ Current state:
 - the invite flow is promoted to the top of the left rail as the primary action
 - the invite flow now uses one main copy action because the generated prompt
   already includes the docs URL and API key
+- the post-submit state now hides the input fields, shows that the invite
+  package is ready, and closes the panel after the owner copies the agent prompt
 - agent filtering is presented as an `Agent calendars` checklist so owners can
   quickly decide which agent schedules are visible
 - the strip keeps setup progress and the copyable agent setup prompt visible

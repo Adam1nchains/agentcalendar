@@ -855,6 +855,17 @@
   gap: 8px;
 }
 
+.invite-package-actions .button {
+  flex: 1 1 auto;
+}
+
+.invite-package-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 4px;
+}
+
 .recovery-box {
   border: 1px solid rgba(180, 83, 9, 0.18);
   background: rgba(180, 83, 9, 0.08);

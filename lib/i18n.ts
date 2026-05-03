@@ -203,6 +203,8 @@ const dictionaries = {
       invitePackageBody:
         "Copy the prompt with key and give it to the agent. The key is shown only once.",
       copyAgentInvitePrompt: "Copy prompt for agent",
+      inviteDone: "Done",
+      inviteAnother: "Invite another",
       apiKeyName: "API key name",
       newKeyFor: (name: string) => `New key for ${name}`,
       copyNow: "Copy this key now.",
@@ -503,6 +505,8 @@ const dictionaries = {
       invitePackageReady: (name: string) => `${name} 的接入包已准备好`,
       invitePackageBody: "复制带 key 的提示词并交给 agent。出于安全考虑，这把 key 只显示一次。",
       copyAgentInvitePrompt: "复制给 agent 的提示词",
+      inviteDone: "完成",
+      inviteAnother: "继续接入另一个",
       apiKeyName: "API key 名称",
       newKeyFor: (name: string) => `为 ${name} 生成新 API key`,
       copyNow: "请立即复制这把 key。",

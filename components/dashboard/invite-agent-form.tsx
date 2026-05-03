@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useMemo, useRef, useState } from "react";
 import { buildAgentSetupPrompt } from "@/lib/agent-quickstart-shared";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
@@ -26,6 +26,7 @@ type InvitePackage = {
 export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProps) {
   const router = useRouter();
   const copy = getDictionary(locale);
+  const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [invitePackage, setInvitePackage] = useState<InvitePackage | null>(null);
@@ -84,10 +85,31 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
     router.refresh();
   }
 
-  async function copyText(value: string, nextState: "key" | "prompt") {
+  function closeInvitePanel() {
+    const details = formRef.current?.closest("details");
+    details?.removeAttribute("open");
+  }
+
+  function resetInviteFlow() {
+    setInvitePackage(null);
+    setCopyState("idle");
+    setError(null);
+  }
+
+  function finishInviteFlow() {
+    closeInvitePanel();
+    window.setTimeout(resetInviteFlow, 180);
+  }
+
+  async function copyText(value: string, nextState: "key" | "prompt", finishAfterCopy = false) {
     try {
       await navigator.clipboard.writeText(value);
       setCopyState(nextState);
+      if (finishAfterCopy) {
+        window.setTimeout(finishInviteFlow, 900);
+        return;
+      }
+
       window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
       setError(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy it manually.");
@@ -95,33 +117,11 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
   }
 
   return (
-    <form className="stack-form compact invite-agent-form" onSubmit={handleSubmit}>
+    <form ref={formRef} className="stack-form compact invite-agent-form" onSubmit={handleSubmit}>
       <div className="agent-section-heading">
         <strong>{copy.dashboard.inviteAgentTitle}</strong>
         <span>{copy.dashboard.inviteAgentBody}</span>
       </div>
-      <label>
-        {copy.dashboard.agentName}
-        <input
-          type="text"
-          name="name"
-          placeholder="openclaw"
-          minLength={2}
-          maxLength={50}
-          required
-        />
-      </label>
-      <label>
-        {copy.dashboard.apiKeyName}
-        <input
-          type="text"
-          name="keyName"
-          defaultValue={copy.dashboard.primaryIntegrationKey}
-          minLength={2}
-          maxLength={50}
-          required
-        />
-      </label>
       {error ? <p className="notice error">{error}</p> : null}
       {invitePackage ? (
         <div className="key-reveal invite-package">
@@ -141,17 +141,50 @@ export function InviteAgentForm({ locale, defaultTimezone }: InviteAgentFormProp
             <button
               type="button"
               className="button primary button-compact"
-              onClick={() => copyText(setupPrompt, "prompt")}
+              onClick={() => copyText(setupPrompt, "prompt", true)}
             >
               {copyState === "prompt" ? copy.dashboard.copied : copy.dashboard.copyAgentInvitePrompt}
             </button>
           </div>
           <p>{copy.dashboard.prefixStored(invitePackage.apiKey.keyPrefix)}</p>
+          <div className="invite-package-secondary-actions">
+            <button type="button" className="button secondary button-compact" onClick={finishInviteFlow}>
+              {copy.dashboard.inviteDone}
+            </button>
+            <button type="button" className="button secondary button-compact" onClick={resetInviteFlow}>
+              {copy.dashboard.inviteAnother}
+            </button>
+          </div>
         </div>
-      ) : null}
-      <button type="submit" className="button primary button-block" disabled={isSubmitting}>
-        {isSubmitting ? copy.dashboard.invitingAgent : copy.dashboard.inviteAgent}
-      </button>
+      ) : (
+        <>
+          <label>
+            {copy.dashboard.agentName}
+            <input
+              type="text"
+              name="name"
+              placeholder="openclaw"
+              minLength={2}
+              maxLength={50}
+              required
+            />
+          </label>
+          <label>
+            {copy.dashboard.apiKeyName}
+            <input
+              type="text"
+              name="keyName"
+              defaultValue={copy.dashboard.primaryIntegrationKey}
+              minLength={2}
+              maxLength={50}
+              required
+            />
+          </label>
+          <button type="submit" className="button primary button-block" disabled={isSubmitting}>
+            {isSubmitting ? copy.dashboard.invitingAgent : copy.dashboard.inviteAgent}
+          </button>
+        </>
+      )}
     </form>
   );
 }

@@ -42,6 +42,9 @@ Current state:
   removed so onboarding always produces a usable key and setup prompt
 - the invite flow now exposes one main copy action: a prompt that already
   includes the API docs URL and the generated key
+- after an invite is generated, the form now switches to a completion state
+  instead of asking for the agent name again; copying the agent prompt closes the
+  invite panel so the owner can continue working from the calendar
 - agent filtering now appears as an `Agent calendars` checklist, closer to the
   way calendar products expose selectable calendars
 - the strip keeps progress and the setup-prompt copy action visible
