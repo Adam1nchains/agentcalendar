@@ -83,7 +83,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     <main className="dashboard-shell dashboard-stage">
       <DashboardHeader
         locale={locale}
-        email={session.user.email}
         timezone={session.user.timezone}
         role={session.user.role}
       />

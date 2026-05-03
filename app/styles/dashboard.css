@@ -28,21 +28,7 @@
   flex: 0 0 auto;
 }
 
-.dashboard-topbar .eyebrow {
-  margin: 0;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-}
-
-.dashboard-kicker-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 3px;
-}
-
-.dashboard-kicker-row span {
+.dashboard-demo-chip {
   display: inline-flex;
   align-items: center;
   min-height: 22px;
@@ -83,8 +69,9 @@
 .dashboard-title-row {
   display: flex;
   min-width: 0;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .dashboard-layout {
