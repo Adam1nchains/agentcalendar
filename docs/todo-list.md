@@ -42,7 +42,8 @@ Current state:
 - the HTTP API quick start exists
 - the machine-readable interface description exists
 - the live API hostname exposes a public quickstart endpoint
-- the dashboard can copy the quickstart URL and setup prompt
+- the dashboard can copy one setup prompt that includes the quickstart URL and
+  generated API key
 - the owner workspace now has an invite package flow that creates the agent,
   creates one API key, and generates a copyable handoff prompt in one action
 
@@ -121,7 +122,7 @@ Why this matters:
 
 ## P0: Control and Safety
 
-### 4. Add a super admin account model
+### 4. Maintain the super admin account model
 
 Current state:
 
@@ -149,7 +150,7 @@ Expected outcome:
 - keep mutation tools narrow: account status and password recovery are enough
   for the current small-team beta
 
-### 5. Add user login logs
+### 5. Maintain user login logs
 
 Current state:
 
@@ -166,7 +167,8 @@ Why this matters:
 Expected outcome:
 
 - validate the login history after beta deployment
-- later expose broader platform-wide login review through the super admin model
+- keep the owner-facing login history and super-admin platform review aligned
+  as the account model evolves
 
 ### 6. Improve registration and account security controls
 

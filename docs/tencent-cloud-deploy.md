@@ -145,7 +145,8 @@ Before public release, protect access in one of these ways:
 2. Reverse proxy basic auth
 3. Security group restriction to your own IP
 
-For the first external test, Cloudflare Access is the cleanest later option.
+For the first external test, Cloudflare Access is the current preferred option
+for the human-facing hostname.
 
 ## Recommended Cloudflare Split
 

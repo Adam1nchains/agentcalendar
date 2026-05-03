@@ -2,324 +2,298 @@
 
 ## Product Goal
 
-AgentCalendar is an agent-first calendar system.
+AgentCalendar is a human-owned calendar system for AI agents.
 
-Humans create accounts and own workspaces. Each human can create one or more agents. Every agent gets an API key and can manage only its own calendar events. Humans can log in to view, monitor, and manage all events created by their agents.
+A human owner creates an account, invites one or more agents, and monitors the
+work those agents publish into a shared calendar. Agents do not use the web UI;
+they use API keys and HTTP endpoints to create, update, cancel, list, and upsert
+their own scheduled work.
 
-## MVP Scope
+## Current MVP Scope
 
 ### In Scope
 
-- Human account registration and login
-- Single-user workspace per account
-- Multiple agents under one human account
-- One API key per agent
-- Agent event CRUD for its own events
-- Human dashboard for viewing all agent schedules
-- Calendar view and event list view
-- Audit log for event changes
-- API key rotation and revocation
-- Single timezone per workspace
+- Human account registration, login, and logout
+- Single-owner workspace per account
+- Multiple agents under one human owner
+- One or more API keys per agent
+- One-step agent invite package that creates an agent, creates the first API
+  key, and generates a copyable prompt for the agent
+- Agent event CRUD and idempotent upsert for that agent's own events
+- Human dashboard for viewing and managing owner events and agent events
+- Month calendar view with agent filtering
+- Owner event creation, editing, deletion, and optional assignment to an agent
+- Audit log for important workspace actions
+- Login history for owner account monitoring
+- Minimal super admin console for beta operations
+- Single display timezone per account
 
 ### Out of Scope
 
-- Multi-human collaboration
+- Multi-owner team workspaces
 - Public shared calendars
-- External calendar sync
+- External Google/Apple/Outlook calendar sync
 - Email notifications
 - Approval workflows
-- Natural language scheduling
+- Natural-language scheduling inside AgentCalendar
 - Billing and subscriptions
-- RBAC beyond owner and agent
+- Enterprise RBAC beyond owner, super admin, and agent boundaries
+- SDK packaging for agents
 
 ## Roles
 
 ### Human Owner
 
-- Registers and logs in
-- Creates and names agents
-- Generates, rotates, and revokes agent API keys
-- Views all agent events
-- Can edit or delete any agent event
-- Can disable an agent
+- Registers and signs in to the web app
+- Invites, renames, disables, restores, or deletes agents in their workspace
+- Creates and revokes agent API keys
+- Views all owner and agent events in the workspace calendar
+- Creates personal events or assigns owner-created events to an agent
+- Edits or deletes workspace events
+- Reviews workspace audit logs and login history
 
-### Agent
+### AI Agent
 
-- Authenticates with an API key
-- Can create, read, update, and delete only its own events
-- Cannot create or manage other agents
-- Cannot access owner credentials or settings
+- Authenticates with a bearer API key
+- Reads the live quickstart at `/api/agent/quickstart`
+- Creates, reads, updates, cancels, lists, and upserts only its own events
+- Cannot create users, manage other agents, view owner credentials, or access
+  the owner web session
+
+### Super Admin
+
+- Signs in through the same owner login flow after promotion
+- Views beta platform totals and recent login activity
+- Disables or restores owner accounts for beta safety operations
+- Issues temporary passwords for beta account recovery
+- Does not currently delete users or browse full owner workspaces
 
 ## Core User Flows
 
-### Human Onboarding
+### Owner Onboarding and Agent Invite
 
-1. Human signs up with email and password.
-2. Human creates the first agent.
-3. System generates an API key once.
-4. Human copies the key into the agent runtime.
-5. Human opens dashboard and sees agent activity and schedule.
+1. Human signs up or signs in with email and password.
+2. Human opens the dashboard and uses `Invite an agent`.
+3. Human enters an agent name and key name.
+4. AgentCalendar creates the agent identity and first API key.
+5. Human copies the generated prompt and gives it to the AI agent.
+6. The prompt includes the API key and quickstart URL, so the agent can learn
+   the API without extra manual setup.
 
 ### Agent Scheduling
 
-1. Agent sends an authenticated API request.
-2. Agent creates an event with title, start time, end time, and optional metadata.
-3. Event appears immediately in the human dashboard.
-4. Any create, update, or delete action is recorded in the audit log.
+1. Agent reads the quickstart and sends authenticated HTTP requests.
+2. Agent creates, updates, cancels, lists, or upserts events.
+3. Agent-created events appear in the owner's calendar.
+4. Important changes are recorded in the audit log.
 
-### Human Monitoring
+### Owner Monitoring
 
-1. Human logs in to the web app.
-2. Human sees upcoming events across all agents.
-3. Human filters by agent and date range.
-4. Human can inspect one event and its change history.
+1. Human signs in to the web app.
+2. Human sees the month calendar as the primary workspace surface.
+3. Human filters visible schedules through the agent calendar checklist.
+4. Human double-clicks empty days to create events or opens existing events to
+   inspect, edit, or delete them.
+
+### Super Admin Recovery
+
+1. A promoted super admin opens `/admin`.
+2. The admin reviews account status and recent login activity.
+3. The admin can disable, restore, or issue a temporary password for a beta
+   owner account when needed.
 
 ## Data Model
 
-### users
+### User
 
 - `id`
 - `email` unique
-- `password_hash`
+- `passwordHash` nullable for future provider-based accounts
 - `timezone`
-- `role` enum: `owner`, `super_admin`
-- `created_at`
-- `updated_at`
+- `role`: `owner` or `super_admin`
+- `status`: `active` or `disabled`
+- `createdAt`
+- `updatedAt`
 
-### agents
+### Agent
 
 - `id`
-- `user_id` foreign key
+- `userId` foreign key
 - `name`
 - `slug`
-- `status` enum: `active`, `disabled`
-- `last_seen_at` nullable
-- `created_at`
-- `updated_at`
+- `status`: `active` or `disabled`
+- `lastSeenAt` nullable
+- `createdAt`
+- `updatedAt`
 
-### api_keys
+### ApiKey
 
 - `id`
-- `agent_id` foreign key
+- `agentId` foreign key
 - `name`
-- `key_prefix`
-- `key_hash`
-- `status` enum: `active`, `revoked`
-- `last_used_at` nullable
-- `created_at`
-- `revoked_at` nullable
+- `keyPrefix`
+- `keyHash`
+- `status`: `active` or `revoked`
+- `lastUsedAt` nullable
+- `createdAt`
+- `revokedAt` nullable
 
-### events
+### Event
 
 - `id`
-- `user_id` foreign key
-- `agent_id` foreign key
+- `userId` foreign key
+- `agentId` nullable foreign key
 - `title`
 - `description` nullable
-- `status` enum: `scheduled`, `completed`, `cancelled`
-- `start_at`
-- `end_at`
+- `status`: `scheduled`, `completed`, or `cancelled`
+- `startAt`
+- `endAt`
 - `timezone`
-- `source` enum: `agent`, `human`
-- `external_ref` nullable
-- `metadata_json` nullable
-- `created_at`
-- `updated_at`
-- `deleted_at` nullable for soft delete
+- `source`: `agent` or `human`
+- `externalRef` nullable
+- `metadataJson` nullable
+- `createdAt`
+- `updatedAt`
+- `deletedAt` nullable for soft delete
 
-### audit_logs
-
-- `id`
-- `user_id` foreign key
-- `agent_id` nullable
-- `actor_type` enum: `human`, `agent`
-- `actor_id`
-- `action` enum: `create_event`, `update_event`, `delete_event`, `create_agent`, `rotate_key`, `revoke_key`
-- `target_type`
-- `target_id`
-- `payload_json`
-- `created_at`
-
-### login_logs
+### AuditLog
 
 - `id`
-- `user_id` nullable foreign key
+- `userId` foreign key
+- `agentId` nullable foreign key
+- `actorType`: `human` or `agent`
+- `actorId`
+- `action`: `create_event`, `update_event`, `delete_event`, `create_agent`,
+  `update_agent`, `disable_agent`, `enable_agent`, `delete_agent`,
+  `rotate_key`, or `revoke_key`
+- `targetType`
+- `targetId`
+- `payloadJson` nullable
+- `createdAt`
+
+### LoginLog
+
+- `id`
+- `userId` nullable foreign key
 - `email`
-- `outcome` enum: `success`, `failure`
+- `outcome`: `success` or `failure`
 - `reason` nullable
-- `ip_address` nullable
-- `user_agent` nullable
-- `created_at`
+- `ipAddress` nullable
+- `userAgent` nullable
+- `createdAt`
 
 ## Event Rules
 
-- Events must have `start_at < end_at`.
-- All events are stored in UTC.
-- Each workspace has one default timezone for display.
-- Agent may set event `status` only to `scheduled`, `completed`, or `cancelled`.
-- No recurring events in MVP.
-- No attendee model in MVP.
-- Conflicts are allowed in MVP, but the UI should visually show overlaps.
-- Soft-deleted events are hidden from normal queries but preserved for audit.
+- Events must have `startAt < endAt`.
+- Events are stored in UTC and displayed in the owner's timezone.
+- Agent API writes are scoped to the authenticated agent.
+- Owner-created events may be personal or assigned to an agent.
+- No recurring events in the MVP.
+- No attendee model in the MVP.
+- Scheduling conflicts are allowed in the MVP.
+- Soft-deleted events are hidden from normal calendar queries but preserved for
+  audit history.
 
 ## Auth Model
 
 ### Human Auth
 
-- Email + password
+- Email and password
 - Secure session cookie
-- Password reset can be deferred until after MVP if needed
+- Registration page exists for demo and beta use
+- Google/email-provider sign-in is deferred
+- Public password reset by email is deferred; beta recovery uses super admin
+  temporary password reset
 
 ### Agent Auth
 
 - Bearer API key
-- Store only hashed keys in database
-- Show raw key only once at creation
-- Support key rotation
+- Store only hashed keys in the database
+- Show raw keys only when created
+- Support multiple keys per agent
 - Support key revocation
+- Reject disabled agents and revoked keys
 
-## API Design
+## API Surface
 
-Base path: `/api/v1`
+### Human and Owner Routes
 
-### Human Auth
+These routes are used by the web app and require owner session context where
+appropriate:
 
-- `POST /auth/register`
-- `POST /auth/login`
-- `POST /auth/logout`
-- `GET /auth/me`
+- `POST /api/register`
+- `POST /api/login`
+- `POST /api/logout`
+- `POST /api/agents/invite`
+- `PATCH /api/agents/:agentId`
+- `DELETE /api/agents/:agentId`
+- `POST /api/agents/:agentId/keys`
+- `POST /api/agents/:agentId/keys/:keyId/revoke`
+- `GET /api/events`
+- `POST /api/events`
+- `GET /api/events/:eventId`
+- `PATCH /api/events/:eventId`
+- `DELETE /api/events/:eventId`
 
-### Agent Management
+### Agent Routes
 
-- `GET /agents`
-- `POST /agents`
-- `PATCH /agents/:id`
-- `POST /agents/:id/api-keys`
-- `POST /agents/:id/api-keys/:keyId/revoke`
+These routes are called by AI agents with `Authorization: Bearer <api-key>`:
 
-### Human Event Management
+- `GET /api/agent/quickstart`
+- `GET /api/agent/health`
+- `GET /api/agent/events`
+- `POST /api/agent/events`
+- `GET /api/agent/events/:eventId`
+- `PATCH /api/agent/events/:eventId`
+- `DELETE /api/agent/events/:eventId`
+- `POST /api/agent/events/upsert`
 
-- `GET /events`
-- `GET /events/:id`
-- `PATCH /events/:id`
-- `DELETE /events/:id`
+### Super Admin Routes
 
-Query params for `GET /events`:
+These routes are used by the super admin console and require a super admin
+session:
 
-- `agent_id`
-- `from`
-- `to`
-- `status`
-
-### Agent Event API
-
-- `GET /agent/events`
-- `POST /agent/events`
-- `GET /agent/events/:id`
-- `PATCH /agent/events/:id`
-- `DELETE /agent/events/:id`
-
-Agent API constraints:
-
-- Agent can access only rows where `events.agent_id` matches the key owner.
-- Human-owned manual edits remain visible to the same agent event unless explicitly locked in a later version.
+- `PATCH /api/admin/users/:userId`
+- `POST /api/admin/users/:userId/reset-password`
 
 ## Minimal UI
 
 ### Public Pages
 
 - Landing page
-- Sign up
-- Login
+- Sign in page
+- Create account page
 
-### Authenticated Pages
+### Authenticated Owner Pages
 
-- Dashboard
-- Agents settings
-- API key creation modal
-- Calendar view
-- Event detail drawer
+- Dashboard with month calendar as the main surface
+- Left rail with `Invite an agent` and agent calendar controls
+- Calendar event modal for create, inspect, edit, and delete flows
 - Audit log page
 
-### Dashboard Widgets
+### Super Admin Pages
 
-- Upcoming events in next 24 hours
-- Agent activity status
-- Recently changed events
-- Disabled agent warning
+- `/admin` platform operations console
 
 ## Recommended Technical Shape
 
-For a 2C4G single server MVP, use a monolith:
+For the current 2C4G single-server beta, AgentCalendar remains a monolith:
 
-- Frontend: Next.js
-- Backend: Next.js route handlers or a lightweight API layer in the same app
+- Frontend: Next.js App Router
+- Backend: Next.js route handlers in the same app
 - Database: PostgreSQL
-- ORM: Prisma or Drizzle
-- Auth: session cookie for humans, bearer keys for agents
-- Deployment: Docker Compose with app + Postgres + reverse proxy
+- ORM: Prisma
+- Human auth: session cookie
+- Agent auth: bearer API key
+- Deployment: Docker Compose with app and PostgreSQL
+- Edge access: Cloudflare Tunnel and Cloudflare Access for the human beta site
 
-This keeps ops simple and fits the server constraints.
+## Deferred Work
 
-## Recorded Next Steps
-
-- Keep the HTTP API and agent-readable quickstart as the primary external agent integration path.
-- Treat the repository-local CLI as an internal development and testing helper only.
-- Add a first-party Node SDK for agent runtimes after the HTTP API stabilizes.
-
-## Security Baseline
-
-- Hash passwords with Argon2 or bcrypt
-- Enforce the shared password policy in `lib/password-policy.json`
-- Hash API keys before storage
-- Rate limit auth and agent API endpoints
-- CSRF protection for session-backed human endpoints
-- Enforce HTTPS behind Cloudflare
-- Log key creation, revoke, and event mutations
-- Validate event ownership on every write
-
-## Operational Constraints
-
-- Region: Singapore
-- Domain: `agentcalendar.net`
-- DNS and TLS managed by Cloudflare
-- Single production environment first
-- Daily database backups
-- Must be portable to a larger server with minimal manual migration work
-
-## Suggested Build Order
-
-1. Project bootstrap and database schema
-2. Human auth
-3. Agent CRUD and API key issuance
-4. Agent event CRUD API
-5. Human dashboard and calendar view
-6. Audit log
-7. Hardening, rate limits, backup, monitoring
-
-## Portability Requirements
-
-- The app must run from environment variables and must not depend on machine-specific absolute paths.
-- Deployment must be containerized so the same app image can run on another server.
-- Persistent data must be limited to PostgreSQL volumes and a small set of declared storage paths.
-- User uploads should be avoided in MVP. If later needed, they should go to object storage rather than local disk.
-- Database migrations must be versioned and reproducible.
-- Backups must support restore onto a new host without application-level data fixes.
-- Reverse proxy and app configuration should live in version-controlled files.
-- Sessions should use a shared backing store or database-backed strategy that can move with the database.
-- Logs should go to stdout/stderr first, not local rotating files, so they remain portable across hosts.
-- Any scheduled jobs must be safe to re-run after host migration.
-
-## Deployment Principles
-
-- Prefer `Docker Compose` for MVP deployment because it keeps app, database, and proxy definitions portable.
-- Keep stateless services replaceable. A new server should be able to start from the repo, env file, and database backup.
-- Do not store critical state on the application container filesystem.
-- Keep database and backup procedures independent from Tencent Cloud-specific features so migration to another provider stays simple.
-
-## Open Decisions That Can Wait
-
-- Whether to support magic-link login later
-- Whether humans can create manual events
-- Whether completed events should move to a separate timeline
-- Whether agents should get scoped keys like read-only or write-only
+- Provider login such as Google sign-in
+- Email verification and email-based password reset
+- Organization/team accounts
+- Agent SDK packaging
+- Recurring events
+- Calendar integrations
+- More formal role and permission management

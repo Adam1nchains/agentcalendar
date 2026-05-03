@@ -204,8 +204,10 @@ Current audit actions include:
 - `update_event`
 - `delete_event`
 - `create_agent`
+- `update_agent`
 - `disable_agent`
 - `enable_agent`
+- `delete_agent`
 - `rotate_key`
 - `revoke_key`
 
@@ -228,8 +230,7 @@ Fields:
 Current visibility:
 
 - signed-in owners can see recent login records for their own user ID or email
-- platform-wide login review is intentionally deferred until the super admin
-  model exists
+- super admins can review recent platform-wide login records from `/admin`
 
 ## Ownership Model
 

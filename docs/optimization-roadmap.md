@@ -106,7 +106,8 @@ Current state:
 - the HTTP API quick start exists in `docs/agent-api-quickstart.md`
 - the machine-readable interface exists in `docs/agent-interface.json`
 - the live API hostname exposes `GET /api/agent/quickstart`
-- the dashboard has copy actions for the docs URL and setup prompt
+- the dashboard invite flow creates an agent, creates the first API key, and
+  copies one complete setup prompt that already includes the docs URL
 
 Why this matters:
 
@@ -116,8 +117,8 @@ Why this matters:
 
 Recommended outcome:
 
-- continue refining the handoff so the generated API key, docs, and setup
-  prompt feel like one obvious flow
+- continue refining the handoff so the generated API key, docs URL, and setup
+  instructions feel like one obvious flow
 - the owner workspace now includes an invite package flow that creates the
   agent identity, creates its first API key, and produces a copyable handoff
   prompt in one action
@@ -126,8 +127,8 @@ Recommended outcome:
 
 Acceptance check:
 
-- a user can create an agent, create an API key, copy one setup prompt, and hand
-  it to an external agent without extra explanation
+- a user can generate one invite package, copy one setup prompt, and hand it to
+  an external agent without extra explanation
 - the preferred path is now one invite action rather than separate create-agent
   and create-key steps
 
