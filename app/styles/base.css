@@ -235,7 +235,6 @@ main {
 .agent-meta,
 .key-row p,
 .empty-state,
-.calendar-caption,
 .calendar-empty {
   margin: 0;
   color: var(--muted);

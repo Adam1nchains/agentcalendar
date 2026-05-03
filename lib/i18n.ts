@@ -212,10 +212,6 @@ const dictionaries = {
       advancedEventOptions: "Advanced options",
       advancedEventHelp:
         "Timezone, status, and external reference are useful for agents and integrations.",
-      calendarCaptionOne: (name: string) =>
-        `Each tile shows the schedule committed by ${name}.`,
-      calendarCaptionAll:
-        "Each tile shows the owner-facing schedule that agents have committed to this month.",
       recentlyChanged: "Recently changed",
       recentMovement: "Recent movement",
       latest: (count: number) => `${count} latest`,
@@ -565,8 +561,6 @@ const dictionaries = {
       noDayEvents: "这一天还没有日程。",
       advancedEventOptions: "高级选项",
       advancedEventHelp: "时区、状态和 external reference 主要用于 agent 与集成场景。",
-      calendarCaptionOne: (name: string) => `每个格子展示 ${name} 已提交的计划。`,
-      calendarCaptionAll: "每个格子展示本月所有 agent 已提交、主人可见的日程。",
       recentlyChanged: "最近变动",
       recentMovement: "近期动作",
       latest: (count: number) => `${count} 条最新`,

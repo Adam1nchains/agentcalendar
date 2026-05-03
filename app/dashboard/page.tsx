@@ -138,15 +138,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             defaultTimezone={session.user.timezone}
             selectedAgentId={selectedAgentIds[0] ?? ""}
             locale={locale}
-            caption={
-              selectedAgents.length === 1
-                ? copy.dashboard.calendarCaptionOne(selectedAgents[0].name)
-                : selectedAgents.length > 1
-                  ? (locale === "zh"
-                      ? "每个格子展示当前选中 agent 已提交的组合日程。"
-                      : "Each tile shows the combined schedule committed by the selected agents.")
-                : copy.dashboard.calendarCaptionAll
-            }
             monthLabel={monthLabel}
             todayKey={formatDayKey(now)}
             previousMonthHref={makeDashboardHref({

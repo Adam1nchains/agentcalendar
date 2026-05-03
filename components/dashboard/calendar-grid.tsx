@@ -31,7 +31,6 @@ type CalendarGridProps<TEvent extends CalendarGridEvent> = {
   days: CalendarGridDay[];
   weekDays: string[];
   events: TEvent[];
-  caption: string;
   monthLabel: string;
   todayKey: string;
   previousMonthHref: Route;
@@ -54,7 +53,6 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
   days,
   weekDays,
   events,
-  caption,
   monthLabel,
   todayKey,
   previousMonthHref,
@@ -83,34 +81,28 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
   return (
     <article className="panel calendar-panel">
       <div className="calendar-header">
-        <div className="calendar-heading">
-          <p className="eyebrow subtle">{copy.dashboard.visualSchedule}</p>
-          <div className="calendar-title-row">
-            <Link
-              href={previousMonthHref}
-              className="calendar-nav"
-              aria-label={copy.dashboard.monthNavPrevious}
-              scroll={false}
-            >
-              {"<"}
-            </Link>
-            <h2>{monthLabel}</h2>
-            <Link
-              href={nextMonthHref}
-              className="calendar-nav"
-              aria-label={copy.dashboard.monthNavNext}
-              scroll={false}
-            >
-              {">"}
-            </Link>
-          </div>
-        </div>
-        <div className="calendar-header-side">
-          <Link href={currentMonthHref} className="button secondary button-compact" scroll={false}>
-            {copy.common.today}
+        <div className="calendar-title-row">
+          <Link
+            href={previousMonthHref}
+            className="calendar-nav"
+            aria-label={copy.dashboard.monthNavPrevious}
+            scroll={false}
+          >
+            {"<"}
           </Link>
-          <p className="calendar-caption">{caption}</p>
+          <h2>{monthLabel}</h2>
+          <Link
+            href={nextMonthHref}
+            className="calendar-nav"
+            aria-label={copy.dashboard.monthNavNext}
+            scroll={false}
+          >
+            {">"}
+          </Link>
         </div>
+        <Link href={currentMonthHref} className="button secondary calendar-today-button" scroll={false}>
+          {copy.common.today}
+        </Link>
       </div>
       <p className="calendar-hint">{copy.dashboard.calendarHint}</p>
       <div className="calendar-board">
