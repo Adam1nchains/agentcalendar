@@ -59,6 +59,8 @@ Current state:
 - prioritized TODO list exists
 - `.dockerignore` documents deployable build boundaries and filters known stale
   remote files left by overwrite-only SCP uploads
+- the agent creation surface has been simplified to the one-step invite flow;
+  the old create-agent-only UI and route have been removed
 
 Why this matters:
 
@@ -66,6 +68,8 @@ Why this matters:
 - otherwise they will push logic into the nearest large file
 - deployment should not depend on historical files that are no longer tracked
   by Git
+- agent onboarding should not have a hidden partial path that creates an agent
+  without a usable key or setup prompt
 
 Recommended outcome:
 

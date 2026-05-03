@@ -263,8 +263,9 @@ This keeps ops simple and fits the server constraints.
 
 ## Recorded Next Steps
 
-- Add a first-party Node SDK for agent runtimes after the CLI surface is stabilized.
-- Keep the CLI and machine-readable interface reference as the primary agent integration path for MVP.
+- Keep the HTTP API and agent-readable quickstart as the primary external agent integration path.
+- Treat the repository-local CLI as an internal development and testing helper only.
+- Add a first-party Node SDK for agent runtimes after the HTTP API stabilizes.
 
 ## Security Baseline
 

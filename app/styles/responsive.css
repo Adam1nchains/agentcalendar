@@ -111,21 +111,11 @@
     width: min(100%, calc(100% - 20px));
   }
 
-  .language-switcher {
-    top: 12px;
-    right: 12px;
-  }
-
   .dashboard-quickbar {
     top: 56px;
     right: 12px;
     left: 12px;
     justify-content: flex-end;
-  }
-
-  .language-chip {
-    min-height: 32px;
-    padding: 0 8px;
   }
 
   .shell,

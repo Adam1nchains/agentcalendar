@@ -53,24 +53,6 @@
         "status": "scheduled|completed|cancelled",
         "metadata": "object|null"
       }
-    },
-    "cli": {
-      "binary": "agentcalendar",
-      "env": {
-        "AGENTCALENDAR_BASE_URL": "http://localhost:3000",
-        "AGENTCALENDAR_API_KEY": "required"
-      },
-      "commands": [
-        "agentcalendar help --json",
-        "agentcalendar events list [--from ISO] [--to ISO] [--external-ref REF] [--json]",
-        "agentcalendar events get <event-id> [--json]",
-        "agentcalendar events create --title TEXT --start ISO --end ISO [options]",
-        "agentcalendar events update <event-id> [options]",
-        "agentcalendar events delete <event-id> [--json]",
-        "agentcalendar events complete <event-id> [--json]",
-        "agentcalendar events cancel <event-id> [--json]",
-        "agentcalendar events upsert --external-ref REF --title TEXT --start ISO --end ISO [options]"
-      ]
     }
   }
 }

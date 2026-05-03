@@ -38,6 +38,8 @@ Current state:
   the agent identity and its first API key
 - `Invite an agent` is now promoted as the first left-rail action, similar to a
   calendar app's primary create button
+- the old standalone create-agent form and `POST /api/agents` endpoint were
+  removed so onboarding always produces a usable key and setup prompt
 - the invite flow now exposes one main copy action: a prompt that already
   includes the API docs URL and the generated key
 - agent filtering now appears as an `Agent calendars` checklist, closer to the
