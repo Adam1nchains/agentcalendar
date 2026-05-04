@@ -86,23 +86,25 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
     <article className="panel calendar-panel">
       <div className="calendar-header">
         <div className="calendar-title-row">
-          <Link
-            href={previousMonthHref}
-            className="calendar-nav"
-            aria-label={copy.dashboard.monthNavPrevious}
-            scroll={false}
-          >
-            {"<"}
-          </Link>
+          <div className="calendar-nav-group">
+            <Link
+              href={previousMonthHref}
+              className="calendar-nav"
+              aria-label={copy.dashboard.monthNavPrevious}
+              scroll={false}
+            >
+              {"<"}
+            </Link>
+            <Link
+              href={nextMonthHref}
+              className="calendar-nav"
+              aria-label={copy.dashboard.monthNavNext}
+              scroll={false}
+            >
+              {">"}
+            </Link>
+          </div>
           <h2>{monthLabel}</h2>
-          <Link
-            href={nextMonthHref}
-            className="calendar-nav"
-            aria-label={copy.dashboard.monthNavNext}
-            scroll={false}
-          >
-            {">"}
-          </Link>
         </div>
         <Link href={currentMonthHref} className="button secondary calendar-today-button" scroll={false}>
           {copy.common.today}
