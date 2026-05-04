@@ -45,6 +45,9 @@ Current governance baseline:
   model, explicit permission boundaries, and minimal validation loops
 - `docs/architecture.md` is the main map for where code belongs and which docs
   should move with product or platform behavior changes
+- `docs/mvp-spec.md`, `docs/system-model.md`, and `docs/demo-script.md` have
+  been realigned with the current invite-first flow, `dormant`/`active` agent
+  states, configurable registration, and hidden-agent calendar visibility model
 
 ## P0: Agent Enablement
 
@@ -88,7 +91,7 @@ Current state:
 - after an invite is generated, the form now switches to a completion state
   instead of asking for the agent name again; copying the agent prompt only
   confirms the copy action, and the panel closes when the owner clicks `Done`
-- agent filtering now appears as an `Agent calendars` checklist, closer to the
+- agent filtering now appears as an `Agents` checklist, closer to the
   way calendar products expose selectable calendars
 - the previous `First agent setup` strip has been removed from the left rail
   because it duplicated the now-primary invite flow
@@ -102,7 +105,7 @@ Current state:
 - the generated agent prompt and live quickstart now explicitly tell agents to
   sync future commitments into AgentCalendar even when the owner does not repeat
   the instruction
-- the `Agent calendars` list now shows only useful counts under each agent name
+- the `Agents` list now shows only useful counts under each agent name
   and treats an agent click from `All agents` mode as a focus action for that
   one agent
 
@@ -121,7 +124,7 @@ Expected outcome:
 
 Current state:
 
-- `Agent calendars` is now the single left-rail agent list for both calendar
+- `Agents` is now the single left-rail agent list for both calendar
   filtering and existing-agent management
 - duplicate quickstart/key creation actions and the separate `Access control`
   panel have been removed from the rail
@@ -262,7 +265,7 @@ Current state:
 - key rows are flatter and easier to scan
 - second rail polish pass completed: agent cards now separate identity, status,
   metrics, API key permissions, and key creation into clearer sections
-- the separate `Access control` list has been merged into `Agent calendars` so
+- the separate `Access control` list has been merged into `Agents` so
   the owner sees one agent list for filtering, renaming, deleting, and advanced
   access controls
 - `agent-management-card.tsx` owns each individual agent row, while

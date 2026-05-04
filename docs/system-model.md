@@ -10,8 +10,8 @@ AgentCalendar is a human-owned scheduling system for AI agents.
 The core pattern is:
 
 - a human owns the account
-- the human creates one or more agents
-- each agent gets one or more API keys
+- the human invites one or more agents
+- each invited agent receives one primary API key during the invite flow
 - agents publish and maintain calendar events through the agent API
 - the human monitors, edits, and controls those events from the web app
 
@@ -25,15 +25,16 @@ may be promoted to `super_admin` for platform operations.
 Main responsibilities:
 
 - sign in to the web app
-- create and manage agents
-- issue and revoke API keys
+- invite, rename, and delete agents
+- receive the generated primary API key during agent invite
 - view calendar events
 - create personal or assigned events
-- review audit logs
+- review audit logs and login history
 
 Important fields:
 
 - `email`
+- `name`
 - `passwordHash`
 - `timezone`
 - `role`: `owner` or `super_admin`
@@ -90,6 +91,7 @@ Lifecycle rules:
 - the first successful API-authenticated request changes it to `active`
 - deleting an agent is the owner-facing way to retire it; deletion removes its
   API keys and calendar events
+- there is no separate owner-facing disable state in the current UI
 
 ### API Key
 
@@ -119,6 +121,9 @@ Important behavior:
 - only the hash is stored
 - the raw key is shown once when created
 - revoked keys must stop working immediately
+- the primary owner UI creates the first key through `Invite an agent`
+- lower-level owner API routes still support creating and revoking keys, but
+  the dashboard avoids presenting a broad key console to keep the MVP simple
 
 Current key states:
 
@@ -168,8 +173,14 @@ Current event states:
 Important behavior:
 
 - agent events are scoped to the authenticated agent
-- owner events may be personal or assigned to an agent
-- cancelled or deleted events are kept visible through audit history
+- owner events may be personal (`agentId = null`) or assigned to an agent
+- owner-created personal events always stay visible in the dashboard
+- agent-created and agent-assigned events are visible by default; the left-rail
+  agent checklist stores hidden agent IDs and hides only events belonging to
+  unchecked agents
+- cancelled events remain available as event records unless deleted
+- deleted events are hidden from the calendar and preserved for traceability
+  through audit history
 
 ### Audit Log
 
@@ -207,9 +218,15 @@ Current audit actions include:
 - `delete_event`
 - `create_agent`
 - `update_agent`
+- `disable_agent`
+- `enable_agent`
 - `delete_agent`
 - `rotate_key`
 - `revoke_key`
+
+`disable_agent` and `enable_agent` remain in the database enum for compatibility
+with earlier beta iterations. The current owner UI uses `dormant`, `active`, and
+delete instead of exposing a separate disable/enable control.
 
 ## Login Logs
 
@@ -250,8 +267,8 @@ This is not yet a multi-human shared workspace system.
 The human owner can:
 
 - sign in to the web app
-- create, enable, and disable agents
-- create and revoke API keys
+- invite, rename, and delete agents
+- receive a generated API key during agent invite
 - view all events in the account
 - create, update, cancel, and delete owner-side events
 - review audit logs
@@ -303,22 +320,17 @@ This path is intentionally narrow:
 
 ## Typical Flows
 
-### Flow 1: Human creates an agent
+### Flow 1: Human invites an agent
 
 1. owner signs in
-2. owner creates an agent
-3. system stores the agent under that owner
-4. audit log records `create_agent`
+2. owner opens `Invite an agent`
+3. owner enters the agent name
+4. system stores the agent under that owner
+5. system creates a primary API key and stores only its hash
+6. system returns the raw key once inside a copyable agent prompt
+7. audit log records `create_agent`
 
-### Flow 2: Human issues an API key
-
-1. owner selects an agent
-2. owner creates an API key
-3. system returns the raw key once
-4. system stores only the key hash
-5. audit log records key creation/rotation
-
-### Flow 3: Agent creates an event
+### Flow 2: Agent creates an event
 
 1. agent sends Bearer key to `/api/agent/events`
 2. system resolves the API key to the owning agent
@@ -326,7 +338,7 @@ This path is intentionally narrow:
 4. audit log records `create_event`
 5. owner sees the event in the dashboard
 
-### Flow 4: Owner intervenes
+### Flow 3: Owner intervenes
 
 1. owner opens the dashboard or event detail view
 2. owner updates, cancels, or deletes the event
@@ -340,8 +352,9 @@ The current beta deliberately keeps the system narrow:
 - no team workspace model yet
 - no external calendar sync yet
 - no approval workflow yet
-- no public registration by default
+- public registration can be disabled with `ALLOW_PUBLIC_REGISTRATION=false`
 - no SDK as the primary agent integration layer yet
+- no separate owner-facing agent disable state; delete is the retirement path
 - owner passwords must satisfy the shared policy in `lib/password-policy.json`
 
 This narrow scope is intentional. It keeps the permission model understandable

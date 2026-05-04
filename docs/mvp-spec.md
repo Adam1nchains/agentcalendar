@@ -16,7 +16,7 @@ their own scheduled work.
 - Human account registration, login, and logout
 - Single-owner workspace per account
 - Multiple agents under one human owner
-- One or more API keys per agent
+- One generated primary API key per invited agent in the normal owner flow
 - One-step agent invite package that creates an agent, creates the first API
   key, and generates a copyable prompt for the agent
 - Agent event CRUD and idempotent upsert for that agent's own events
@@ -45,8 +45,10 @@ their own scheduled work.
 ### Human Owner
 
 - Registers and signs in to the web app
-- Invites, renames, disables, restores, or deletes agents in their workspace
-- Creates and revokes agent API keys
+- Invites, renames, and deletes agents in their workspace
+- Receives a one-time raw API key as part of the agent invite package
+- Can use owner API routes for key creation/revocation, but the ordinary UI
+  keeps key management behind the simpler invite-and-delete model
 - Views all owner and agent events in the workspace calendar
 - Creates personal events or assigns owner-created events to an agent
 - Edits or deletes workspace events
@@ -74,8 +76,8 @@ their own scheduled work.
 
 1. Human signs up or signs in with email and password.
 2. Human opens the dashboard and uses `Invite an agent`.
-3. Human enters an agent name and key name.
-4. AgentCalendar creates the agent identity and first API key.
+3. Human enters an agent name.
+4. AgentCalendar creates the agent identity and a default primary API key.
 5. Human copies the generated prompt and gives it to the AI agent.
 6. The prompt includes the API key and quickstart URL, so the agent can learn
    the API without extra manual setup.
@@ -107,6 +109,7 @@ their own scheduled work.
 ### User
 
 - `id`
+- `name` nullable, defaulting to `User`
 - `email` unique
 - `passwordHash` nullable for future provider-based accounts
 - `timezone`
@@ -164,7 +167,8 @@ their own scheduled work.
 - `actorType`: `human` or `agent`
 - `actorId`
 - `action`: `create_event`, `update_event`, `delete_event`, `create_agent`,
-  `update_agent`, `delete_agent`, `rotate_key`, or `revoke_key`
+  `update_agent`, `disable_agent`, `enable_agent`, `delete_agent`,
+  `rotate_key`, or `revoke_key`
 - `targetType`
 - `targetId`
 - `payloadJson` nullable
@@ -187,6 +191,10 @@ their own scheduled work.
 - Events are stored in UTC and displayed in the owner's timezone.
 - Agent API writes are scoped to the authenticated agent.
 - Owner-created events may be personal or assigned to an agent.
+- Owner-created personal events always stay visible in the dashboard.
+- Agent event visibility is controlled by the left-rail agent checklist:
+  agents are visible by default, and unchecking an agent hides only that
+  agent's events.
 - No recurring events in the MVP.
 - No attendee model in the MVP.
 - Scheduling conflicts are allowed in the MVP.
@@ -200,6 +208,7 @@ their own scheduled work.
 - Email and password
 - Secure session cookie
 - Registration page exists for demo and beta use
+- Public registration is controlled by `ALLOW_PUBLIC_REGISTRATION`
 - Google/email-provider sign-in is deferred
 - Public password reset by email is deferred; beta recovery uses super admin
   temporary password reset
@@ -209,8 +218,9 @@ their own scheduled work.
 - Bearer API key
 - Store only hashed keys in the database
 - Show raw keys only when created
-- Support multiple keys per agent
-- Support key revocation
+- Support key revocation at the API/model level
+- The ordinary owner UI emphasizes one generated primary key per invite package
+  instead of exposing a broad key-management console
 - New agents start as `dormant`; the first successful API call moves them to
   `active`
 - Reject missing, invalid, or revoked keys
@@ -232,9 +242,11 @@ appropriate:
 - `POST /api/agents/:agentId/keys/:keyId/revoke`
 - `GET /api/events`
 - `POST /api/events`
-- `GET /api/events/:eventId`
 - `PATCH /api/events/:eventId`
 - `DELETE /api/events/:eventId`
+- `PATCH /api/settings/profile`
+- `PATCH /api/settings/timezone`
+- `PATCH /api/settings/password`
 
 ### Agent Routes
 
@@ -268,9 +280,11 @@ session:
 ### Authenticated Owner Pages
 
 - Dashboard with month calendar as the main surface
-- Left rail with `Invite an agent` and agent calendar controls
+- Left rail with `Invite an agent`, owner month summary, agent visibility and
+  management controls, and upcoming events
 - Calendar event modal for create, inspect, edit, and delete flows
-- Audit log page
+- Settings page for display name, timezone, password, and API reference
+- Audit log page for owner activity and login history
 
 ### Super Admin Pages
 

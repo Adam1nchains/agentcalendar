@@ -145,7 +145,7 @@ Current state:
 - the post-submit state now hides the input fields, shows that the invite
   package is ready, keeps the panel open after copying the prompt, and closes
   only when the owner clicks `Done`
-- agent filtering is presented as an `Agent calendars` checklist so owners can
+- agent filtering is presented as an `Agents` checklist so owners can
   quickly decide which agent schedules are visible
 - the previous `First agent setup` strip has been removed from the left rail
   because it duplicated the now-primary invite flow
@@ -161,10 +161,10 @@ Recommended outcome:
 
 - test the checklist with real first-time owners
 - keep reducing manual explanation around agent handoff
-- keep the merged `Agent calendars` panel focused on the user's mental model:
+- keep the merged `Agents` panel focused on the user's mental model:
   checkbox controls calendar visibility, names are editable by double-click,
-  mistaken agents can be deleted from the primary row, and disable/revoke
-  controls stay in collapsed advanced access
+  mistaken agents can be deleted from the primary row, and lower-frequency
+  metadata stays inside collapsed details
 
 ## Phase 2.5: Testing Baseline
 

@@ -75,13 +75,12 @@ What to say:
 
 1. Open `Invite an agent` in the left rail.
 2. Enter an agent name, for example `openclaw-demo`.
-3. Keep the default API key name or enter a readable key name.
-4. Click `Generate agent invite`.
-5. Show that the raw API key is visible once for transparency.
-6. Click `Copy prompt for agent`.
-7. Explain that the prompt already includes the API base URL, docs URL, and API
+3. Click `Generate agent invite`.
+4. Show that the raw API key is visible once for transparency.
+5. Click `Copy prompt for agent`.
+6. Explain that the prompt already includes the API base URL, docs URL, and API
    key.
-8. Click `Done` only after the prompt has been copied.
+7. Click `Done` only after the prompt has been copied.
 
 What to say:
 
@@ -118,12 +117,12 @@ What to say:
 > This proves the agent-facing API and the human-facing calendar are connected:
 > an agent writes structured intent, and the owner sees it visually.
 
-### 5. Agent Calendars and Recovery
+### 5. Agents and Recovery
 
-1. Use the `Agent calendars` list to focus one agent or show all agents.
+1. Use the `Agents` list to focus one agent or show all agents.
 2. Rename an agent by double-clicking its name.
 3. Show the delete button only as a recovery path for mistakenly created agents.
-4. Open advanced access only if you need to show disable/revoke controls.
+4. Open details only if you need to show lower-frequency metadata.
 
 What to say:
 
