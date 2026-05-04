@@ -25,7 +25,6 @@ type DashboardSidebarProps = {
   scheduledThisMonthCount: number;
   closedEventCount: number;
   upcomingEvents: SidebarEvent[];
-  enabledAgentId?: string;
 };
 
 export function DashboardSidebar({
@@ -36,8 +35,7 @@ export function DashboardSidebar({
   selectedAgentIds,
   scheduledThisMonthCount,
   closedEventCount,
-  upcomingEvents,
-  enabledAgentId
+  upcomingEvents
 }: DashboardSidebarProps) {
   const copy = getDictionary(locale);
   const intlLocale = getIntlLocale(locale);
@@ -71,7 +69,6 @@ export function DashboardSidebar({
           agents={agents}
           selectedAgentIds={selectedAgentIds}
           intlLocale={intlLocale}
-          enabledAgentId={enabledAgentId}
         />
       </article>
 

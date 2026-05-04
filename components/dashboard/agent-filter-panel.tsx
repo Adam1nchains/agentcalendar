@@ -12,15 +12,13 @@ type AgentFilterPanelProps = {
   agents: AgentManagementAgent[];
   selectedAgentIds: string[];
   intlLocale: string;
-  enabledAgentId?: string;
 };
 
 export function AgentFilterPanel({
   locale,
   agents,
   selectedAgentIds,
-  intlLocale,
-  enabledAgentId
+  intlLocale
 }: AgentFilterPanelProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -89,7 +87,6 @@ export function AgentFilterPanel({
               locale={locale}
               agent={agent}
               intlLocale={intlLocale}
-              isReenabled={enabledAgentId === agent.id}
               isCalendarVisible={visibleSelectedSet.has(agent.id)}
               onCalendarVisibilityChange={() => handleToggle(agent.id)}
             />

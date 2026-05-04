@@ -96,7 +96,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           scheduledThisMonthCount={scheduledThisMonthCount}
           closedEventCount={closedEvents.length}
           upcomingEvents={upcomingEvents}
-          enabledAgentId={params?.status === "enabled" ? params.agent : undefined}
         />
 
         <div className="dashboard-main">

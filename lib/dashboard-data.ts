@@ -134,15 +134,6 @@ export async function loadDashboardData({
         createdAt: "desc"
       },
       include: {
-        apiKeys: {
-          where: {
-            status: "active"
-          },
-          orderBy: {
-            createdAt: "desc"
-          },
-          take: 3
-        },
         _count: {
           select: {
             apiKeys: true,
