@@ -14,6 +14,7 @@ type DayAgendaEvent = {
 
 type CalendarDayAgendaProps<TEvent extends DayAgendaEvent> = {
   locale: Locale;
+  ownerLabel: string;
   dateKey: string;
   events: TEvent[];
   onCreate: (dateKey: string) => void;
@@ -22,6 +23,7 @@ type CalendarDayAgendaProps<TEvent extends DayAgendaEvent> = {
 
 export function CalendarDayAgenda<TEvent extends DayAgendaEvent>({
   locale,
+  ownerLabel,
   dateKey,
   events,
   onCreate,
@@ -56,7 +58,7 @@ export function CalendarDayAgenda<TEvent extends DayAgendaEvent>({
               <span className="day-agenda-body">
                 <strong>{event.title}</strong>
                 <small>
-                  {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
+                  {event.agent?.name ?? ownerLabel} · {translateStatus(locale, event.status)}
                 </small>
               </span>
             </button>

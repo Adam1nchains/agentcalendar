@@ -18,6 +18,7 @@ type ActivityEvent = {
 
 type DashboardActivityPanelsProps = {
   locale: Locale;
+  ownerLabel: string;
   recentChanges: ActivityEvent[];
   closedEvents: ActivityEvent[];
 };
@@ -33,6 +34,7 @@ function formatActivityTime(date: Date, intlLocale: string) {
 
 export function DashboardActivityPanels({
   locale,
+  ownerLabel,
   recentChanges,
   closedEvents
 }: DashboardActivityPanelsProps) {
@@ -63,7 +65,7 @@ export function DashboardActivityPanels({
                     </Link>
                   </strong>
                   <p>
-                    {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
+                    {event.agent?.name ?? ownerLabel} · {translateStatus(locale, event.status)}
                   </p>
                 </div>
               </li>
@@ -96,7 +98,7 @@ export function DashboardActivityPanels({
                     </Link>
                   </strong>
                   <p>
-                    {event.agent?.name ?? copy.common.personal} · {translateStatus(locale, event.status)}
+                    {event.agent?.name ?? ownerLabel} · {translateStatus(locale, event.status)}
                   </p>
                 </div>
               </li>

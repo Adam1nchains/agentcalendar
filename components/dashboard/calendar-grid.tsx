@@ -28,6 +28,7 @@ type CalendarGridDay = {
 
 type CalendarGridProps<TEvent extends CalendarGridEvent> = {
   locale: Locale;
+  ownerLabel: string;
   days: CalendarGridDay[];
   weekDays: string[];
   events: TEvent[];
@@ -50,6 +51,7 @@ function toDateKey(date: Date) {
 
 export function CalendarGrid<TEvent extends CalendarGridEvent>({
   locale,
+  ownerLabel,
   days,
   weekDays,
   events,
@@ -164,7 +166,7 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
                           </span>
                           <strong>{event.title}</strong>
                         </span>
-                        <small className="calendar-event-agent">{event.agent?.name ?? copy.common.personal}</small>
+                        <small className="calendar-event-agent">{event.agent?.name ?? ownerLabel}</small>
                       </button>
                     ))}
                     {dayEvents.length > visibleEvents.length ? (

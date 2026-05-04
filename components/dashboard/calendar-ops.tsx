@@ -42,6 +42,7 @@ type CalendarDay = {
 
 type CalendarOpsProps = {
   locale: Locale;
+  ownerLabel: string;
   days: CalendarDay[];
   weekDays: string[];
   events: CalendarEvent[];
@@ -91,6 +92,7 @@ function startEndDraftFromDate(dateKey: string) {
 
 export function CalendarOps({
   locale,
+  ownerLabel,
   days,
   weekDays,
   events,
@@ -196,6 +198,7 @@ export function CalendarOps({
     <>
       <CalendarGrid
         locale={locale}
+        ownerLabel={ownerLabel}
         days={days}
         weekDays={weekDays}
         events={events}
@@ -245,6 +248,7 @@ export function CalendarOps({
         >
           <CalendarDayAgenda
             locale={locale}
+            ownerLabel={ownerLabel}
             dateKey={dayAgenda.dateKey}
             events={dayAgenda.events}
             onCreate={openCreate}
@@ -257,7 +261,7 @@ export function CalendarOps({
         <CalendarModal locale={locale} title={editingEvent.title} onClose={closeModal}>
           <form className="stack-form" onSubmit={handleEditSubmit}>
             <p className="inline-note">
-              {editingEvent.agent?.name ?? copy.common.personal} · {translateStatus(locale, editingEvent.status)}
+              {editingEvent.agent?.name ?? ownerLabel} · {translateStatus(locale, editingEvent.status)}
             </p>
             <a href={`/events/${editingEvent.id}`} className="text-link inline">
               {copy.common.openFullDetailPage}

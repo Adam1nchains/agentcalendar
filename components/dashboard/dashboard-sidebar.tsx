@@ -18,6 +18,7 @@ type SidebarEvent = {
 
 type DashboardSidebarProps = {
   locale: Locale;
+  ownerLabel: string;
   timezone: string;
   monthLabel: string;
   agents: SidebarAgent[];
@@ -29,6 +30,7 @@ type DashboardSidebarProps = {
 
 export function DashboardSidebar({
   locale,
+  ownerLabel,
   timezone,
   monthLabel,
   agents,
@@ -103,7 +105,7 @@ export function DashboardSidebar({
                     </Link>
                   </strong>
                   <p className="upcoming-source">
-                    {event.agent?.name ?? copy.common.personal} · {event.timezone}
+                    {event.agent?.name ?? ownerLabel} · {event.timezone}
                   </p>
                 </div>
               </li>

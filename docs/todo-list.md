@@ -301,6 +301,8 @@ Current state:
   instead of following scroll
 - dashboard header polish completed: the large circular logo and oversized
   owner-area hero were removed in favor of a compact workspace header
+- owner-created personal events now show the owner's display name in dashboard
+  calendar surfaces instead of the internal `personal` fallback label
 
 Why this matters:
 

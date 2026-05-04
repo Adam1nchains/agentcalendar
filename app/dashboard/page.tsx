@@ -49,6 +49,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     month: "long",
     year: "numeric"
   }).format(monthStart);
+  const ownerLabel = session.user.name?.trim() || "User";
   const weekDays = days.slice(0, 7).map((day) =>
     new Intl.DateTimeFormat(intlLocale, { weekday: "short" }).format(day.date)
   );
@@ -81,12 +82,13 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   return (
     <DashboardWorkspace
       locale={locale}
-      displayName={session.user.name?.trim() || "User"}
+      displayName={ownerLabel}
       timezone={session.user.timezone}
       role={session.user.role}
       sidebar={
         <DashboardSidebar
           locale={locale}
+          ownerLabel={ownerLabel}
           timezone={session.user.timezone}
           monthLabel={monthLabel}
           agents={agents}
@@ -98,6 +100,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       }
     >
       <CalendarOps
+        ownerLabel={ownerLabel}
         days={days.map((day) => ({
           date: day.date.toISOString(),
           key: day.key,
@@ -145,6 +148,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
       <DashboardActivityPanels
         locale={locale}
+        ownerLabel={ownerLabel}
         recentChanges={recentChanges}
         closedEvents={closedEvents}
       />
