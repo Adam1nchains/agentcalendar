@@ -54,6 +54,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const weekDays = days.slice(0, 7).map((day) =>
     new Intl.DateTimeFormat(intlLocale, { weekday: "short" }).format(day.date)
   );
+  const miniWeekDays = days.slice(0, 7).map((day) =>
+    new Intl.DateTimeFormat(intlLocale, { weekday: "narrow" }).format(day.date)
+  );
   const makeDashboardHref = (
     overrides: Partial<Record<"month" | "motion", string>>
   ): Route => {
@@ -98,6 +101,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           ownerLabel={ownerLabel}
           timezone={session.user.timezone}
           monthLabel={monthLabel}
+          miniWeekDays={miniWeekDays}
+          miniCalendarDays={days}
+          todayKey={formatDayKey(now)}
           agents={agents}
           selectedAgentIds={selectedAgentIds}
           scheduledThisMonthCount={scheduledThisMonthCount}

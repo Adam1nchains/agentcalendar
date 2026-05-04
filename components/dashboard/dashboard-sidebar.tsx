@@ -16,11 +16,20 @@ type SidebarEvent = {
   } | null;
 };
 
+type SidebarCalendarDay = {
+  date: Date;
+  key: string;
+  inCurrentMonth: boolean;
+};
+
 type DashboardSidebarProps = {
   locale: Locale;
   ownerLabel: string;
   timezone: string;
   monthLabel: string;
+  miniWeekDays: string[];
+  miniCalendarDays: SidebarCalendarDay[];
+  todayKey: string;
   agents: SidebarAgent[];
   selectedAgentIds: string[];
   scheduledThisMonthCount: number;
@@ -33,6 +42,9 @@ export function DashboardSidebar({
   ownerLabel,
   timezone,
   monthLabel,
+  miniWeekDays,
+  miniCalendarDays,
+  todayKey,
   agents,
   selectedAgentIds,
   scheduledThisMonthCount,
@@ -50,6 +62,12 @@ export function DashboardSidebar({
         <div className="rail-section-heading">
           <h2>{monthLabel}</h2>
         </div>
+        <MiniCalendar
+          days={miniCalendarDays}
+          weekDays={miniWeekDays}
+          todayKey={todayKey}
+          intlLocale={intlLocale}
+        />
         <div className="status-stack section-gap-tight">
           <div className="status-row compact">
             <span>{copy.dashboard.totalAgents}</span>
@@ -114,5 +132,53 @@ export function DashboardSidebar({
         )}
       </article>
     </aside>
+  );
+}
+
+function MiniCalendar({
+  days,
+  weekDays,
+  todayKey,
+  intlLocale
+}: {
+  days: SidebarCalendarDay[];
+  weekDays: string[];
+  todayKey: string;
+  intlLocale: string;
+}) {
+  return (
+    <div className="mini-calendar" aria-label="Mini month calendar">
+      <div className="mini-calendar-weekdays">
+        {weekDays.map((label, index) => (
+          <span key={`${label}-${index}`}>{label}</span>
+        ))}
+      </div>
+      <div className="mini-calendar-grid">
+        {days.map((day) => {
+          const date = day.date;
+          const isToday = day.key === todayKey;
+
+          return (
+            <span
+              key={day.key}
+              className={[
+                "mini-calendar-day",
+                day.inCurrentMonth ? "" : "is-muted",
+                isToday ? "is-today" : ""
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              title={new Intl.DateTimeFormat(intlLocale, {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+              }).format(date)}
+            >
+              {date.getDate()}
+            </span>
+          );
+        })}
+      </div>
+    </div>
   );
 }

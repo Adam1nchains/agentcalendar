@@ -307,6 +307,8 @@ Current state:
   the calendar-management list use lighter text weight
 - month navigation now adds a short directional slide/fade animation to the
   calendar board while preserving reduced-motion accessibility
+- the owner snapshot card now includes a synchronized mini month calendar above
+  the existing agent and schedule counts
 
 Why this matters:
 
