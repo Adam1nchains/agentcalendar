@@ -36,6 +36,8 @@ Verifies that:
 - generated agent setup prompts point to the live API base URL
 - prompts include the public quickstart URL
 - prompts include the supplied API key when available
+- prompts instruct agents to proactively sync future owner commitments into
+  AgentCalendar, even when the owner does not explicitly request calendar sync
 - prompts discourage agents from using `localhost` or the human beta hostname
 
 ### Agent API Keys

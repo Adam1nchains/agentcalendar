@@ -88,6 +88,9 @@ Current state:
 - the invite dropdown no longer repeats the primary `Invite an agent` label and
   no longer asks owners to name an API key; the system assigns the default key
   name behind the scenes
+- the generated agent prompt and live quickstart now explicitly tell agents to
+  sync future commitments into AgentCalendar even when the owner does not repeat
+  the instruction
 - the `Agent calendars` list now shows only useful counts under each agent name
   and treats an agent click from `All agents` mode as a focus action for that
   one agent

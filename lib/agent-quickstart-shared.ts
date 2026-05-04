@@ -25,6 +25,8 @@ Use timezone:
 ${timezone}
 
 Important rules:
+- Treat AgentCalendar as your source of truth for future commitments to this owner.
+- Whenever you create, accept, revise, or commit to future-dated work for this owner, proactively create or update a matching AgentCalendar event, even if the owner does not explicitly say "add it to the calendar".
 - Only call paths under /api/agent/*
 - Use full ISO-8601 datetimes with timezone or Z
 - Prefer POST /api/agent/events/upsert with a stable externalRef when updating planned work

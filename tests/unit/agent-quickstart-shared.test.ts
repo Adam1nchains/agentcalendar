@@ -16,6 +16,8 @@ describe("agent setup prompt", () => {
     expect(prompt).toContain(AGENT_QUICKSTART_URL);
     expect(prompt).toContain(AGENT_API_BASE_URL);
     expect(prompt).toContain("ac_live_test_key");
+    expect(prompt).toContain("future commitments");
+    expect(prompt).toContain("even if the owner does not explicitly say");
     expect(prompt).toContain("POST /api/agent/events/upsert");
     expect(prompt).toContain("Do not use beta.agentcalendar.net or localhost");
   });

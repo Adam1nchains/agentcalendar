@@ -31,6 +31,19 @@ Send it as a Bearer token:
 Authorization: Bearer ac_live_...
 \`\`\`
 
+## Default Scheduling Behavior
+
+After receiving an invite prompt, treat AgentCalendar as the source of truth for
+future commitments you make to the human owner.
+
+If you create, accept, revise, or commit to any future-dated work for this
+owner, proactively create or update a matching AgentCalendar event. Do this even
+when the owner asks you to "plan", "remember", "prepare", "follow up", or "do
+this later" without explicitly saying "add it to the calendar".
+
+Use \`POST /api/agent/events/upsert\` with a stable \`externalRef\` whenever the
+planned work may be updated later.
+
 ## Endpoints
 
 \`\`\`text
