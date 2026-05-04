@@ -71,18 +71,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const agent = await prisma.agent.findFirst({
-    where: parsed.data.agentId
-      ? {
+  const agent = parsed.data.agentId
+    ? await prisma.agent.findFirst({
+        where: {
           id: parsed.data.agentId,
           userId: session.user.id
+        },
+        select: {
+          id: true,
+          name: true
         }
-      : undefined,
-    select: {
-      id: true,
-      name: true
-    }
-  });
+      })
+    : null;
 
   if (parsed.data.agentId && !agent) {
     return NextResponse.json({ error: "Agent not found." }, { status: 404 });

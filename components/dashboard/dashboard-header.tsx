@@ -53,7 +53,7 @@ export function DashboardHeader({
             {copy.common.adminConsole}
           </Link>
         ) : null}
-        <div className="session-chip">{displayName}</div>
+        <div className="session-plain">{displayName}</div>
         <div className="session-chip">{timezone}</div>
         <Link href="/settings" className="button secondary button-compact">
           {copy.common.settings}
