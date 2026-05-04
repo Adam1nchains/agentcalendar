@@ -5,55 +5,48 @@ import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AgentManagementCard } from "@/components/dashboard/agent-management-card";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
-import { EMPTY_AGENT_FILTER_VALUE } from "@/lib/dashboard-filter";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
 type AgentFilterPanelProps = {
   locale: Locale;
   agents: AgentManagementAgent[];
-  isAgentFilterActive: boolean;
-  selectedAgentIds: string[];
+  hiddenAgentIds: string[];
   intlLocale: string;
 };
 
 export function AgentFilterPanel({
   locale,
   agents,
-  isAgentFilterActive,
-  selectedAgentIds,
+  hiddenAgentIds,
   intlLocale
 }: AgentFilterPanelProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const copy = getDictionary(locale);
-  const selectedSet = useMemo(() => new Set(selectedAgentIds), [selectedAgentIds]);
-  const allAgentIds = useMemo(() => agents.map((agent) => agent.id), [agents]);
+  const hiddenSet = useMemo(() => new Set(hiddenAgentIds), [hiddenAgentIds]);
   const visibleSelectedSet = useMemo(
-    () => (isAgentFilterActive ? selectedSet : new Set(allAgentIds)),
-    [allAgentIds, isAgentFilterActive, selectedSet]
+    () => new Set(agents.filter((agent) => !hiddenSet.has(agent.id)).map((agent) => agent.id)),
+    [agents, hiddenSet]
   );
 
-  function updateFilter(nextSelectedIds: string[]) {
+  function updateFilter(nextHiddenIds: string[]) {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("filterAgents");
 
-    if (nextSelectedIds.length === agents.length) {
-      params.delete("filterAgents");
-    } else if (!nextSelectedIds.length) {
-      params.set("filterAgents", EMPTY_AGENT_FILTER_VALUE);
+    if (nextHiddenIds.length) {
+      params.set("hiddenAgents", nextHiddenIds.join(","));
     } else {
-      params.set("filterAgents", nextSelectedIds.join(","));
+      params.delete("hiddenAgents");
     }
 
     router.push((params.toString() ? `${pathname}?${params.toString()}` : pathname) as Route);
   }
 
   function handleToggle(agentId: string) {
-    const current = isAgentFilterActive ? selectedAgentIds : allAgentIds;
-
-    const next = current.includes(agentId)
-      ? current.filter((id) => id !== agentId)
-      : [...current, agentId];
+    const next = hiddenSet.has(agentId)
+      ? hiddenAgentIds.filter((id) => id !== agentId)
+      : [...hiddenAgentIds, agentId];
 
     updateFilter(next);
   }
@@ -63,14 +56,14 @@ export function AgentFilterPanel({
       <div className="filter-panel-summary">
         <h2>{copy.dashboard.agentCalendars}</h2>
         <span className="session-chip">
-          {isAgentFilterActive ? selectedAgentIds.length : copy.dashboard.allAgents}
+          {hiddenAgentIds.length ? visibleSelectedSet.size : copy.dashboard.allAgents}
         </span>
       </div>
       <div className="filter-panel-actions">
         <button
           type="button"
           className="text-button"
-          onClick={() => updateFilter(allAgentIds)}
+          onClick={() => updateFilter([])}
         >
           {locale === "zh" ? "显示全部" : "Show all"}
         </button>

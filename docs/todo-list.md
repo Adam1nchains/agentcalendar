@@ -320,10 +320,9 @@ Current state:
 - the left-rail agent section is labeled as `Agents`, agent names use lighter
   sizing, and the main calendar month controls now keep both arrows grouped
   before the month title so month-name length does not affect control placement
-- agent calendar filtering now preserves owner-created personal events, so
-  checking or unchecking agents only changes which agent-authored events appear
-- the `Agents` checklist now supports a true zero-agent selection state, so an
-  owner can uncheck the last agent and view only personal owner-created events
+- agent calendar filtering now uses a hidden-agent model: owner-created personal
+  events always remain visible, every agent is checked by default, and unchecking
+  an agent only hides that agent's own events
 - the dashboard no longer renders separate `Recent movement` and
   `Completed trail` panels, keeping the main surface closer to conventional
   calendar products such as Google Calendar and Outlook Calendar

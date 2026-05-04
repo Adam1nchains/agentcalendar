@@ -9,7 +9,6 @@ import {
   formatMonthKey,
   loadDashboardData
 } from "@/lib/dashboard-data";
-import { EMPTY_AGENT_FILTER_VALUE } from "@/lib/dashboard-filter";
 import { getDictionary, getIntlLocale } from "@/lib/i18n";
 import { getCurrentLocale } from "@/lib/i18n-server";
 
@@ -18,7 +17,7 @@ type DashboardPageProps = {
     agent?: string;
     status?: string;
     month?: string;
-    filterAgents?: string;
+    hiddenAgents?: string;
     motion?: string;
   }>;
 };
@@ -35,8 +34,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     days,
     monthParam,
     currentMonth,
-    isAgentFilterActive,
-    selectedAgentIds,
+    hiddenAgentIds,
     agents,
     calendarEvents,
     upcomingEvents,
@@ -75,11 +73,8 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       nextParams.set("month", nextMonthParam);
     }
 
-    if (isAgentFilterActive) {
-      nextParams.set(
-        "filterAgents",
-        selectedAgentIds.length ? selectedAgentIds.join(",") : EMPTY_AGENT_FILTER_VALUE
-      );
+    if (hiddenAgentIds.length) {
+      nextParams.set("hiddenAgents", hiddenAgentIds.join(","));
     }
 
     if (overrides.motion) {
@@ -108,8 +103,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           miniCalendarDays={days}
           todayKey={formatDayKey(now)}
           agents={agents}
-          isAgentFilterActive={isAgentFilterActive}
-          selectedAgentIds={selectedAgentIds}
+          hiddenAgentIds={hiddenAgentIds}
           scheduledThisMonthCount={scheduledThisMonthCount}
           closedEventCount={closedEventCount}
           upcomingEvents={upcomingEvents}

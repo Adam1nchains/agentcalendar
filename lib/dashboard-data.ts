@@ -1,13 +1,12 @@
 import { Prisma } from "@prisma/client";
 
-import { EMPTY_AGENT_FILTER_VALUE } from "@/lib/dashboard-filter";
 import { prisma } from "@/lib/prisma";
 
 export type DashboardSearchParams = {
   agent?: string;
   status?: string;
   month?: string;
-  filterAgents?: string;
+  hiddenAgents?: string;
 };
 
 export type DashboardCalendarDay = {
@@ -93,29 +92,18 @@ function buildCalendarDays(anchor: Date) {
   };
 }
 
-function parseAgentFilter(value: string | undefined) {
-  if (value === undefined) {
-    return {
-      isAgentFilterActive: false,
-      selectedAgentIds: []
-    };
-  }
-
-  return {
-    isAgentFilterActive: true,
-    selectedAgentIds: value
-      .split(",")
-      .map((item) => item.trim())
-      .filter((item) => item && item !== EMPTY_AGENT_FILTER_VALUE)
-  };
+function parseHiddenAgentIds(value: string | undefined) {
+  return (value ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
 
 export function buildDashboardEventWhere(
   userId: string,
-  selectedAgentIds: string[],
-  isAgentFilterActive = false
+  hiddenAgentIds: string[]
 ): Prisma.EventWhereInput {
-  if (!isAgentFilterActive) {
+  if (!hiddenAgentIds.length) {
     return {
       userId,
       deletedAt: null
@@ -126,7 +114,7 @@ export function buildDashboardEventWhere(
     userId,
     deletedAt: null,
     OR: [
-      ...(selectedAgentIds.length ? [{ agentId: { in: selectedAgentIds } }] : []),
+      { agentId: { notIn: hiddenAgentIds } },
       { agentId: null }
     ]
   };
@@ -144,15 +132,11 @@ export async function loadDashboardData({
   now = new Date()
 }: LoadDashboardDataOptions) {
   const anchor = parseMonthKey(params?.month, now);
-  const { isAgentFilterActive, selectedAgentIds } = parseAgentFilter(params?.filterAgents);
+  const hiddenAgentIds = parseHiddenAgentIds(params?.hiddenAgents);
   const { monthStart, gridStart, gridEnd, days } = buildCalendarDays(anchor);
   const monthParam = formatMonthKey(monthStart);
   const currentMonth = formatMonthKey(new Date(now.getFullYear(), now.getMonth(), 1));
-  const eventWhere = buildDashboardEventWhere(
-    userId,
-    selectedAgentIds,
-    isAgentFilterActive
-  );
+  const eventWhere = buildDashboardEventWhere(userId, hiddenAgentIds);
 
   const [
     agents,
@@ -250,8 +234,7 @@ export async function loadDashboardData({
     days,
     monthParam,
     currentMonth,
-    isAgentFilterActive,
-    selectedAgentIds,
+    hiddenAgentIds,
     agents,
     calendarEvents,
     upcomingEvents,
