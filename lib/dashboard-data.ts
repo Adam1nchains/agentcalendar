@@ -1,3 +1,5 @@
+import { Prisma } from "@prisma/client";
+
 import { prisma } from "@/lib/prisma";
 
 export type DashboardSearchParams = {
@@ -97,6 +99,24 @@ function parseSelectedAgentIds(value: string | undefined) {
     .filter(Boolean);
 }
 
+export function buildDashboardEventWhere(
+  userId: string,
+  selectedAgentIds: string[]
+): Prisma.EventWhereInput {
+  return {
+    userId,
+    deletedAt: null,
+    ...(selectedAgentIds.length
+      ? {
+          OR: [
+            { agentId: { in: selectedAgentIds } },
+            { agentId: null }
+          ]
+        }
+      : {})
+  };
+}
+
 type LoadDashboardDataOptions = {
   userId: string;
   params?: DashboardSearchParams;
@@ -113,11 +133,7 @@ export async function loadDashboardData({
   const { monthStart, gridStart, gridEnd, days } = buildCalendarDays(anchor);
   const monthParam = formatMonthKey(monthStart);
   const currentMonth = formatMonthKey(new Date(now.getFullYear(), now.getMonth(), 1));
-  const eventWhere = {
-    userId,
-    deletedAt: null as null,
-    ...(selectedAgentIds.length ? { agentId: { in: selectedAgentIds } } : {})
-  };
+  const eventWhere = buildDashboardEventWhere(userId, selectedAgentIds);
 
   const [
     agents,

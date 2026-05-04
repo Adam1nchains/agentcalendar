@@ -317,6 +317,8 @@ Current state:
 - the left-rail agent section is labeled as `Agents`, agent names use lighter
   sizing, and the main calendar month controls now keep both arrows grouped
   before the month title so month-name length does not affect control placement
+- agent calendar filtering now preserves owner-created personal events, so
+  checking or unchecking agents only changes which agent-authored events appear
 
 Why this matters:
 
