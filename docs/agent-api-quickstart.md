@@ -197,7 +197,7 @@ Behavior:
 ## Error Meaning
 
 - `401 Unauthorized`
-  - API key missing, invalid, revoked, or bound to a disabled agent
+  - API key missing, invalid, or revoked
 
 - `404 Not Found`
   - wrong hostname path, or event id does not belong to this agent

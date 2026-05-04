@@ -49,13 +49,6 @@ export async function POST(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Agent not found." }, { status: 404 });
   }
 
-  if (agent.status !== "active") {
-    return NextResponse.json(
-      { error: "Only active agents can receive new API keys." },
-      { status: 409 }
-    );
-  }
-
   const rawKey = createApiKeyValue();
 
   const apiKey = await prisma.apiKey.create({

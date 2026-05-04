@@ -18,8 +18,8 @@ const dictionaries = {
       owner: "owner",
       personal: "personal",
       personalOnly: "Personal only",
+      dormant: "dormant",
       active: "active",
-      disabled: "disabled",
       scheduled: "scheduled",
       completed: "completed",
       cancelled: "cancelled",
@@ -244,8 +244,6 @@ const dictionaries = {
       confirmDeleteAgent: (name: string) =>
         `Delete ${name}? Its API keys and calendar events will be removed from this workspace.`,
       saving: "Saving...",
-      disableAgent: "Disable agent",
-      enableAgent: "Enable agent",
       revoking: "Revoking...",
       revoke: "Revoke",
       agentMeta: (events: number, keys: number) =>
@@ -372,8 +370,8 @@ const dictionaries = {
       owner: "主人",
       personal: "个人",
       personalOnly: "仅自己查看",
-      active: "启用中",
-      disabled: "已禁用",
+      dormant: "休眠",
+      active: "活跃",
       scheduled: "已安排",
       completed: "已完成",
       cancelled: "已取消",
@@ -585,8 +583,6 @@ const dictionaries = {
       confirmDeleteAgent: (name: string) =>
         `确定删除 ${name} 吗？它的 API key 和日程会从这个 workspace 中移除。`,
       saving: "保存中...",
-      disableAgent: "禁用 agent",
-      enableAgent: "启用 agent",
       revoking: "撤销中...",
       revoke: "撤销",
       agentMeta: (events: number, keys: number) =>
@@ -709,7 +705,7 @@ export function getIntlLocale(locale: Locale) {
   return locale === "zh" ? "zh-CN" : "en-SG";
 }
 
-export function translateStatus(locale: Locale, status: "active" | "disabled" | "scheduled" | "completed" | "cancelled") {
+export function translateStatus(locale: Locale, status: "dormant" | "active" | "scheduled" | "completed" | "cancelled") {
   const common = getDictionary(locale).common;
   return common[status];
 }

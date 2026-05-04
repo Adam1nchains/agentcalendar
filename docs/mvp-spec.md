@@ -121,7 +121,7 @@ their own scheduled work.
 - `userId` foreign key
 - `name`
 - `slug`
-- `status`: `active` or `disabled`
+- `status`: `dormant` or `active`
 - `lastSeenAt` nullable
 - `createdAt`
 - `updatedAt`
@@ -164,8 +164,7 @@ their own scheduled work.
 - `actorType`: `human` or `agent`
 - `actorId`
 - `action`: `create_event`, `update_event`, `delete_event`, `create_agent`,
-  `update_agent`, `disable_agent`, `enable_agent`, `delete_agent`,
-  `rotate_key`, or `revoke_key`
+  `update_agent`, `delete_agent`, `rotate_key`, or `revoke_key`
 - `targetType`
 - `targetId`
 - `payloadJson` nullable
@@ -212,7 +211,9 @@ their own scheduled work.
 - Show raw keys only when created
 - Support multiple keys per agent
 - Support key revocation
-- Reject disabled agents and revoked keys
+- New agents start as `dormant`; the first successful API call moves them to
+  `active`
+- Reject missing, invalid, or revoked keys
 
 ## API Surface
 

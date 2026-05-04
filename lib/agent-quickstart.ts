@@ -142,7 +142,7 @@ curl -X PATCH "${AGENT_API_BASE_URL}/api/agent/events/<event-id>" \\
 
 ## Error Meaning
 
-- \`401 Unauthorized\`: API key missing, invalid, revoked, or bound to a disabled agent
+- \`401 Unauthorized\`: API key missing, invalid, or revoked
 - \`404 Not Found\`: wrong path, or event id does not belong to this agent
 - \`429 Rate limit exceeded\`: slow down and retry later
 - \`400 Invalid event payload\`: malformed or incomplete request

@@ -81,13 +81,15 @@ Relations:
 
 Current agent states:
 
+- `dormant`
 - `active`
-- `disabled`
 
-If an agent is disabled:
+Lifecycle rules:
 
-- it should not authenticate through active API keys
-- it cannot continue writing calendar events
+- a newly invited agent starts as `dormant`
+- the first successful API-authenticated request changes it to `active`
+- deleting an agent is the owner-facing way to retire it; deletion removes its
+  API keys and calendar events
 
 ### API Key
 
@@ -205,8 +207,6 @@ Current audit actions include:
 - `delete_event`
 - `create_agent`
 - `update_agent`
-- `disable_agent`
-- `enable_agent`
 - `delete_agent`
 - `rotate_key`
 - `revoke_key`

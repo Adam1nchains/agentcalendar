@@ -2,7 +2,7 @@ export type AgentManagementAgent = {
   id: string;
   name: string;
   slug: string;
-  status: "active" | "disabled";
+  status: "dormant" | "active";
   lastSeenAt: Date | null;
   _count: {
     apiKeys: number;

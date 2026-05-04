@@ -6,10 +6,9 @@ import { getUserSession } from "@/lib/auth";
 
 const updateAgentSchema = z
   .object({
-    name: z.string().trim().min(2).max(50).optional(),
-    status: z.enum(["active", "disabled"]).optional()
+    name: z.string().trim().min(2).max(50).optional()
   })
-  .refine((data) => data.name !== undefined || data.status !== undefined);
+  .refine((data) => data.name !== undefined);
 
 type RouteContext = {
   params: Promise<{
@@ -30,7 +29,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Agent name or status is invalid." },
+      { error: "Agent name is invalid." },
       { status: 400 }
     );
   }
@@ -52,9 +51,8 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const nextName = parsed.data.name ?? existing.name;
-  const nextStatus = parsed.data.status ?? existing.status;
 
-  if (existing.name === nextName && existing.status === nextStatus) {
+  if (existing.name === nextName) {
     return NextResponse.json({
       agent: {
         id: existing.id,
@@ -69,8 +67,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       id: existing.id
     },
     data: {
-      name: nextName,
-      status: nextStatus
+      name: nextName
     },
     select: {
       id: true,
@@ -79,19 +76,12 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
   });
 
-  const action =
-    existing.status !== agent.status
-      ? agent.status === "active"
-        ? "enable_agent"
-        : "disable_agent"
-      : "update_agent";
-
   await createAuditLog({
     userId: session.user.id,
     agentId: agent.id,
     actorType: "human",
     actorId: session.user.id,
-    action,
+    action: "update_agent",
     targetType: "agent",
     targetId: agent.id,
     payload: {

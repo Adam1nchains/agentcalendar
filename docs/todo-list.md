@@ -13,8 +13,8 @@ are implemented and should be preserved during the next round of work:
 - one-step `Invite an agent` handoff with API key and agent-readable prompt
 - agent HTTP API for event create/list/update/cancel/upsert
 - owner audit log and login history
-- merged `Agent calendars` panel for filtering, renaming, deleting, and
-  advanced agent access controls
+- merged `Agents` panel for filtering, renaming, deleting, and inspecting
+  agent details
 - minimal `super_admin` console for platform totals, account disable/restore,
   temporary password reset, and login activity review
 - lightweight owner `Settings` page for account overview, timezone preference,
@@ -114,8 +114,10 @@ Current state:
 - each row focuses on the common owner tasks: check/uncheck an agent to control
   calendar visibility, double-click a name to rename it, and delete an
   accidentally created agent after a confirmation prompt
-- lower-frequency controls such as disabling/re-enabling an agent and revoking
-  API keys are kept inside a collapsed advanced access section
+- newly invited agents start as `dormant` and become `active` after their first
+  successful API-authenticated request
+- lower-frequency metadata such as event count, API key count, and last seen
+  time is kept inside a collapsed details section
 - deleting an agent removes its API keys and its calendar events from the
   workspace after a confirmation prompt
 

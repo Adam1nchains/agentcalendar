@@ -21,7 +21,9 @@ export async function authenticateAgentRequest(request: Request) {
       keyHash,
       status: "active",
       agent: {
-        status: "active"
+        status: {
+          in: ["dormant", "active"]
+        }
       }
     },
     select: {
@@ -56,12 +58,15 @@ export async function authenticateAgentRequest(request: Request) {
     }
   });
 
+  const now = new Date();
+
   await prisma.agent.update({
     where: {
       id: apiKey.agentId
     },
     data: {
-      lastSeenAt: new Date()
+      lastSeenAt: now,
+      ...(apiKey.agent.status === "dormant" ? { status: "active" } : {})
     }
   });
 
