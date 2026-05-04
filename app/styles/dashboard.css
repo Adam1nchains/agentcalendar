@@ -816,9 +816,9 @@
   color: var(--ink);
   cursor: text;
   font: inherit;
-  font-size: 0.94rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1;
   text-align: left;
   overflow-wrap: anywhere;
 }

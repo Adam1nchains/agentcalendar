@@ -17,17 +17,20 @@
 }
 
 .calendar-title-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 40px minmax(186px, max-content) 40px;
   align-items: center;
-  gap: 14px;
+  column-gap: 12px;
 }
 
 .calendar-title-row h2 {
   margin: 0;
+  min-width: 186px;
   font-size: clamp(1.42rem, 2.1vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.032em;
   line-height: 1.06;
+  text-align: left;
 }
 
 .calendar-nav,

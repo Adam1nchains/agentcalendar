@@ -309,6 +309,9 @@ Current state:
   calendar board while preserving reduced-motion accessibility
 - the owner snapshot card now includes a synchronized mini month calendar above
   the existing agent and schedule counts
+- the left-rail agent section is labeled as `Agents`, agent names use lighter
+  sizing, and the main calendar month controls keep arrow positions stable
+  across different month-name lengths
 
 Why this matters:
 
