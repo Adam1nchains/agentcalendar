@@ -61,7 +61,7 @@ export function AgentFilterPanel({
   return (
     <div className="filter-panel agent-calendar-list">
       <div className="filter-panel-summary">
-        <span>{copy.dashboard.agentCalendars}</span>
+        <h2>{copy.dashboard.agentCalendars}</h2>
         <span className="session-chip">
           {selectedAgentIds.length ? selectedAgentIds.length : copy.dashboard.allAgents}
         </span>

@@ -300,7 +300,7 @@
 
 .workspace-snapshot {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .panel-heading {
@@ -311,8 +311,34 @@
   margin-bottom: 16px;
 }
 
+.rail-section-heading,
 .panel-heading.compact-heading {
   margin-bottom: 10px;
+}
+
+.rail-section-heading,
+.filter-panel-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rail-section-heading h2,
+.filter-panel-summary h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rail-section-heading .session-chip,
+.filter-panel-summary .session-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .status-stack {
@@ -384,19 +410,7 @@
 }
 
 .filter-panel-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   color: var(--ink);
-  font-weight: 700;
-}
-
-.filter-panel-summary .session-chip {
-  min-height: 30px;
-  padding: 0 10px;
-  font-size: 0.78rem;
-  font-weight: 800;
 }
 
 .filter-panel-summary::-webkit-details-marker {
@@ -749,7 +763,7 @@
   cursor: text;
   font: inherit;
   font-size: 0.94rem;
-  font-weight: 900;
+  font-weight: 500;
   line-height: 1.18;
   text-align: left;
   overflow-wrap: anywhere;
@@ -776,7 +790,7 @@
   background: #ffffff;
   color: var(--ink);
   font-size: 0.96rem;
-  font-weight: 850;
+  font-weight: 500;
 }
 
 .agent-status-line {

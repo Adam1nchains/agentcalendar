@@ -303,6 +303,8 @@ Current state:
   owner-area hero were removed in favor of a compact workspace header
 - owner-created personal events now show the owner's display name in dashboard
   calendar surfaces instead of the internal `personal` fallback label
+- left-rail card headings now share one compact title layout, and agent names in
+  the calendar-management list use lighter text weight
 
 Why this matters:
 

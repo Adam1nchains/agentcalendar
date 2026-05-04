@@ -47,8 +47,9 @@ export function DashboardSidebar({
       <AgentInviteDisclosure locale={locale} timezone={timezone} />
 
       <article className="panel panel-rail panel-hero workspace-snapshot">
-        <p className="eyebrow">{copy.dashboard.ownerControls}</p>
-        <h2>{monthLabel}</h2>
+        <div className="rail-section-heading">
+          <h2>{monthLabel}</h2>
+        </div>
         <div className="status-stack section-gap-tight">
           <div className="status-row compact">
             <span>{copy.dashboard.totalAgents}</span>
@@ -75,11 +76,8 @@ export function DashboardSidebar({
       </article>
 
       <article className="panel panel-rail">
-        <div className="panel-heading">
-          <div>
-            <p className="eyebrow subtle">{copy.dashboard.liveQueue}</p>
-            <h2>{copy.dashboard.upcomingEvents}</h2>
-          </div>
+        <div className="rail-section-heading">
+          <h2>{copy.dashboard.upcomingEvents}</h2>
           <span className="session-chip">{copy.dashboard.queued(upcomingEvents.length)}</span>
         </div>
         {upcomingEvents.length ? (
