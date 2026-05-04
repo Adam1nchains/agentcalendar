@@ -7,19 +7,19 @@ import { AgentManagementCard } from "@/components/dashboard/agent-management-car
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
-type AgentFilterPanelProps = {
+type AgentsPanelProps = {
   locale: Locale;
   agents: AgentManagementAgent[];
   hiddenAgentIds: string[];
   intlLocale: string;
 };
 
-export function AgentFilterPanel({
+export function AgentsPanel({
   locale,
   agents,
   hiddenAgentIds,
   intlLocale
-}: AgentFilterPanelProps) {
+}: AgentsPanelProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -52,14 +52,14 @@ export function AgentFilterPanel({
   }
 
   return (
-    <div className="filter-panel agent-calendar-list">
-      <div className="filter-panel-summary">
+    <div className="agents-panel agent-calendar-list">
+      <div className="agents-panel-summary">
         <h2>{copy.dashboard.agentCalendars}</h2>
         <span className="session-chip">
           {hiddenAgentIds.length ? visibleSelectedSet.size : copy.dashboard.allAgents}
         </span>
       </div>
-      <div className="filter-panel-actions">
+      <div className="agents-panel-actions">
         <button
           type="button"
           className="text-button"

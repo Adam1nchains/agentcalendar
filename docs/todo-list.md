@@ -48,6 +48,9 @@ Current governance baseline:
 - `docs/mvp-spec.md`, `docs/system-model.md`, and `docs/demo-script.md` have
   been realigned with the current invite-first flow, `dormant`/`active` agent
   states, configurable registration, and hidden-agent calendar visibility model
+- the dashboard agent shell has been renamed from the old filter-only language
+  to `components/dashboard/agents-panel.tsx`, matching its current combined
+  visibility and management responsibility
 
 ## P0: Agent Enablement
 
@@ -265,12 +268,10 @@ Current state:
 - key rows are flatter and easier to scan
 - second rail polish pass completed: agent cards now separate identity, status,
   metrics, API key permissions, and key creation into clearer sections
-- the separate `Access control` list has been merged into `Agents` so
-  the owner sees one agent list for filtering, renaming, deleting, and advanced
-  access controls
+- the separate `Access control` list has been merged into `Agents` so the owner
+  sees one agent list for filtering, renaming, deleting, and details
 - `agent-management-card.tsx` owns each individual agent row, while
-  `agent-filter-panel.tsx` owns the combined calendar-filter and management
-  shell
+  `agents-panel.tsx` owns the combined calendar-visibility and management shell
 - small shared agent-management types and date formatting live together in
   `agent-management-model.ts` to avoid unnecessary file fragmentation for a small
   team

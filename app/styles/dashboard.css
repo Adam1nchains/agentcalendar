@@ -371,7 +371,7 @@
 }
 
 .rail-section-heading,
-.filter-panel-summary {
+.agents-panel-summary {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -379,7 +379,7 @@
 }
 
 .rail-section-heading h2,
-.filter-panel-summary h2 {
+.agents-panel-summary h2 {
   margin: 0;
   color: var(--ink);
   font-size: 1rem;
@@ -388,7 +388,7 @@
 }
 
 .rail-section-heading .session-chip,
-.filter-panel-summary .session-chip {
+.agents-panel-summary .session-chip {
   min-height: 30px;
   padding: 0 10px;
   font-size: 0.78rem;
@@ -403,13 +403,6 @@
 .section-gap,
 .section-gap-tight {
   margin-top: 18px;
-}
-
-.calendar-toolbar,
-.filter-chip-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
 }
 
 .collapse-card {
@@ -453,30 +446,20 @@
   margin-top: 18px;
 }
 
-.filter-stack {
+.agents-panel {
   display: grid;
   gap: 10px;
 }
 
-.filter-panel {
-  display: grid;
-  gap: 10px;
-}
-
-.filter-panel-summary {
+.agents-panel-summary {
   color: var(--ink);
 }
 
-.filter-panel-summary::-webkit-details-marker {
+.agents-panel-summary::-webkit-details-marker {
   display: none;
 }
 
-.filter-panel-body {
-  display: grid;
-  gap: 12px;
-}
-
-.filter-panel-actions {
+.agents-panel-actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -492,50 +475,6 @@
   font: inherit;
   font-size: 0.8rem;
   font-weight: 800;
-}
-
-.filter-option-list {
-  display: grid;
-  gap: 2px;
-}
-
-.filter-option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 0 2px;
-  border-radius: 4px;
-  background: transparent;
-  font-size: 0.92rem;
-}
-
-.filter-option:hover {
-  background: rgba(37, 99, 235, 0.05);
-}
-
-.filter-option input {
-  margin: 0;
-  accent-color: var(--accent);
-}
-
-.filter-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0 12px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--muted);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.filter-chip.is-active {
-  border-color: rgba(15, 118, 110, 0.22);
-  background: rgba(15, 118, 110, 0.11);
-  color: var(--accent-strong);
 }
 
 .status-row {

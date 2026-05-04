@@ -19,9 +19,9 @@ AgentCalendar is already a working live beta:
 - the beta site is deployed through GitHub Actions
 - the human site and agent API are separated by hostname
 
-The backend boundaries are clearer than the frontend boundaries. The most
-important next step is to keep the codebase from turning into a single large
-dashboard file and a single large stylesheet.
+The backend and frontend boundaries are now both clear enough for a 2-3 person
+team. The most important next step is to keep the codebase from drifting back
+into oversized dashboard files, stale feature names, or broad stylesheets.
 
 ## Guiding Principles
 
@@ -199,32 +199,32 @@ Acceptance check:
 
 ## Phase 3: Product UI
 
-### 7. Redesign the left management rail
+### 7. Maintain the left management rail
 
 Current state:
 
 - the left rail is functional
 - the first left-rail polish pass has been completed
-- agent metadata now appears as compact tags rather than one dense text line
-- agent/key action buttons are more consistent
-- API key rows are flatter and easier to scan
-- second left-rail polish pass completed: each agent card now separates identity,
-  status action, metric cards, API key permissions, and key creation into
-  distinct sections
+- the old `Access control` panel has been merged into the single `Agents` panel
+- each agent row focuses on the owner-facing tasks: show/hide calendar events,
+  rename by double-click, delete mistaken agents, and inspect details
+- lower-frequency metadata such as event count, API key count, and last seen
+  time stays inside the collapsed details area
 - upcoming events now use a compact date/time badge plus title/source text, so
   cross-day queues are easier to scan
 
 Recommended outcome:
 
 - validate one-agent and five-agent cases on the live beta
-- keep create-key actions close to the relevant agent
-- tune spacing further only if the rail still feels too dense after testing
+- avoid reintroducing separate key consoles or disable controls unless beta
+  feedback shows a clear need
+- tune spacing further only if the rail still feels too dense after real use
 
 Acceptance check:
 
 - one agent and five agents both remain readable
-- button sizes are consistent
-- the owner can find create, disable, revoke, and copy actions quickly
+- the owner can quickly find invite, show/hide, rename, delete, and details
+- the panel still feels like one product surface rather than a developer console
 
 ### 8. Refine the calendar pane
 
@@ -276,50 +276,48 @@ Acceptance check:
 
 ## Phase 4: Frontend Structure
 
-### 9. Split the dashboard server component
+### 9. Keep the dashboard server component as orchestration
 
 Current state:
 
-- `app/dashboard/page.tsx` contains data loading, layout, sidebar rendering,
-  calendar preparation, agent controls, and activity panels
-- first split completed: the top dashboard header and quick actions now live in
+- `app/dashboard/page.tsx` is now a compact orchestration layer for session
+  loading, dashboard data loading, route href construction, and component
+  composition
+- first split completed: the top dashboard header now lives in
   `components/dashboard/dashboard-header.tsx`
-- second split completed: the owner controls, combined agent calendar manager,
-  owner-event form, and upcoming queue now live in
+- second split completed: the owner summary, mini calendar, agent manager, and
+  upcoming queue now live in
   `components/dashboard/dashboard-sidebar.tsx`
-- third split completed: recent changes and completed/cancelled activity panels
-  now live in `components/dashboard/dashboard-activity-panels.tsx`
-- fourth split completed: agent status, API key controls, revocation actions,
-  rename/delete actions, and calendar visibility controls now live through the
-  combined `components/dashboard/agent-filter-panel.tsx` and
+- third split completed: agent status, rename/delete actions, metadata details,
+  and calendar visibility controls now live through the combined
+  `components/dashboard/agents-panel.tsx` and
   `components/dashboard/agent-management-card.tsx` path
-- fifth split completed: calendar range calculation, filter parsing, Prisma
+- fourth split completed: calendar range calculation, filter parsing, Prisma
   dashboard queries, and dashboard-derived state now live in
   `lib/dashboard-data.ts`
+- separate recent/completed activity panels were removed from the dashboard to
+  keep the product closer to conventional calendar tools
 
 Why this matters:
 
-- the file is workable for one developer
-- it becomes fragile with multiple contributors
+- the file is now workable for multiple contributors
+- over-splitting would add more coordination cost than value for the current
+  team size
 
 Recommended outcome:
 
-- extract dashboard data loading helpers
-- extract header, sidebar, combined agent calendar manager, activity panel, and
-  calendar section components
 - keep the page file as an orchestration layer
 - avoid additional micro-splitting unless a file becomes hard for a 2-3 person
   team to review or safely edit
 
-Suggested split:
+Completed split:
 
 - `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx` completed
-- `components/dashboard/agent-filter-panel.tsx` completed as the combined agent
-  calendar manager
+- `components/dashboard/agents-panel.tsx` completed as the combined agent
+  visibility and management shell
 - `components/dashboard/agent-management-card.tsx` completed
 - `components/dashboard/agent-management-model.ts` completed
-- `components/dashboard/dashboard-activity-panels.tsx` completed
 - `lib/dashboard-data.ts` completed
 
 ### 10. Split the calendar client component
@@ -343,17 +341,16 @@ Current state:
 
 Recommended outcome:
 
-- split calendar display from event mutation UI
-- isolate modal and event form logic
+- keep `calendar-ops.tsx` as the calendar interaction coordinator for now
+- split further only if create/edit/day-agenda logic grows beyond reviewable
+  size or starts causing merge conflicts
 
-Suggested split:
+Completed split:
 
 - `components/dashboard/calendar-grid.tsx` completed
 - `components/dashboard/calendar-day-agenda.tsx` completed
-- `components/dashboard/calendar-cell.tsx`
 - `components/dashboard/calendar-modal.tsx` completed
 - `components/dashboard/calendar-event-form-fields.tsx` completed
-- `components/dashboard/calendar-event-form.tsx`
 - `components/dashboard/use-calendar-event-actions.ts` completed
 
 ### 11. Split global CSS into focused files

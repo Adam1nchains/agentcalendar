@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AgentInviteDisclosure } from "@/components/dashboard/agent-invite-disclosure";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
-import { AgentFilterPanel } from "@/components/dashboard/agent-filter-panel";
+import { AgentsPanel } from "@/components/dashboard/agents-panel";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
 type SidebarAgent = AgentManagementAgent;
@@ -85,7 +85,7 @@ export function DashboardSidebar({
       </article>
 
       <article className="panel panel-rail agent-calendar-card">
-        <AgentFilterPanel
+        <AgentsPanel
           locale={locale}
           agents={agents}
           hiddenAgentIds={hiddenAgentIds}

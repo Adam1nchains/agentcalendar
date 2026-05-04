@@ -137,6 +137,9 @@ Use this quick guide before editing:
 
 - Change the month calendar UI: start in `components/dashboard/calendar-ops.tsx`
   and `components/dashboard/calendar-grid.tsx`.
+- Change left-rail agent visibility or management: start in
+  `components/dashboard/agents-panel.tsx`,
+  `components/dashboard/agent-management-card.tsx`, and `lib/agents.ts`.
 - Change event create/edit fields: start in
   `components/dashboard/calendar-event-form-fields.tsx` and `lib/events.ts`.
 - Change dashboard data loading or filtering: start in `lib/dashboard-data.ts`.
