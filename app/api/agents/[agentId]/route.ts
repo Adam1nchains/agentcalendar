@@ -137,13 +137,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
   }
 
   await prisma.$transaction(async (tx) => {
-    await tx.event.updateMany({
+    await tx.event.deleteMany({
       where: {
         agentId: existing.id,
         userId: session.user.id
-      },
-      data: {
-        agentId: null
       }
     });
 
@@ -167,7 +164,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
           slug: existing.slug,
           operation: "delete_agent",
           deletedApiKeys: existing._count.apiKeys,
-          detachedEvents: existing._count.events
+          deletedEvents: existing._count.events
         }
       }
     });

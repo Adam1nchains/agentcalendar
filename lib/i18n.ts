@@ -242,7 +242,7 @@ const dictionaries = {
       deletingAgent: "Deleting...",
       deleteAgentError: "Unable to delete agent.",
       confirmDeleteAgent: (name: string) =>
-        `Delete ${name}? Its API keys will stop working. Existing calendar events will be kept but detached from this agent.`,
+        `Delete ${name}? Its API keys and calendar events will be removed from this workspace.`,
       saving: "Saving...",
       disableAgent: "Disable agent",
       enableAgent: "Enable agent",
@@ -583,7 +583,7 @@ const dictionaries = {
       deletingAgent: "删除中...",
       deleteAgentError: "暂时无法删除 agent。",
       confirmDeleteAgent: (name: string) =>
-        `确定删除 ${name} 吗？它的 API key 会立即失效。已有日程会被保留，但不再归属于这个 agent。`,
+        `确定删除 ${name} 吗？它的 API key 和日程会从这个 workspace 中移除。`,
       saving: "保存中...",
       disableAgent: "禁用 agent",
       enableAgent: "启用 agent",

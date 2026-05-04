@@ -116,8 +116,8 @@ Current state:
   accidentally created agent after a confirmation prompt
 - lower-frequency controls such as disabling/re-enabling an agent and revoking
   API keys are kept inside a collapsed advanced access section
-- deleting an agent invalidates its API keys while preserving existing events as
-  owner-visible calendar history
+- deleting an agent removes its API keys and its calendar events from the
+  workspace after a confirmation prompt
 
 Why this matters:
 
