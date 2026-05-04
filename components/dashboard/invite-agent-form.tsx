@@ -132,7 +132,16 @@ export function InviteAgentForm({ locale, defaultTimezone, onDone }: InviteAgent
             </button>
           </div>
           <div className="invite-package-secondary-actions">
-            <button type="button" className="button secondary button-compact button-block" onClick={finishInviteFlow}>
+            <button
+              type="button"
+              className={[
+                "button button-compact button-block invite-done-button",
+                copyState === "prompt" ? "primary is-ready" : "secondary"
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onClick={finishInviteFlow}
+            >
               {copy.dashboard.inviteDone}
             </button>
           </div>

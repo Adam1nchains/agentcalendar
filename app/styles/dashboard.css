@@ -1109,6 +1109,10 @@
   box-shadow: none;
 }
 
+.invite-done-button.is-ready {
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+}
+
 .recovery-box {
   border: 1px solid rgba(180, 83, 9, 0.18);
   background: rgba(180, 83, 9, 0.08);
