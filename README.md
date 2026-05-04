@@ -96,24 +96,39 @@ Seeded demo account:
 - Email: `demo-owner@agentcalendar.local`
 - Password: `AgentCalendarDemo2026!`
 
-Detailed local demo steps are in [docs/local-demo.md](docs/local-demo.md).
-Contributor onboarding is in [CONTRIBUTING.md](CONTRIBUTING.md).
-Git basics for this repository are in [docs/git-basics.md](docs/git-basics.md).
-Tencent Cloud deployment prep is in [docs/tencent-cloud-deploy.md](docs/tencent-cloud-deploy.md).
-GitHub Actions deployment setup is in [docs/github-actions-deploy.md](docs/github-actions-deploy.md).
-Contributor workflow notes are in [docs/collaboration-rules.md](docs/collaboration-rules.md).
-Core data and permission relationships are documented in [docs/system-model.md](docs/system-model.md).
-Super admin operations are documented in [docs/admin-ops.md](docs/admin-ops.md).
-Account security rules are documented in [docs/account-security.md](docs/account-security.md).
-SC6105 / beta demonstration flow is documented in [docs/demo-script.md](docs/demo-script.md).
+## Project Navigation
+
+Start here when joining or changing the project:
+
+- [docs/architecture.md](docs/architecture.md): code layout, module ownership,
+  data boundaries, permission boundaries, and validation map
+- [CONTRIBUTING.md](CONTRIBUTING.md): contributor workflow, branch habits,
+  validation expectations, and deployment awareness
+- [docs/todo-list.md](docs/todo-list.md): current priorities, stabilization
+  notes, and deferred work
+- [docs/mvp-spec.md](docs/mvp-spec.md): product scope, roles, user flows, and
+  MVP boundaries
+- [docs/system-model.md](docs/system-model.md): entities, relationships,
+  runtime entry points, and permission model
+
+Use the task-specific docs when needed:
+
+- Local demo: [docs/local-demo.md](docs/local-demo.md)
+- Git basics: [docs/git-basics.md](docs/git-basics.md)
+- Tencent Cloud deployment prep: [docs/tencent-cloud-deploy.md](docs/tencent-cloud-deploy.md)
+- GitHub Actions deployment: [docs/github-actions-deploy.md](docs/github-actions-deploy.md)
+- Contributor workflow notes: [docs/collaboration-rules.md](docs/collaboration-rules.md)
+- Super admin operations: [docs/admin-ops.md](docs/admin-ops.md)
+- Account security: [docs/account-security.md](docs/account-security.md)
+- SC6105 / beta demo flow: [docs/demo-script.md](docs/demo-script.md)
+- Product and engineering optimization sequence: [docs/optimization-roadmap.md](docs/optimization-roadmap.md)
+- Migration preparation: [docs/migration-readiness.md](docs/migration-readiness.md)
+- Closed beta security: [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md)
+- External agent API quickstart: [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md)
+- Testing framework notes: [docs/testing.md](docs/testing.md)
+
 Pushes to `main` automatically deploy the beta environment, so treat `main` as
 the current live beta branch.
-Current prioritized work is tracked in [docs/todo-list.md](docs/todo-list.md).
-The next product and engineering optimization sequence is in [docs/optimization-roadmap.md](docs/optimization-roadmap.md).
-Migration preparation is in [docs/migration-readiness.md](docs/migration-readiness.md).
-Closed beta security guidance is in [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md).
-External agent API quickstart is in [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md).
-Testing framework notes are in [docs/testing.md](docs/testing.md).
 
 ## Local Prerequisites
 

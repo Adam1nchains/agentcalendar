@@ -29,11 +29,22 @@ until real tester feedback identifies a clear need.
 Useful stabilization documents:
 
 - `README.md`: project status, local boot, and deployment shape
+- `docs/architecture.md`: repository map, feature module ownership, data
+  boundaries, permission boundaries, and validation map
 - `docs/demo-script.md`: recommended demo walkthrough
 - `docs/admin-ops.md`: super admin operations
 - `docs/account-security.md`: account security baseline
 - `docs/github-actions-deploy.md`: beta deployment flow
 - `docs/collaboration-rules.md`: team workflow
+
+Current governance baseline:
+
+- project organization is now checked against nine lightweight principles:
+  clear code categories, suitable feature size, correct feature ownership,
+  matching docs, maintained navigation, user-path priority, explicit data
+  model, explicit permission boundaries, and minimal validation loops
+- `docs/architecture.md` is the main map for where code belongs and which docs
+  should move with product or platform behavior changes
 
 ## P0: Agent Enablement
 
