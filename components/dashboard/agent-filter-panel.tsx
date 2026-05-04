@@ -44,17 +44,13 @@ export function AgentFilterPanel({
   }
 
   function handleToggle(agentId: string) {
-    if (!selectedAgentIds.length) {
-      updateFilter([agentId]);
-      return;
-    }
+    const current = selectedAgentIds.length ? selectedAgentIds : allAgentIds;
 
-    if (selectedAgentIds.length === 1 && selectedAgentIds[0] === agentId) {
+    if (current.length === 1 && current[0] === agentId) {
       updateFilter(allAgentIds);
       return;
     }
 
-    const current = selectedAgentIds.length ? selectedAgentIds : allAgentIds;
     const next = current.includes(agentId)
       ? current.filter((id) => id !== agentId)
       : [...current, agentId];

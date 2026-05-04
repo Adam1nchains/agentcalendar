@@ -130,7 +130,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           slug: agent.slug
         }))}
         defaultTimezone={session.user.timezone}
-        selectedAgentId={selectedAgentIds[0] ?? ""}
         locale={locale}
         monthLabel={monthLabel}
         todayKey={formatDayKey(now)}

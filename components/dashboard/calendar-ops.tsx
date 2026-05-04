@@ -47,7 +47,6 @@ type CalendarOpsProps = {
   events: CalendarEvent[];
   agents: AgentOption[];
   defaultTimezone: string;
-  selectedAgentId?: string;
   monthLabel: string;
   todayKey: string;
   previousMonthHref: Route;
@@ -97,7 +96,6 @@ export function CalendarOps({
   events,
   agents,
   defaultTimezone,
-  selectedAgentId,
   monthLabel,
   todayKey,
   previousMonthHref,
@@ -126,7 +124,7 @@ export function CalendarOps({
     setEditingEvent(null);
     setCreateDraft({
       dateKey,
-      agentId: selectedAgentId || "",
+      agentId: "",
       title: "",
       description: "",
       startAt,
