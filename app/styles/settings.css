@@ -69,6 +69,10 @@
   font-weight: 650;
 }
 
+.compact-settings-form {
+  padding-top: 2px;
+}
+
 .compact-notice {
   margin: 0;
 }

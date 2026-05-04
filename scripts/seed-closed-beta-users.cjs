@@ -26,12 +26,14 @@ async function main() {
 
     const user = await prisma.user.create({
       data: {
+        name: "User",
         email,
         passwordHash,
         timezone: TIMEZONE
       },
       select: {
         id: true,
+        name: true,
         email: true,
         timezone: true
       }
@@ -39,6 +41,7 @@ async function main() {
 
     issued.push({
       email: user.email,
+      name: user.name,
       password,
       timezone: user.timezone
     });

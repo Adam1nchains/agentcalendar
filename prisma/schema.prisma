@@ -9,7 +9,7 @@ datasource db {
 
 model User {
   id            String     @id @default(cuid())
-  name          String?
+  name          String?    @default("User")
   email         String     @unique
   emailVerified DateTime?
   image         String?

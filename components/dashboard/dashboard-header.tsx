@@ -4,6 +4,7 @@ import { type Locale, getDictionary } from "@/lib/i18n";
 
 type DashboardHeaderProps = {
   locale: Locale;
+  displayName: string;
   timezone: string;
   role: string;
   isSidebarCollapsed: boolean;
@@ -12,6 +13,7 @@ type DashboardHeaderProps = {
 
 export function DashboardHeader({
   locale,
+  displayName,
   timezone,
   role,
   isSidebarCollapsed,
@@ -51,6 +53,7 @@ export function DashboardHeader({
             {copy.common.adminConsole}
           </Link>
         ) : null}
+        <div className="session-chip">{displayName}</div>
         <div className="session-chip">{timezone}</div>
         <Link href="/settings" className="button secondary button-compact">
           {copy.common.settings}

@@ -7,6 +7,7 @@ import { getAgentApiHost } from "@/lib/config";
 import { getSuggestedTimezones } from "@/lib/timezone";
 import { TimezoneForm } from "@/components/settings/timezone-form";
 import { PasswordForm } from "@/components/settings/password-form";
+import { ProfileForm } from "@/components/settings/profile-form";
 
 function formatDateTime(value: Date, timezone: string, locale: string) {
   return new Intl.DateTimeFormat(locale, {
@@ -36,6 +37,7 @@ export default async function SettingsPage() {
   const user = await prisma.user.findUniqueOrThrow({
     where: { id: session.user.id },
     select: {
+      name: true,
       email: true,
       timezone: true,
       role: true,
@@ -47,6 +49,7 @@ export default async function SettingsPage() {
   const apiBaseUrl = getAgentApiBaseUrl();
   const quickstartUrl = `${apiBaseUrl}/api/agent/quickstart`;
   const timezones = getSuggestedTimezones(user.timezone);
+  const displayName = user.name?.trim() || "User";
 
   return (
     <main className="detail-shell settings-shell">
@@ -74,6 +77,10 @@ export default async function SettingsPage() {
           </div>
           <dl className="settings-list">
             <div>
+              <dt>{copy.settings.displayName}</dt>
+              <dd>{displayName}</dd>
+            </div>
+            <div>
               <dt>{copy.settings.email}</dt>
               <dd>{user.email}</dd>
             </div>
@@ -90,6 +97,7 @@ export default async function SettingsPage() {
               <dd>{formatDateTime(user.createdAt, user.timezone, intlLocale)}</dd>
             </div>
           </dl>
+          <ProfileForm locale={locale} currentName={displayName} />
         </article>
 
         <article className="panel settings-card">

@@ -81,6 +81,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   return (
     <DashboardWorkspace
       locale={locale}
+      displayName={session.user.name?.trim() || "User"}
       timezone={session.user.timezone}
       role={session.user.role}
       sidebar={

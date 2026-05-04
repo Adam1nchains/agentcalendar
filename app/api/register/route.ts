@@ -106,12 +106,14 @@ export async function POST(request: Request) {
   try {
     const user = await prisma.user.create({
       data: {
+        name: "User",
         email: parsed.data.email,
         passwordHash,
         timezone: parsed.data.timezone
       },
       select: {
         id: true,
+        name: true,
         email: true,
         timezone: true
       }

@@ -6,6 +6,7 @@ import { type Locale } from "@/lib/i18n";
 
 type DashboardWorkspaceProps = {
   locale: Locale;
+  displayName: string;
   timezone: string;
   role: string;
   sidebar: ReactNode;
@@ -16,6 +17,7 @@ const SIDEBAR_STORAGE_KEY = "agentcalendar:sidebar-collapsed";
 
 export function DashboardWorkspace({
   locale,
+  displayName,
   timezone,
   role,
   sidebar,
@@ -57,6 +59,7 @@ export function DashboardWorkspace({
     >
       <DashboardHeader
         locale={locale}
+        displayName={displayName}
         timezone={timezone}
         role={role}
         isSidebarCollapsed={isSidebarCollapsed}
