@@ -80,10 +80,13 @@ POST   /api/agent/events/upsert
 - `to`
 - `externalRef`
 
+`from` and `to` must be full ISO-8601 datetimes. If you use a timezone offset
+with a plus sign in a URL query, encode `+` as `%2B`, or use `Z` time.
+
 Example:
 
 ```text
-GET /api/agent/events?from=2026-03-12T00:00:00+08:00&to=2026-03-12T23:59:59+08:00
+GET /api/agent/events?from=2026-03-11T16:00:00Z&to=2026-03-12T15:59:59Z
 ```
 
 ## Event Fields

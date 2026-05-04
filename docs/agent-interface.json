@@ -52,6 +52,11 @@
         "externalRef": "string|null",
         "status": "scheduled|completed|cancelled",
         "metadata": "object|null"
+      },
+      "queryFields": {
+        "from": "ISO-8601 datetime with timezone or Z; URL-encode plus signs as %2B",
+        "to": "ISO-8601 datetime with timezone or Z; must be after from when both are supplied",
+        "externalRef": "string"
       }
     }
   }

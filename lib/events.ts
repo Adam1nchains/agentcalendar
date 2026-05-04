@@ -28,6 +28,21 @@ function validateDateRange(
   }
 }
 
+function validateListDateRange(
+  value: { from?: string; to?: string },
+  ctx: z.RefinementCtx
+) {
+  if (value.from && value.to) {
+    if (new Date(value.from) >= new Date(value.to)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "from must be before to",
+        path: ["to"]
+      });
+    }
+  }
+}
+
 export const ownerEventCreateSchema = agentEventCreateShape
   .extend({
     agentId: z.string().trim().max(191).optional().nullable()
@@ -36,6 +51,14 @@ export const ownerEventCreateSchema = agentEventCreateShape
 
 export const agentEventCreateSchema = agentEventCreateShape
   .superRefine(validateDateRange);
+
+export const agentEventListQuerySchema = z
+  .object({
+    from: isoDateTime.optional(),
+    to: isoDateTime.optional(),
+    externalRef: z.string().trim().max(191).optional()
+  })
+  .superRefine(validateListDateRange);
 
 export const agentEventUpdateSchema = agentEventCreateShape
   .partial()

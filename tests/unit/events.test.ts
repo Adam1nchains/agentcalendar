@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   agentEventCreateSchema,
+  agentEventListQuerySchema,
   agentEventUpdateSchema,
   ownerEventCreateSchema
 } from "@/lib/events";
@@ -60,5 +61,31 @@ describe("event schemas", () => {
         endAt: "2026-03-12T10:00:00+08:00"
       }).success
     ).toBe(false);
+  });
+
+  it("validates agent event list query ranges before routes build Prisma dates", () => {
+    expect(
+      agentEventListQuerySchema.safeParse({
+        from: "2026-03-12T09:00:00+08:00",
+        to: "2026-03-12T11:00:00+08:00",
+        externalRef: "openclaw-demo-001"
+      }).success
+    ).toBe(true);
+
+    expect(
+      agentEventListQuerySchema.safeParse({
+        from: "not-a-date"
+      }).success
+    ).toBe(false);
+
+    const reversed = agentEventListQuerySchema.safeParse({
+      from: "2026-03-12T11:00:00+08:00",
+      to: "2026-03-12T09:00:00+08:00"
+    });
+
+    expect(reversed.success).toBe(false);
+    if (!reversed.success) {
+      expect(reversed.error.issues[0]?.message).toBe("from must be before to");
+    }
   });
 });

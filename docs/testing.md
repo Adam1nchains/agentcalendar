@@ -83,6 +83,8 @@ Verifies that:
   events
 - partial updates remain flexible but still validate date range when both dates
   are supplied
+- agent event list query parameters are validated before routes build Prisma
+  date filters, so malformed `from`/`to` values return a controlled `400`
 
 ### Rate Limiting
 

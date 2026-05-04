@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { authenticateAgentRequest } from "@/lib/agent-auth";
-import { agentEventCreateSchema } from "@/lib/events";
+import { agentEventCreateSchema, agentEventListQuerySchema } from "@/lib/events";
 import { getAgentApiRateLimitConfig } from "@/lib/config";
 import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
@@ -31,9 +31,22 @@ export async function GET(request: Request) {
   }
 
   const { searchParams } = new URL(request.url);
-  const from = searchParams.get("from");
-  const to = searchParams.get("to");
-  const externalRef = searchParams.get("externalRef");
+  const parsedQuery = agentEventListQuerySchema.safeParse({
+    from: searchParams.get("from") ?? undefined,
+    to: searchParams.get("to") ?? undefined,
+    externalRef: searchParams.get("externalRef") ?? undefined
+  });
+
+  if (!parsedQuery.success) {
+    return NextResponse.json(
+      {
+        error: parsedQuery.error.issues[0]?.message ?? "Invalid event query."
+      },
+      { status: 400, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
+  const { from, to, externalRef } = parsedQuery.data;
 
   const events = await prisma.event.findMany({
     where: {

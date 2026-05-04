@@ -51,6 +51,9 @@ Current governance baseline:
 - the dashboard agent shell has been renamed from the old filter-only language
   to `components/dashboard/agents-panel.tsx`, matching its current combined
   visibility and management responsibility
+- agent event list queries now share explicit validation for `from`, `to`, and
+  `externalRef`, keeping malformed external-agent requests on the safe `400`
+  path instead of leaking into route-specific date handling
 
 ## P0: Agent Enablement
 
