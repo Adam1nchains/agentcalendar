@@ -231,7 +231,6 @@ const dictionaries = {
       copyNow: "Copy this key now.",
       copyAction: "Copy",
       copied: "Copied",
-      prefixStored: (prefix: string) => `Prefix stored in database: ${prefix}`,
       keyNextStep:
         "Next step: update the agent runtime with this new key, then revoke any older keys still in circulation.",
       copyKeySetupPrompt: "Copy prompt with key",
@@ -571,7 +570,6 @@ const dictionaries = {
       copyNow: "请立即复制这把 key。",
       copyAction: "复制",
       copied: "已复制",
-      prefixStored: (prefix: string) => `数据库中保存的前缀：${prefix}`,
       keyNextStep: "下一步：把这把新 key 更新到 agent runtime，然后撤销仍在流通的旧 key。",
       copyKeySetupPrompt: "复制带 key 的提示词",
       issueApiKey: "创建 API key",

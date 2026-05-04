@@ -131,7 +131,6 @@ export function InviteAgentForm({ locale, defaultTimezone, onDone }: InviteAgent
               {copyState === "prompt" ? copy.dashboard.copied : copy.dashboard.copyAgentInvitePrompt}
             </button>
           </div>
-          <p>{copy.dashboard.prefixStored(invitePackage.apiKey.keyPrefix)}</p>
           <div className="invite-package-secondary-actions">
             <button type="button" className="button secondary button-compact button-block" onClick={finishInviteFlow}>
               {copy.dashboard.inviteDone}
