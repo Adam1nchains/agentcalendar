@@ -1,8 +1,8 @@
 import type { Route } from "next";
 import { requireUserSession } from "@/lib/auth";
 import { DashboardActivityPanels } from "@/components/dashboard/dashboard-activity-panels";
-import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
 import {
   addMonths,
@@ -79,14 +79,11 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   };
 
   return (
-    <main className="dashboard-shell dashboard-stage">
-      <DashboardHeader
-        locale={locale}
-        timezone={session.user.timezone}
-        role={session.user.role}
-      />
-
-      <section className="dashboard-layout">
+    <DashboardWorkspace
+      locale={locale}
+      timezone={session.user.timezone}
+      role={session.user.role}
+      sidebar={
         <DashboardSidebar
           locale={locale}
           timezone={session.user.timezone}
@@ -97,62 +94,60 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           closedEventCount={closedEvents.length}
           upcomingEvents={upcomingEvents}
         />
+      }
+    >
+      <CalendarOps
+        days={days.map((day) => ({
+          date: day.date.toISOString(),
+          key: day.key,
+          inCurrentMonth: day.inCurrentMonth
+        }))}
+        weekDays={weekDays}
+        events={calendarEvents.map((event) => ({
+          id: event.id,
+          title: event.title,
+          description: event.description,
+          status: event.status,
+          startAt: event.startAt.toISOString(),
+          endAt: event.endAt.toISOString(),
+          timezone: event.timezone,
+          externalRef: event.externalRef,
+          metadataJson:
+            event.metadataJson && typeof event.metadataJson === "object" && !Array.isArray(event.metadataJson)
+              ? (event.metadataJson as Record<string, unknown>)
+              : null,
+          agent: event.agent
+            ? {
+                id: event.agent.id,
+                name: event.agent.name,
+                slug: event.agent.slug
+              }
+            : null
+        }))}
+        agents={agents.map((agent) => ({
+          id: agent.id,
+          name: agent.name,
+          slug: agent.slug
+        }))}
+        defaultTimezone={session.user.timezone}
+        selectedAgentId={selectedAgentIds[0] ?? ""}
+        locale={locale}
+        monthLabel={monthLabel}
+        todayKey={formatDayKey(now)}
+        previousMonthHref={makeDashboardHref({
+          month: formatMonthKey(addMonths(monthStart, -1))
+        })}
+        nextMonthHref={makeDashboardHref({
+          month: formatMonthKey(addMonths(monthStart, 1))
+        })}
+        currentMonthHref={makeDashboardHref({ month: currentMonth })}
+      />
 
-        <div className="dashboard-main">
-          <CalendarOps
-            days={days.map((day) => ({
-              date: day.date.toISOString(),
-              key: day.key,
-              inCurrentMonth: day.inCurrentMonth
-            }))}
-            weekDays={weekDays}
-            events={calendarEvents.map((event) => ({
-              id: event.id,
-              title: event.title,
-              description: event.description,
-              status: event.status,
-              startAt: event.startAt.toISOString(),
-              endAt: event.endAt.toISOString(),
-              timezone: event.timezone,
-              externalRef: event.externalRef,
-              metadataJson:
-                event.metadataJson && typeof event.metadataJson === "object" && !Array.isArray(event.metadataJson)
-                  ? (event.metadataJson as Record<string, unknown>)
-                  : null,
-              agent: event.agent
-                ? {
-                    id: event.agent.id,
-                    name: event.agent.name,
-                    slug: event.agent.slug
-                  }
-                : null
-            }))}
-            agents={agents.map((agent) => ({
-              id: agent.id,
-              name: agent.name,
-              slug: agent.slug
-            }))}
-            defaultTimezone={session.user.timezone}
-            selectedAgentId={selectedAgentIds[0] ?? ""}
-            locale={locale}
-            monthLabel={monthLabel}
-            todayKey={formatDayKey(now)}
-            previousMonthHref={makeDashboardHref({
-              month: formatMonthKey(addMonths(monthStart, -1))
-            })}
-            nextMonthHref={makeDashboardHref({
-              month: formatMonthKey(addMonths(monthStart, 1))
-            })}
-            currentMonthHref={makeDashboardHref({ month: currentMonth })}
-          />
-
-          <DashboardActivityPanels
-            locale={locale}
-            recentChanges={recentChanges}
-            closedEvents={closedEvents}
-          />
-        </div>
-      </section>
-    </main>
+      <DashboardActivityPanels
+        locale={locale}
+        recentChanges={recentChanges}
+        closedEvents={closedEvents}
+      />
+    </DashboardWorkspace>
   );
 }

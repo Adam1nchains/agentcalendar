@@ -1,11 +1,14 @@
 @media (max-width: 1100px) {
   .hero-split,
-  .dashboard-layout,
   .settings-grid,
   .feature-grid-strong,
   .dashboard-monitor-grid,
   .detail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
   }
 
   .dashboard-sidebar {
@@ -19,12 +22,11 @@
 
 @media (max-width: 900px) {
   .dashboard-shell {
-    width: min(100%, calc(100% - 32px));
-    padding-top: 24px;
+    width: 100%;
+    padding-top: 0;
   }
 
   .hero,
-  .dashboard-topbar,
   .detail-header,
   .panel,
   .card,
@@ -32,7 +34,11 @@
     padding: 24px;
   }
 
-  .dashboard-topbar,
+  .dashboard-topbar {
+    min-height: 60px;
+    padding: 0 18px;
+  }
+
   .detail-header,
   .calendar-header,
   .panel-heading,
@@ -49,13 +55,24 @@
     align-items: center;
   }
 
-  .dashboard-topbar {
-    align-items: flex-start;
-    flex-direction: column;
+  .dashboard-layout {
+    width: min(100%, calc(100% - 32px));
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 16px;
+  }
+
+  .dashboard-shell.is-sidebar-collapsed .dashboard-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dashboard-shell.is-sidebar-collapsed .dashboard-sidebar {
+    display: none;
   }
 
   .dashboard-title-row {
-    display: grid;
+    display: flex;
     gap: 6px;
   }
 
@@ -108,15 +125,19 @@
   }
 
   .dashboard-shell {
-    width: min(100%, calc(100% - 20px));
-    padding-top: 18px;
+    width: 100%;
+    padding-top: 0;
   }
 
   .shell,
-  .dashboard-shell,
   .auth-shell,
   .detail-shell {
     padding: 24px 0 44px;
+  }
+
+  .dashboard-layout {
+    width: min(100%, calc(100% - 20px));
+    padding-top: 12px;
   }
 
   .hero h1,
@@ -129,11 +150,16 @@
   }
 
   .dashboard-topbar h1 {
-    font-size: clamp(1.8rem, 10vw, 2.6rem);
+    font-size: clamp(1.2rem, 7vw, 1.5rem);
   }
 
   .dashboard-title-group {
     gap: 10px;
+  }
+
+  .dashboard-demo-chip,
+  .dashboard-topbar .session-chip {
+    display: none;
   }
 
   .admin-metric-grid {

@@ -163,6 +163,8 @@ const dictionaries = {
       eyebrow: "Owner workspace",
       title: "Agent Calendar",
       demoVersion: "SC6105 demo version",
+      collapseSidebar: "Collapse sidebar",
+      expandSidebar: "Expand sidebar",
       signedInAs: (email: string) =>
         `Signed in as ${email}. Owners control access on the left, while the live calendar stays visible in the main field.`,
       ownerControls: "Owner controls",
@@ -504,6 +506,8 @@ const dictionaries = {
       eyebrow: "主人工作台",
       title: "Agent Calendar",
       demoVersion: "SC6105 demo version",
+      collapseSidebar: "收起侧栏",
+      expandSidebar: "展开侧栏",
       signedInAs: (email: string) =>
         `当前登录账户：${email}。左侧负责管理权限和 agent，右侧主区域保持实时日历视图。`,
       ownerControls: "主人控制",

@@ -6,18 +6,37 @@ type DashboardHeaderProps = {
   locale: Locale;
   timezone: string;
   role: string;
+  isSidebarCollapsed: boolean;
+  onToggleSidebar: () => void;
 };
 
 export function DashboardHeader({
   locale,
   timezone,
-  role
+  role,
+  isSidebarCollapsed,
+  onToggleSidebar
 }: DashboardHeaderProps) {
   const copy = getDictionary(locale);
 
   return (
-    <section className="dashboard-topbar">
+    <header className="dashboard-topbar">
       <div className="dashboard-title-group">
+        <button
+          type="button"
+          className="dashboard-menu-button"
+          aria-label={
+            isSidebarCollapsed
+              ? copy.dashboard.expandSidebar
+              : copy.dashboard.collapseSidebar
+          }
+          aria-pressed={isSidebarCollapsed}
+          onClick={onToggleSidebar}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         <div className="dashboard-title-content">
           <div className="dashboard-title-row">
             <h1>{copy.dashboard.title}</h1>
@@ -38,6 +57,6 @@ export function DashboardHeader({
         </Link>
         <SignOutButton locale={locale} compact />
       </div>
-    </section>
+    </header>
   );
 }
