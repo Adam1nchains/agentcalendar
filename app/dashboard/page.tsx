@@ -165,6 +165,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       <DashboardActivityPanels
         locale={locale}
         ownerLabel={ownerLabel}
+        timezone={session.user.timezone}
         recentChanges={recentChanges}
         closedEvents={closedEvents}
       />

@@ -19,22 +19,25 @@ type ActivityEvent = {
 type DashboardActivityPanelsProps = {
   locale: Locale;
   ownerLabel: string;
+  timezone: string;
   recentChanges: ActivityEvent[];
   closedEvents: ActivityEvent[];
 };
 
-function formatActivityTime(date: Date, intlLocale: string) {
+function formatActivityTime(date: Date, intlLocale: string, timezone: string) {
   return new Intl.DateTimeFormat(intlLocale, {
     month: "short",
     day: "numeric",
     hour: "2-digit",
-    minute: "2-digit"
+    minute: "2-digit",
+    timeZone: timezone
   }).format(date);
 }
 
 export function DashboardActivityPanels({
   locale,
   ownerLabel,
+  timezone,
   recentChanges,
   closedEvents
 }: DashboardActivityPanelsProps) {
@@ -56,7 +59,7 @@ export function DashboardActivityPanels({
             {recentChanges.map((event) => (
               <li key={event.id}>
                 <span className="activity-time">
-                  {formatActivityTime(event.updatedAt, intlLocale)}
+                  {formatActivityTime(event.updatedAt, intlLocale, timezone)}
                 </span>
                 <div>
                   <strong>
@@ -89,7 +92,7 @@ export function DashboardActivityPanels({
             {closedEvents.map((event) => (
               <li key={event.id}>
                 <span className="activity-time">
-                  {formatActivityTime(event.updatedAt, intlLocale)}
+                  {formatActivityTime(event.updatedAt, intlLocale, timezone)}
                 </span>
                 <div>
                   <strong>

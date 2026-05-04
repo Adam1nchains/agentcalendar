@@ -322,6 +322,8 @@ Current state:
   before the month title so month-name length does not affect control placement
 - agent calendar filtering now preserves owner-created personal events, so
   checking or unchecking agents only changes which agent-authored events appear
+- recent dashboard activity timestamps now render in the owner account timezone,
+  matching the rest of the calendar experience
 
 Why this matters:
 
