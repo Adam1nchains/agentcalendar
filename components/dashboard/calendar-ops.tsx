@@ -53,6 +53,7 @@ type CalendarOpsProps = {
   previousMonthHref: Route;
   nextMonthHref: Route;
   currentMonthHref: Route;
+  monthMotion: "prev" | "next" | "none";
 };
 
 type CreateDraft = {
@@ -102,7 +103,8 @@ export function CalendarOps({
   todayKey,
   previousMonthHref,
   nextMonthHref,
-  currentMonthHref
+  currentMonthHref,
+  monthMotion
 }: CalendarOpsProps) {
   const router = useRouter();
   const copy = getDictionary(locale);
@@ -207,6 +209,7 @@ export function CalendarOps({
         previousMonthHref={previousMonthHref}
         nextMonthHref={nextMonthHref}
         currentMonthHref={currentMonthHref}
+        monthMotion={monthMotion}
         onCreate={openCreate}
         onEdit={openEdit}
         onOpenDayAgenda={openDayAgenda}

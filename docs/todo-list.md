@@ -305,6 +305,8 @@ Current state:
   calendar surfaces instead of the internal `personal` fallback label
 - left-rail card headings now share one compact title layout, and agent names in
   the calendar-management list use lighter text weight
+- month navigation now adds a short directional slide/fade animation to the
+  calendar board while preserving reduced-motion accessibility
 
 Why this matters:
 

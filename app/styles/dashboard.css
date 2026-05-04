@@ -288,6 +288,11 @@
   .agent-invite-caret {
     transition: none;
   }
+
+  .calendar-motion-prev,
+  .calendar-motion-next {
+    animation: none;
+  }
 }
 
 .panel-rail {

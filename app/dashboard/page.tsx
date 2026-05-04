@@ -19,6 +19,7 @@ type DashboardPageProps = {
     status?: string;
     month?: string;
     filterAgents?: string;
+    motion?: string;
   }>;
 };
 
@@ -54,7 +55,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     new Intl.DateTimeFormat(intlLocale, { weekday: "short" }).format(day.date)
   );
   const makeDashboardHref = (
-    overrides: Partial<Record<"month", string>>
+    overrides: Partial<Record<"month" | "motion", string>>
   ): Route => {
     const nextParams = new URLSearchParams();
     const nextMonthParam = overrides.month ?? monthParam;
@@ -75,9 +76,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       nextParams.set("filterAgents", selectedAgentIds.join(","));
     }
 
+    if (overrides.motion) {
+      nextParams.set("motion", overrides.motion);
+    }
+
     const query = nextParams.toString();
     return (query ? `/dashboard?${query}` : "/dashboard") as Route;
   };
+  const monthMotion =
+    params?.motion === "prev" || params?.motion === "next" ? params.motion : "none";
 
   return (
     <DashboardWorkspace
@@ -138,12 +145,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         monthLabel={monthLabel}
         todayKey={formatDayKey(now)}
         previousMonthHref={makeDashboardHref({
-          month: formatMonthKey(addMonths(monthStart, -1))
+          month: formatMonthKey(addMonths(monthStart, -1)),
+          motion: "prev"
         })}
         nextMonthHref={makeDashboardHref({
-          month: formatMonthKey(addMonths(monthStart, 1))
+          month: formatMonthKey(addMonths(monthStart, 1)),
+          motion: "next"
         })}
         currentMonthHref={makeDashboardHref({ month: currentMonth })}
+        monthMotion={monthMotion}
       />
 
       <DashboardActivityPanels

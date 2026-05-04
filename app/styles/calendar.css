@@ -76,6 +76,38 @@
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
 }
 
+.calendar-motion-prev {
+  animation: calendar-slide-prev 150ms ease-out both;
+}
+
+.calendar-motion-next {
+  animation: calendar-slide-next 150ms ease-out both;
+}
+
+@keyframes calendar-slide-prev {
+  from {
+    opacity: 0.72;
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes calendar-slide-next {
+  from {
+    opacity: 0.72;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

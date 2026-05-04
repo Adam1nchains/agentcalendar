@@ -37,6 +37,7 @@ type CalendarGridProps<TEvent extends CalendarGridEvent> = {
   previousMonthHref: Route;
   nextMonthHref: Route;
   currentMonthHref: Route;
+  monthMotion: "prev" | "next" | "none";
   onCreate: (dateKey: string) => void;
   onEdit: (event: TEvent) => void;
   onOpenDayAgenda: (dateKey: string, events: TEvent[]) => void;
@@ -60,6 +61,7 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
   previousMonthHref,
   nextMonthHref,
   currentMonthHref,
+  monthMotion,
   onCreate,
   onEdit,
   onOpenDayAgenda
@@ -107,7 +109,16 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
         </Link>
       </div>
       <p className="calendar-hint">{copy.dashboard.calendarHint}</p>
-      <div className="calendar-board">
+      <div
+        key={`${monthLabel}-${monthMotion}`}
+        className={[
+          "calendar-board",
+          monthMotion === "prev" ? "calendar-motion-prev" : "",
+          monthMotion === "next" ? "calendar-motion-next" : ""
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <div className="calendar-weekdays">
           {weekDays.map((label) => (
             <span key={label}>{label}</span>
