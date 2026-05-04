@@ -246,7 +246,6 @@ export async function loadDashboardData({
     })
   ]);
 
-  const selectedAgents = agents.filter((agent) => selectedAgentIds.includes(agent.id));
   const scheduledThisMonthCount = calendarEvents.filter(
     (event) => event.status === "scheduled"
   ).length;
@@ -265,7 +264,6 @@ export async function loadDashboardData({
     upcomingEvents,
     recentChanges,
     closedEvents,
-    selectedAgents,
     scheduledThisMonthCount
   };
 }

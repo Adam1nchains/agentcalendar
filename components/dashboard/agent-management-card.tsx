@@ -47,28 +47,18 @@ export function AgentManagementCard({
             </label>
           ) : null}
           <div className="agent-identity">
-            <div className="agent-name-row">
+            <div className="agent-name-status-row">
               <EditableAgentName locale={locale} agentId={agent.id} name={agent.name} />
+              <p className={`agent-status-line status-${agent.status}`}>
+                <span aria-hidden="true" />
+                {statusLabel}
+              </p>
             </div>
-            <p className={`agent-status-line status-${agent.status}`}>
-              <span aria-hidden="true" />
-              {statusLabel}
-            </p>
-            <p className="agent-slug">
-              {copy.dashboard.agentMeta(agent._count.events, agent._count.apiKeys)}
-            </p>
           </div>
           <div className="agent-controls">
             <DeleteAgentButton locale={locale} agentId={agent.id} agentName={agent.name} />
           </div>
         </div>
-
-        <p className="agent-last-seen-line">
-          {copy.dashboard.lastSeen}:{" "}
-          <strong>
-            {formatActivityTimestamp(agent.lastSeenAt, intlLocale) ?? copy.dashboard.neverSeen}
-          </strong>
-        </p>
 
         {isReenabled ? (
           <p className="notice success inline-notice">{copy.dashboard.reenabled}</p>
@@ -79,6 +69,20 @@ export function AgentManagementCard({
             <span>{locale === "zh" ? "高级访问设置" : "Advanced access"}</span>
             <span aria-hidden="true">▾</span>
           </summary>
+          <div className="agent-advanced-meta">
+            <span>
+              {locale === "zh" ? "日程" : "Events"} <strong>{agent._count.events}</strong>
+            </span>
+            <span>
+              API keys <strong>{agent._count.apiKeys}</strong>
+            </span>
+            <span>
+              {copy.dashboard.lastSeen}{" "}
+              <strong>
+                {formatActivityTimestamp(agent.lastSeenAt, intlLocale) ?? copy.dashboard.neverSeen}
+              </strong>
+            </span>
+          </div>
           <div className="agent-section">
             <div className="agent-section-heading">
               <strong>{locale === "zh" ? "写入权限" : "Write access"}</strong>

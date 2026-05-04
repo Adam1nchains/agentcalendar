@@ -40,7 +40,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     upcomingEvents,
     recentChanges,
     closedEvents,
-    selectedAgents,
     scheduledThisMonthCount
   } = await loadDashboardData({
     userId: session.user.id,
@@ -94,7 +93,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           monthLabel={monthLabel}
           agents={agents}
           selectedAgentIds={selectedAgentIds}
-          selectedAgents={selectedAgents}
           scheduledThisMonthCount={scheduledThisMonthCount}
           closedEventCount={closedEvents.length}
           upcomingEvents={upcomingEvents}

@@ -22,10 +22,6 @@ type DashboardSidebarProps = {
   monthLabel: string;
   agents: SidebarAgent[];
   selectedAgentIds: string[];
-  selectedAgents: {
-    id: string;
-    name: string;
-  }[];
   scheduledThisMonthCount: number;
   closedEventCount: number;
   upcomingEvents: SidebarEvent[];
@@ -38,7 +34,6 @@ export function DashboardSidebar({
   monthLabel,
   agents,
   selectedAgentIds,
-  selectedAgents,
   scheduledThisMonthCount,
   closedEventCount,
   upcomingEvents,
@@ -78,15 +73,6 @@ export function DashboardSidebar({
           intlLocale={intlLocale}
           enabledAgentId={enabledAgentId}
         />
-        <p className="empty-state">
-          {selectedAgents.length === 1
-            ? copy.dashboard.viewingOnly(selectedAgents[0].name)
-            : selectedAgents.length > 1
-              ? (locale === "zh"
-                  ? `当前查看 ${selectedAgents.length} 个 agent 的组合日程。`
-                  : `Viewing the combined schedule for ${selectedAgents.length} agents.`)
-              : copy.dashboard.viewingAll}
-        </p>
       </article>
 
       <article className="panel panel-rail">

@@ -319,6 +319,13 @@
   font-weight: 700;
 }
 
+.filter-panel-summary .session-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
 .filter-panel-summary::-webkit-details-marker {
   display: none;
 }
@@ -530,8 +537,8 @@
 
 .agent-surface {
   display: grid;
-  gap: 8px;
-  padding: 10px;
+  gap: 9px;
+  padding: 10px 10px 9px;
   border: 1px solid var(--line);
   border-left: 0;
   border-radius: 6px;
@@ -564,13 +571,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px;
-  align-items: start;
+  align-items: center;
 }
 
 .agent-card-header {
-  grid-template-columns: 24px minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: start;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 9px;
 }
 
 .key-row {
@@ -606,11 +612,11 @@
 
 .agent-card .agent-action-button {
   min-width: 0;
-  min-height: 32px;
-  padding: 0 10px;
+  min-height: 30px;
+  padding: 0 9px;
   border-color: rgba(185, 28, 28, 0.12);
   background: rgba(185, 28, 28, 0.04);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 850;
 }
 
@@ -620,7 +626,7 @@
   justify-content: center;
   align-self: center;
   width: 22px;
-  height: 28px;
+  height: 24px;
 }
 
 .agent-calendar-toggle input {
@@ -639,11 +645,18 @@
   gap: 4px;
 }
 
-.agent-name-row {
+.agent-name-row,
+.agent-name-status-row {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
+}
+
+.agent-name-status-row {
+  min-width: 0;
+  flex-wrap: wrap;
+  row-gap: 3px;
 }
 
 .agent-name-row strong,
@@ -662,7 +675,7 @@
   color: var(--ink);
   cursor: text;
   font: inherit;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 900;
   line-height: 1.18;
   text-align: left;
@@ -693,22 +706,14 @@
   font-weight: 850;
 }
 
-.agent-slug {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 750;
-  letter-spacing: 0.02em;
-}
-
 .agent-status-line {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   width: fit-content;
   margin: 0;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -723,19 +728,6 @@
 
 .agent-status-line.status-disabled span {
   background: #b45309;
-}
-
-.agent-last-seen-line {
-  margin: 0;
-  color: var(--muted);
-  padding-left: 34px;
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-.agent-last-seen-line strong {
-  color: var(--ink);
-  font-weight: 850;
 }
 
 .agent-advanced-details {
@@ -766,6 +758,31 @@
 
 .agent-advanced-details[open] summary span:last-child {
   transform: rotate(180deg);
+}
+
+.agent-advanced-meta {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 8px 9px;
+  border-radius: 5px;
+  background: rgba(248, 250, 252, 0.92);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 760;
+}
+
+.agent-advanced-meta span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.agent-advanced-meta strong {
+  color: var(--ink);
+  font-weight: 850;
+  text-align: right;
 }
 
 .agent-advanced-details .agent-section {
