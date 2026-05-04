@@ -31,6 +31,7 @@ type DashboardSidebarProps = {
   miniCalendarDays: SidebarCalendarDay[];
   todayKey: string;
   agents: SidebarAgent[];
+  isAgentFilterActive: boolean;
   selectedAgentIds: string[];
   scheduledThisMonthCount: number;
   closedEventCount: number;
@@ -46,6 +47,7 @@ export function DashboardSidebar({
   miniCalendarDays,
   todayKey,
   agents,
+  isAgentFilterActive,
   selectedAgentIds,
   scheduledThisMonthCount,
   closedEventCount,
@@ -88,6 +90,7 @@ export function DashboardSidebar({
         <AgentFilterPanel
           locale={locale}
           agents={agents}
+          isAgentFilterActive={isAgentFilterActive}
           selectedAgentIds={selectedAgentIds}
           intlLocale={intlLocale}
         />

@@ -5,11 +5,13 @@ import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AgentManagementCard } from "@/components/dashboard/agent-management-card";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
+import { EMPTY_AGENT_FILTER_VALUE } from "@/lib/dashboard-filter";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
 type AgentFilterPanelProps = {
   locale: Locale;
   agents: AgentManagementAgent[];
+  isAgentFilterActive: boolean;
   selectedAgentIds: string[];
   intlLocale: string;
 };
@@ -17,6 +19,7 @@ type AgentFilterPanelProps = {
 export function AgentFilterPanel({
   locale,
   agents,
+  isAgentFilterActive,
   selectedAgentIds,
   intlLocale
 }: AgentFilterPanelProps) {
@@ -27,29 +30,26 @@ export function AgentFilterPanel({
   const selectedSet = useMemo(() => new Set(selectedAgentIds), [selectedAgentIds]);
   const allAgentIds = useMemo(() => agents.map((agent) => agent.id), [agents]);
   const visibleSelectedSet = useMemo(
-    () => (selectedAgentIds.length ? selectedSet : new Set(allAgentIds)),
-    [allAgentIds, selectedAgentIds.length, selectedSet]
+    () => (isAgentFilterActive ? selectedSet : new Set(allAgentIds)),
+    [allAgentIds, isAgentFilterActive, selectedSet]
   );
 
   function updateFilter(nextSelectedIds: string[]) {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (nextSelectedIds.length && nextSelectedIds.length < agents.length) {
-      params.set("filterAgents", nextSelectedIds.join(","));
-    } else {
+    if (nextSelectedIds.length === agents.length) {
       params.delete("filterAgents");
+    } else if (!nextSelectedIds.length) {
+      params.set("filterAgents", EMPTY_AGENT_FILTER_VALUE);
+    } else {
+      params.set("filterAgents", nextSelectedIds.join(","));
     }
 
     router.push((params.toString() ? `${pathname}?${params.toString()}` : pathname) as Route);
   }
 
   function handleToggle(agentId: string) {
-    const current = selectedAgentIds.length ? selectedAgentIds : allAgentIds;
-
-    if (current.length === 1 && current[0] === agentId) {
-      updateFilter(allAgentIds);
-      return;
-    }
+    const current = isAgentFilterActive ? selectedAgentIds : allAgentIds;
 
     const next = current.includes(agentId)
       ? current.filter((id) => id !== agentId)
@@ -63,7 +63,7 @@ export function AgentFilterPanel({
       <div className="filter-panel-summary">
         <h2>{copy.dashboard.agentCalendars}</h2>
         <span className="session-chip">
-          {selectedAgentIds.length ? selectedAgentIds.length : copy.dashboard.allAgents}
+          {isAgentFilterActive ? selectedAgentIds.length : copy.dashboard.allAgents}
         </span>
       </div>
       <div className="filter-panel-actions">
