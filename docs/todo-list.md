@@ -322,8 +322,9 @@ Current state:
   before the month title so month-name length does not affect control placement
 - agent calendar filtering now preserves owner-created personal events, so
   checking or unchecking agents only changes which agent-authored events appear
-- recent dashboard activity timestamps now render in the owner account timezone,
-  matching the rest of the calendar experience
+- the dashboard no longer renders separate `Recent movement` and
+  `Completed trail` panels, keeping the main surface closer to conventional
+  calendar products such as Google Calendar and Outlook Calendar
 
 Why this matters:
 

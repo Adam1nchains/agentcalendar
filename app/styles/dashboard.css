@@ -627,17 +627,10 @@
   font-size: 0.84rem;
 }
 
-.event-list span,
-.activity-list .activity-time {
+.event-list span {
   min-width: 60px;
   color: var(--accent-strong);
   font-weight: 700;
-}
-
-.activity-list .activity-time {
-  min-width: 118px;
-  font-size: 0.82rem;
-  line-height: 1.4;
 }
 
 .event-list .upcoming-time {

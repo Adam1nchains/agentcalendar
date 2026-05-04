@@ -208,8 +208,7 @@ main {
 
 .card-grid,
 .dashboard-grid,
-.detail-grid,
-.dashboard-monitor-grid {
+.detail-grid {
   display: grid;
   gap: 18px;
 }

@@ -1,6 +1,5 @@
 import type { Route } from "next";
 import { requireUserSession } from "@/lib/auth";
-import { DashboardActivityPanels } from "@/components/dashboard/dashboard-activity-panels";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace";
 import { CalendarOps } from "@/components/dashboard/calendar-ops";
@@ -39,8 +38,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     agents,
     calendarEvents,
     upcomingEvents,
-    recentChanges,
-    closedEvents,
+    closedEventCount,
     scheduledThisMonthCount
   } = await loadDashboardData({
     userId: session.user.id,
@@ -107,7 +105,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           agents={agents}
           selectedAgentIds={selectedAgentIds}
           scheduledThisMonthCount={scheduledThisMonthCount}
-          closedEventCount={closedEvents.length}
+          closedEventCount={closedEventCount}
           upcomingEvents={upcomingEvents}
         />
       }
@@ -160,14 +158,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         })}
         currentMonthHref={makeDashboardHref({ month: currentMonth })}
         monthMotion={monthMotion}
-      />
-
-      <DashboardActivityPanels
-        locale={locale}
-        ownerLabel={ownerLabel}
-        timezone={session.user.timezone}
-        recentChanges={recentChanges}
-        closedEvents={closedEvents}
       />
     </DashboardWorkspace>
   );

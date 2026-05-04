@@ -139,8 +139,7 @@ export async function loadDashboardData({
     agents,
     calendarEvents,
     upcomingEvents,
-    recentChanges,
-    closedEvents
+    closedEventCount
   ] = await Promise.all([
     prisma.agent.findMany({
       where: {
@@ -210,44 +209,11 @@ export async function loadDashboardData({
         }
       }
     }),
-    prisma.event.findMany({
-      where: eventWhere,
-      orderBy: {
-        updatedAt: "desc"
-      },
-      take: 6,
-      select: {
-        id: true,
-        title: true,
-        status: true,
-        updatedAt: true,
-        agent: {
-          select: {
-            name: true
-          }
-        }
-      }
-    }),
-    prisma.event.findMany({
+    prisma.event.count({
       where: {
         ...eventWhere,
         status: {
           in: ["completed", "cancelled"]
-        }
-      },
-      orderBy: {
-        updatedAt: "desc"
-      },
-      take: 6,
-      select: {
-        id: true,
-        title: true,
-        status: true,
-        updatedAt: true,
-        agent: {
-          select: {
-            name: true
-          }
         }
       }
     })
@@ -269,8 +235,7 @@ export async function loadDashboardData({
     agents,
     calendarEvents,
     upcomingEvents,
-    recentChanges,
-    closedEvents,
+    closedEventCount,
     scheduledThisMonthCount
   };
 }

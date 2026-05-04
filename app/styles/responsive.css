@@ -2,7 +2,6 @@
   .hero-split,
   .settings-grid,
   .feature-grid-strong,
-  .dashboard-monitor-grid,
   .detail-grid {
     grid-template-columns: 1fr;
   }
