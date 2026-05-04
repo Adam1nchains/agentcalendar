@@ -11,8 +11,7 @@ import { getUserSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const inviteAgentSchema = z.object({
-  name: z.string().trim().min(2).max(50),
-  keyName: z.string().trim().min(2).max(50).optional()
+  name: z.string().trim().min(2).max(50)
 });
 
 export async function POST(request: Request) {
@@ -27,7 +26,7 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Agent name and key name must be between 2 and 50 characters." },
+      { error: "Agent name must be between 2 and 50 characters." },
       { status: 400 }
     );
   }
@@ -53,7 +52,7 @@ export async function POST(request: Request) {
     const createdKey = await tx.apiKey.create({
       data: {
         agentId: createdAgent.id,
-        name: parsed.data.keyName ?? "Primary integration key",
+        name: "Primary integration key",
         keyPrefix: keyPrefix(rawKey),
         keyHash: hashApiKey(rawKey)
       },

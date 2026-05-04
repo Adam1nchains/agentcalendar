@@ -85,6 +85,9 @@ Current state:
   lower-value standalone copy-key button; owners use the single prompt-copy
   action as the recommended handoff path, followed by one explicit `Done`
   action
+- the invite dropdown no longer repeats the primary `Invite an agent` label and
+  no longer asks owners to name an API key; the system assigns the default key
+  name behind the scenes
 - the `Agent calendars` list now shows only useful counts under each agent name
   and treats an agent click from `All agents` mode as a focus action for that
   one agent

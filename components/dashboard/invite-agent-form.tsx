@@ -51,14 +51,13 @@ export function InviteAgentForm({ locale, defaultTimezone, onDone }: InviteAgent
     const form = event.currentTarget;
     const formData = new FormData(form);
     const name = String(formData.get("name") ?? "");
-    const keyName = String(formData.get("keyName") ?? "");
 
     const response = await fetch("/api/agents/invite", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ name, keyName })
+      body: JSON.stringify({ name })
     });
 
     const payload = (await response.json().catch(() => null)) as
@@ -108,7 +107,6 @@ export function InviteAgentForm({ locale, defaultTimezone, onDone }: InviteAgent
   return (
     <form className="stack-form compact invite-agent-form" onSubmit={handleSubmit}>
       <div className="agent-section-heading">
-        <strong>{copy.dashboard.inviteAgentTitle}</strong>
         <span>{copy.dashboard.inviteAgentBody}</span>
       </div>
       {error ? <p className="notice error">{error}</p> : null}
@@ -148,17 +146,6 @@ export function InviteAgentForm({ locale, defaultTimezone, onDone }: InviteAgent
               type="text"
               name="name"
               placeholder="openclaw"
-              minLength={2}
-              maxLength={50}
-              required
-            />
-          </label>
-          <label>
-            {copy.dashboard.apiKeyName}
-            <input
-              type="text"
-              name="keyName"
-              defaultValue={copy.dashboard.primaryIntegrationKey}
               minLength={2}
               maxLength={50}
               required
