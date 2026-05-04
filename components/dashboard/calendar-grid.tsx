@@ -93,7 +93,7 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
               aria-label={copy.dashboard.monthNavPrevious}
               scroll={false}
             >
-              {"<"}
+              <span className="calendar-chevron calendar-chevron-left" aria-hidden="true" />
             </Link>
             <Link
               href={nextMonthHref}
@@ -101,7 +101,7 @@ export function CalendarGrid<TEvent extends CalendarGridEvent>({
               aria-label={copy.dashboard.monthNavNext}
               scroll={false}
             >
-              {">"}
+              <span className="calendar-chevron calendar-chevron-right" aria-hidden="true" />
             </Link>
           </div>
           <h2>{monthLabel}</h2>
