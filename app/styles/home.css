@@ -57,24 +57,12 @@
   padding: 8px;
 }
 
-.hero-preview::before {
-  position: absolute;
-  inset: 12% 2% 4% 8%;
-  content: "";
-  border-radius: 32px;
-  background:
-    radial-gradient(circle at 30% 36%, rgba(45, 212, 191, 0.14), transparent 28%),
-    radial-gradient(circle at 72% 46%, rgba(37, 99, 235, 0.14), transparent 36%);
-  filter: blur(26px);
-}
-
 .hero-illustration {
   position: relative;
   z-index: 1;
   width: min(100%, 720px);
   max-height: 560px;
   object-fit: contain;
-  filter: drop-shadow(0 28px 46px rgba(37, 99, 235, 0.12));
 }
 
 .feature-grid-strong {

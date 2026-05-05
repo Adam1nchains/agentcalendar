@@ -273,6 +273,9 @@ Current state:
 - demo surface polish completed: the current-day calendar cell now uses a flat
   white background, the dashboard product title uses lighter text weight, and
   the landing page carries the `SC6105 DEMO VERSION` marker
+- follow-up visual flattening completed: the landing illustration no longer uses
+  CSS glow/shadow, the sign-in form relies on labels instead of placeholders,
+  and Settings now shares the dashboard's very light blue workspace background
 - event-modal navigation polish completed: ordinary dashboard users now stay in
   the inline event modal instead of being sent to a separate detail page, event
   time state is shown as a compact uppercase badge, and upcoming-event rows open

@@ -37,7 +37,6 @@ export function LoginForm({
           <input
             type="email"
             name="email"
-            placeholder={copy.login.emailPlaceholder}
             autoComplete="email"
             required
           />
@@ -47,7 +46,6 @@ export function LoginForm({
           <input
             type="password"
             name="password"
-            placeholder={copy.login.passwordPlaceholder}
             autoComplete="current-password"
             minLength={12}
             required

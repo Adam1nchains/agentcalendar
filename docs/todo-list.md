@@ -353,6 +353,9 @@ Current state:
 - demo surface polish completed: the current-day calendar cell now uses a flat
   white background, the dashboard product title is lighter, and the landing page
   now shows the `SC6105 DEMO VERSION` marker
+- follow-up visual flattening completed: the landing illustration no longer uses
+  CSS glow/shadow, the sign-in form uses labels without placeholder text, and
+  Settings now shares the dashboard's very light blue workspace background
 - owner-created personal events now show the owner's display name in dashboard
   calendar surfaces instead of the internal `personal` fallback label
 - left-rail card headings now share one compact title layout, and agent names in
