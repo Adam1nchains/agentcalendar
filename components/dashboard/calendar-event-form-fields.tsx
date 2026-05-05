@@ -1,12 +1,10 @@
 "use client";
 
+import {
+  type CalendarAgentOption,
+  type CalendarEventStatus
+} from "@/components/dashboard/calendar-model";
 import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
-
-type AgentOption = {
-  id: string;
-  name: string;
-  slug: string;
-};
 
 type EventFormValues = {
   agentId?: string;
@@ -16,14 +14,14 @@ type EventFormValues = {
   endAt: string;
   timezone: string;
   externalRef: string;
-  status: "scheduled" | "completed" | "cancelled";
+  status: CalendarEventStatus;
   metadataJson?: Record<string, unknown> | null;
 };
 
 type CalendarEventFormFieldsProps = {
   locale: Locale;
   values: EventFormValues;
-  agents?: AgentOption[];
+  agents?: CalendarAgentOption[];
   showAgentSelect?: boolean;
 };
 

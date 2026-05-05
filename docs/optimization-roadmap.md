@@ -342,15 +342,21 @@ Current state:
   `components/dashboard/calendar-day-agenda.tsx`
 - `components/dashboard/calendar-ops.tsx` still owns create/edit/day-agenda
   modal visibility and post-success refresh decisions
+- dashboard calendar types and local date helper functions now live in
+  `components/dashboard/calendar-model.ts`, so split calendar components share
+  one event/day/agent contract without adding a heavier state layer
 
 Recommended outcome:
 
 - keep `calendar-ops.tsx` as the calendar interaction coordinator for now
 - split further only if create/edit/day-agenda logic grows beyond reviewable
   size or starts causing merge conflicts
+- keep small view-model types in `calendar-model.ts` before duplicating them
+  across calendar grid, agenda, and event form components
 
 Completed split:
 
+- `components/dashboard/calendar-model.ts` completed
 - `components/dashboard/calendar-grid.tsx` completed
 - `components/dashboard/calendar-day-agenda.tsx` completed
 - `components/dashboard/calendar-modal.tsx` completed

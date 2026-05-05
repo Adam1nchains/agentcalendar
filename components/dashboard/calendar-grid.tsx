@@ -9,24 +9,12 @@ import {
   getIntlLocale,
   translateStatus
 } from "@/lib/i18n";
+import {
+  type CalendarEventSummary,
+  type CalendarGridDay
+} from "@/components/dashboard/calendar-model";
 
-type CalendarGridEvent = {
-  id: string;
-  title: string;
-  status: "scheduled" | "completed" | "cancelled";
-  startAt: string;
-  agent: {
-    name: string;
-  } | null;
-};
-
-type CalendarGridDay = {
-  date: string;
-  key: string;
-  inCurrentMonth: boolean;
-};
-
-type CalendarGridProps<TEvent extends CalendarGridEvent> = {
+type CalendarGridProps<TEvent extends CalendarEventSummary> = {
   locale: Locale;
   ownerLabel: string;
   days: CalendarGridDay[];
@@ -50,7 +38,7 @@ function toDateKey(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-export function CalendarGrid<TEvent extends CalendarGridEvent>({
+export function CalendarGrid<TEvent extends CalendarEventSummary>({
   locale,
   ownerLabel,
   days,

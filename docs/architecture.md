@@ -138,6 +138,8 @@ Use this quick guide before editing:
 - Change the main month calendar UI: start in
   `components/dashboard/calendar-ops.tsx` and
   `components/dashboard/calendar-grid.tsx`.
+- Change shared dashboard calendar event/day/agent types or local date helpers:
+  start in `components/dashboard/calendar-model.ts`.
 - Change the synchronized left-rail mini calendar: start in
   `components/dashboard/mini-calendar.tsx` and
   `components/dashboard/dashboard-sidebar.tsx`.

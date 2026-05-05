@@ -1,18 +1,9 @@
 "use client";
 
+import { type CalendarEventSummary } from "@/components/dashboard/calendar-model";
 import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
 
-type DayAgendaEvent = {
-  id: string;
-  title: string;
-  status: "scheduled" | "completed" | "cancelled";
-  startAt: string;
-  agent: {
-    name: string;
-  } | null;
-};
-
-type CalendarDayAgendaProps<TEvent extends DayAgendaEvent> = {
+type CalendarDayAgendaProps<TEvent extends CalendarEventSummary> = {
   locale: Locale;
   ownerLabel: string;
   dateKey: string;
@@ -21,7 +12,7 @@ type CalendarDayAgendaProps<TEvent extends DayAgendaEvent> = {
   onEdit: (event: TEvent) => void;
 };
 
-export function CalendarDayAgenda<TEvent extends DayAgendaEvent>({
+export function CalendarDayAgenda<TEvent extends CalendarEventSummary>({
   locale,
   ownerLabel,
   dateKey,

@@ -333,6 +333,9 @@ Current state:
   the calendar-management list use lighter text weight
 - month navigation now adds a short directional slide/fade animation to the
   calendar board while preserving reduced-motion accessibility
+- split calendar components now share dashboard-facing event, day, agent, and
+  draft types through `components/dashboard/calendar-model.ts`, reducing
+  duplicate type definitions without adding another state-management layer
 - the owner snapshot card now includes a synchronized mini month calendar above
   the existing agent and schedule counts
 - the synchronized mini month calendar now lives in

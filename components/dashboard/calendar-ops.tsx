@@ -8,45 +8,24 @@ import { CalendarDayAgenda } from "@/components/dashboard/calendar-day-agenda";
 import { CalendarEventFormFields } from "@/components/dashboard/calendar-event-form-fields";
 import { CalendarGrid } from "@/components/dashboard/calendar-grid";
 import { CalendarModal } from "@/components/dashboard/calendar-modal";
+import {
+  type CalendarAgentOption,
+  type CalendarCreateDraft,
+  type CalendarEventDetail,
+  type CalendarGridDay,
+  startEndDraftFromDate,
+  toDateTimeLocalValue
+} from "@/components/dashboard/calendar-model";
 import { useCalendarEventActions } from "@/components/dashboard/use-calendar-event-actions";
 import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
-
-type AgentOption = {
-  id: string;
-  name: string;
-  slug: string;
-};
-
-type CalendarEvent = {
-  id: string;
-  title: string;
-  description: string | null;
-  status: "scheduled" | "completed" | "cancelled";
-  startAt: string;
-  endAt: string;
-  timezone: string;
-  externalRef: string | null;
-  metadataJson: Record<string, unknown> | null;
-  agent: {
-    id: string;
-    name: string;
-    slug: string;
-  } | null;
-};
-
-type CalendarDay = {
-  date: string;
-  key: string;
-  inCurrentMonth: boolean;
-};
 
 type CalendarOpsProps = {
   locale: Locale;
   ownerLabel: string;
-  days: CalendarDay[];
+  days: CalendarGridDay[];
   weekDays: string[];
-  events: CalendarEvent[];
-  agents: AgentOption[];
+  events: CalendarEventDetail[];
+  agents: CalendarAgentOption[];
   defaultTimezone: string;
   monthLabel: string;
   todayKey: string;
@@ -56,40 +35,10 @@ type CalendarOpsProps = {
   monthMotion: "prev" | "next" | "none";
 };
 
-type CreateDraft = {
-  dateKey: string;
-  agentId: string;
-  title: string;
-  description: string;
-  startAt: string;
-  endAt: string;
-  timezone: string;
-  externalRef: string;
-  status: "scheduled" | "completed" | "cancelled";
-};
-
 type DayAgenda = {
   dateKey: string;
-  events: CalendarEvent[];
+  events: CalendarEventDetail[];
 };
-
-function toDateTimeLocalValue(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  return `${year}-${month}-${day}T${hours}:${minutes}`;
-}
-
-function startEndDraftFromDate(dateKey: string) {
-  const start = new Date(`${dateKey}T09:00:00`);
-  const end = new Date(`${dateKey}T10:00:00`);
-  return {
-    startAt: toDateTimeLocalValue(start),
-    endAt: toDateTimeLocalValue(end)
-  };
-}
 
 export function CalendarOps({
   locale,
@@ -109,8 +58,8 @@ export function CalendarOps({
   const router = useRouter();
   const copy = getDictionary(locale);
   const intlLocale = getIntlLocale(locale);
-  const [createDraft, setCreateDraft] = useState<CreateDraft | null>(null);
-  const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+  const [createDraft, setCreateDraft] = useState<CalendarCreateDraft | null>(null);
+  const [editingEvent, setEditingEvent] = useState<CalendarEventDetail | null>(null);
   const [dayAgenda, setDayAgenda] = useState<DayAgenda | null>(null);
   const {
     error,
@@ -139,14 +88,14 @@ export function CalendarOps({
     });
   }
 
-  function openEdit(event: CalendarEvent) {
+  function openEdit(event: CalendarEventDetail) {
     resetActionState();
     setDayAgenda(null);
     setCreateDraft(null);
     setEditingEvent(event);
   }
 
-  function openDayAgenda(dateKey: string, dayEvents: CalendarEvent[]) {
+  function openDayAgenda(dateKey: string, dayEvents: CalendarEventDetail[]) {
     resetActionState();
     setCreateDraft(null);
     setEditingEvent(null);
