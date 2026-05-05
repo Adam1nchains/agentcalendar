@@ -149,14 +149,12 @@ their own scheduled work.
 - `agentId` nullable foreign key
 - `title`
 - `description` nullable
-- `status`: legacy/internal value retained for compatibility
 - `startAt`
 - `endAt`
 - `timezone`
 - `source`: `agent` or `human`
 - `externalRef` nullable
 - `metadataJson` nullable
-- `cancelledAt` nullable; cancellation is an event attribute, not a time state
 - `createdAt`
 - `updatedAt`
 - `deletedAt` nullable for soft delete
@@ -190,9 +188,9 @@ their own scheduled work.
 
 - Events must have `startAt < endAt`.
 - Events are stored in UTC and displayed in the owner's timezone.
-- User-facing time state is derived from `startAt` and `endAt`: future,
+- User-facing time state is derived from `startAt` and `endAt`: upcoming,
   ongoing, or past.
-- Cancellation is represented separately by `cancelledAt`.
+- There is no separate cancel state. Events are either present or deleted.
 - Agent API writes are scoped to the authenticated agent.
 - Owner-created events may be personal or assigned to an agent.
 - Owner-created personal events always stay visible in the dashboard.

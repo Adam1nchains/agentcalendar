@@ -92,8 +92,6 @@ export async function POST(request: Request) {
       agentId: agent?.id,
       title: parsed.data.title,
       description: parsed.data.description,
-      status: "scheduled",
-      cancelledAt: parsed.data.status === "cancelled" ? new Date() : null,
       startAt: new Date(parsed.data.startAt),
       endAt: new Date(parsed.data.endAt),
       timezone: parsed.data.timezone ?? session.user.timezone,
@@ -123,7 +121,6 @@ export async function POST(request: Request) {
     targetId: event.id,
     payload: {
       title: event.title,
-      cancelledAt: event.cancelledAt?.toISOString() ?? null,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString(),
       source: event.source

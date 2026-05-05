@@ -103,12 +103,12 @@ Supported request fields:
 
 Event time state is derived by AgentCalendar:
 
-- future: `startAt` is later than now
+- upcoming: `startAt` is later than now
 - ongoing: now is between `startAt` and `endAt`
 - past: `endAt` is earlier than now
 
-Do not send a `completed` status. If a planned item is no longer needed, delete
-the event.
+Do not send event status fields. If a planned item is no longer needed, delete
+the event with `DELETE /api/agent/events/{eventId}`.
 
 ## Time Format Rule
 

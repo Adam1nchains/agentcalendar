@@ -69,11 +69,11 @@ Always send full ISO-8601 datetimes.
 
 Event time state is derived automatically:
 
-- future: \`startAt\` is later than now
+- upcoming: \`startAt\` is later than now
 - ongoing: now is between \`startAt\` and \`endAt\`
 - past: \`endAt\` is earlier than now
 
-Do not send a "completed" status. If a plan is no longer needed, delete it.
+Do not send event status fields. If a plan is no longer needed, delete it.
 
 Good examples:
 

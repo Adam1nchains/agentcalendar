@@ -13,7 +13,6 @@ const validEvent = {
   endAt: "2026-03-12T10:00:00+08:00",
   timezone: "Asia/Singapore",
   externalRef: "openclaw-demo-001",
-  status: "scheduled" as const,
   metadata: { source: "test" }
 };
 

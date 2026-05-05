@@ -276,17 +276,6 @@
   transform: translateY(-1px);
 }
 
-.calendar-event-pill.event-state-cancelled {
-  border-color: rgba(180, 83, 9, 0.16);
-  color: #78350f;
-  background: #fffbeb;
-  box-shadow: none;
-}
-
-.calendar-event-pill.event-state-cancelled::before {
-  background: #d97706;
-}
-
 .calendar-event-pill.event-state-past {
   border-color: rgba(75, 85, 99, 0.16);
   color: #1f2937;
@@ -423,10 +412,6 @@
   border-color: rgba(37, 99, 235, 0.24);
   background: #f8fbff;
   transform: translateY(-1px);
-}
-
-.day-agenda-item.event-state-cancelled::before {
-  background: #d97706;
 }
 
 .day-agenda-item.event-state-past::before {

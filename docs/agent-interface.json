@@ -50,10 +50,9 @@
         "endAt": "ISO-8601 datetime with timezone or Z",
         "timezone": "IANA timezone string",
         "externalRef": "string|null",
-        "status": "legacy optional request field: scheduled|cancelled; omit for normal scheduling",
-        "cancelledAt": "ISO-8601 datetime|null; response field only",
         "metadata": "object|null"
       },
+      "derivedState": "upcoming|ongoing|past; derived from startAt and endAt",
       "queryFields": {
         "from": "ISO-8601 datetime with timezone or Z; URL-encode plus signs as %2B",
         "to": "ISO-8601 datetime with timezone or Z; must be after from when both are supplied",

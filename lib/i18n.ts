@@ -20,8 +20,7 @@ const dictionaries = {
       personalOnly: "Personal only",
       dormant: "dormant",
       active: "active",
-      cancelled: "cancelled",
-      future: "future",
+      upcoming: "upcoming",
       ongoing: "ongoing",
       past: "past",
       working: "Working...",
@@ -176,7 +175,7 @@ const dictionaries = {
         `Signed in as ${email}. Owners control access on the left, while the live calendar stays visible in the main field.`,
       ownerControls: "Owner controls",
       totalAgents: "Total agents",
-      scheduledThisMonth: "Scheduled this month",
+      scheduledThisMonth: "Events this month",
       scope: "Scope",
       agentCalendars: "Agents",
       allAgents: "All agents",
@@ -348,8 +347,7 @@ const dictionaries = {
       personalOnly: "仅自己查看",
       dormant: "休眠",
       active: "活跃",
-      cancelled: "已取消",
-      future: "未来",
+      upcoming: "将来",
       ongoing: "进行中",
       past: "过去",
       working: "处理中...",
@@ -497,7 +495,7 @@ const dictionaries = {
         `当前登录账户：${email}。左侧负责管理权限和 agent，右侧主区域保持实时日历视图。`,
       ownerControls: "主人控制",
       totalAgents: "Agent 总数",
-      scheduledThisMonth: "本月已安排",
+      scheduledThisMonth: "本月日程",
       scope: "范围",
       agentCalendars: "Agent 管理",
       allAgents: "全部 agent",
@@ -663,7 +661,7 @@ export function translateStatus(locale: Locale, status: "dormant" | "active") {
   return common[status];
 }
 
-export function translateEventState(locale: Locale, state: "future" | "ongoing" | "past" | "cancelled") {
+export function translateEventState(locale: Locale, state: "upcoming" | "ongoing" | "past") {
   const common = getDictionary(locale).common;
   return common[state];
 }

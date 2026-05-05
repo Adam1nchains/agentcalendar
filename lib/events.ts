@@ -2,8 +2,6 @@ import { z } from "zod";
 
 const isoDateTime = z.string().datetime({ offset: true });
 
-const eventCancellationSchema = z.enum(["scheduled", "cancelled"]);
-
 const agentEventCreateShape = z.object({
   title: z.string().trim().min(1).max(120),
   description: z.string().trim().max(4000).optional().nullable(),
@@ -11,8 +9,7 @@ const agentEventCreateShape = z.object({
   endAt: isoDateTime,
   timezone: z.string().trim().min(1).max(100).optional(),
   externalRef: z.string().trim().max(191).optional().nullable(),
-  metadata: z.record(z.string(), z.unknown()).optional().nullable(),
-  status: eventCancellationSchema.optional()
+  metadata: z.record(z.string(), z.unknown()).optional().nullable()
 });
 
 function validateDateRange(
@@ -67,8 +64,5 @@ export const agentEventUpdateSchema = agentEventCreateShape
   .superRefine(validateDateRange);
 
 export const ownerEventUpdateSchema = agentEventCreateShape
-  .extend({
-    status: eventCancellationSchema.optional()
-  })
   .partial()
   .superRefine(validateDateRange);

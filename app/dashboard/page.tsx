@@ -121,19 +121,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           id: event.id,
           title: event.title,
           description: event.description,
-          status: event.status,
           displayState: getCalendarEventDisplayState(
             {
-              status: event.status,
               startAt: event.startAt.toISOString(),
-              endAt: event.endAt.toISOString(),
-              cancelledAt: event.cancelledAt?.toISOString() ?? null
+              endAt: event.endAt.toISOString()
             },
             now
           ),
           startAt: event.startAt.toISOString(),
           endAt: event.endAt.toISOString(),
-          cancelledAt: event.cancelledAt?.toISOString() ?? null,
           timezone: event.timezone,
           externalRef: event.externalRef,
           metadataJson:

@@ -60,10 +60,8 @@ export default async function EventDetailPage({
   }
 
   const displayState = getCalendarEventDisplayState({
-    status: event.status,
     startAt: event.startAt.toISOString(),
-    endAt: event.endAt.toISOString(),
-    cancelledAt: event.cancelledAt?.toISOString() ?? null
+    endAt: event.endAt.toISOString()
   });
 
   const auditLogs = await prisma.auditLog.findMany({
@@ -117,7 +115,7 @@ export default async function EventDetailPage({
               <dd>
                 <span
                   className={
-                    displayState === "future" ? "badge" : "badge warning"
+                    displayState === "upcoming" ? "badge" : "badge warning"
                   }
                 >
                   {translateEventState(locale, displayState)}

@@ -74,12 +74,6 @@ export async function PATCH(request: Request, context: RouteContext) {
       ...(parsed.data.externalRef !== undefined
         ? { externalRef: parsed.data.externalRef }
         : {}),
-      ...(parsed.data.status === "cancelled"
-        ? { cancelledAt: existing.cancelledAt ?? new Date(), status: "scheduled" as const }
-        : {}),
-      ...(parsed.data.status === "scheduled"
-        ? { cancelledAt: null, status: "scheduled" as const }
-        : {}),
       ...(parsed.data.metadata !== undefined
         ? {
             metadataJson:
@@ -100,7 +94,6 @@ export async function PATCH(request: Request, context: RouteContext) {
     targetId: event.id,
     payload: {
       title: event.title,
-      cancelledAt: event.cancelledAt?.toISOString() ?? null,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString()
     }
@@ -141,8 +134,7 @@ export async function DELETE(request: Request, context: RouteContext) {
     targetType: "event",
     targetId: existing.id,
     payload: {
-      title: existing.title,
-      cancelledAt: existing.cancelledAt?.toISOString() ?? null
+      title: existing.title
     }
   });
 

@@ -305,8 +305,9 @@ Current state:
   `lib/dashboard-data.ts`
 - separate recent/completed activity panels were removed from the dashboard to
   keep the product closer to conventional calendar tools
-- event display state was normalized so future, ongoing, and past are derived
-  from event time, while cancellation is stored separately as `cancelledAt`
+- event display state was normalized so upcoming, ongoing, and past are derived
+  from event time; cancellation was removed from the event model in favor of
+  direct event deletion
 
 Why this matters:
 

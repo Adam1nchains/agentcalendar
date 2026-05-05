@@ -55,11 +55,6 @@ const commandReference = {
       arguments: ["eventId"],
       options: ["--json"]
     },
-    "events cancel": {
-      description: "Legacy alias for deleting an event.",
-      arguments: ["eventId"],
-      options: ["--json"]
-    },
     "events upsert": {
       description: "Create or replace an event by external reference.",
       required: ["--external-ref", "--title", "--start", "--end"],
@@ -92,7 +87,6 @@ Usage:
   agentcalendar events create --title TEXT --start ISO --end ISO [options]
   agentcalendar events update <event-id> [options]
   agentcalendar events delete <event-id> [--json]
-  agentcalendar events cancel <event-id> [--json]  # legacy alias for delete
   agentcalendar events upsert --external-ref REF --title TEXT --start ISO --end ISO [options]
 
 Global options:
@@ -193,7 +187,6 @@ async function buildEventBody(command, options, eventId) {
   if (options.description !== undefined) body.description = options.description;
   if (options.timezone !== undefined) body.timezone = options.timezone;
   if (options["external-ref"] !== undefined) body.externalRef = options["external-ref"];
-  if (options.status !== undefined) body.status = options.status;
   if (metadata !== undefined) body.metadata = metadata;
 
   if (["create", "upsert"].includes(command)) {
@@ -256,7 +249,6 @@ async function request(config, path, init = {}) {
 
 function printEvent(event) {
   console.log(`${event.id}  ${event.title}`);
-  console.log(`  status: ${event.status}`);
   console.log(`  start:  ${event.startAt}`);
   console.log(`  end:    ${event.endAt}`);
   console.log(`  tz:     ${event.timezone}`);
@@ -271,7 +263,7 @@ function printEvents(events) {
   }
 
   for (const event of events) {
-    console.log(`${event.id}  ${event.startAt}  ${event.title}  [${event.status}]`);
+    console.log(`${event.id}  ${event.startAt}  ${event.title}`);
   }
 }
 
@@ -355,13 +347,9 @@ async function main() {
     return;
   }
 
-  if (command === "complete") {
-    throw new Error("Event completion is derived from endAt. Use update to change time, or delete to remove the event.");
-  }
-
-  if (command === "delete" || command === "cancel") {
+  if (command === "delete") {
     if (!maybeEventId) {
-      throw new Error(`Usage: agentcalendar events ${command} <event-id>`);
+      throw new Error("Usage: agentcalendar events delete <event-id>");
     }
     const payload = await request(config, `/api/agent/events/${maybeEventId}`, {
       method: "DELETE"

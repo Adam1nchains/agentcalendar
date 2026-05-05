@@ -174,8 +174,6 @@ export async function loadDashboardData({
         description: true,
         startAt: true,
         endAt: true,
-        status: true,
-        cancelledAt: true,
         timezone: true,
         externalRef: true,
         metadataJson: true,
@@ -191,7 +189,6 @@ export async function loadDashboardData({
     prisma.event.findMany({
       where: {
         ...eventWhere,
-        cancelledAt: null,
         startAt: {
           gte: now
         }
@@ -214,9 +211,7 @@ export async function loadDashboardData({
     })
   ]);
 
-  const scheduledThisMonthCount = calendarEvents.filter(
-    (event) => event.status !== "cancelled" && !event.cancelledAt
-  ).length;
+  const scheduledThisMonthCount = calendarEvents.length;
 
   return {
     now,

@@ -362,7 +362,7 @@ Current state:
   sizing, and the main calendar month controls now keep both arrows grouped
   before the month title so month-name length does not affect control placement
 - the ambiguous `Needs review` sidebar statistic has been removed because it
-  actually counted completed/cancelled records and did not match ordinary
+  previously counted non-primary event states and did not match ordinary
   calendar-user expectations
 - agent calendar filtering now uses a hidden-agent model: owner-created personal
   events always remain visible, every agent is checked by default, and unchecking
@@ -370,9 +370,9 @@ Current state:
 - the dashboard no longer renders separate `Recent movement` and
   `Completed trail` panels, keeping the main surface closer to conventional
   calendar products such as Google Calendar and Outlook Calendar
-- event time state has been clarified: future, ongoing, and past are derived
-  from `startAt`/`endAt`, while cancellation is tracked separately through
-  `cancelledAt` for compatibility and audit clarity
+- event time state has been clarified: upcoming, ongoing, and past are derived
+  from `startAt`/`endAt`; there is no separate cancel state because ordinary
+  calendar products treat unwanted events as deleted
 
 Why this matters:
 

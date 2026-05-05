@@ -146,14 +146,12 @@ Important fields:
 
 - `title`
 - `description`
-- `status`
 - `startAt`
 - `endAt`
 - `timezone`
 - `source`
 - `externalRef`
 - `metadataJson`
-- `cancelledAt`
 - `deletedAt`
 
 Relations:
@@ -168,12 +166,12 @@ Current event sources:
 
 Current user-facing event time states:
 
-- `future`
+- `upcoming`
 - `ongoing`
 - `past`
 
-These are derived from `startAt` and `endAt`, not manually stored. Cancellation
-is a separate event attribute represented by `cancelledAt`.
+These are derived from `startAt` and `endAt`, not manually stored. There is no
+separate cancel state: an event is either present or soft-deleted.
 
 Important behavior:
 
