@@ -61,7 +61,8 @@ For your case, Cloudflare Access is the preferred path.
 - password hashes stored instead of plaintext
 - signed httpOnly session cookie
 - API keys stored by hash
-- agent keys can be revoked
+- agent keys can be revoked through the retained advanced owner API, while the
+  ordinary UI retires mistaken agents by deleting the agent and its keys
 - public registration can be disabled with an environment switch
 - login and agent API rate limiting
 - login success/failure history is recorded

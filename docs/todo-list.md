@@ -56,6 +56,8 @@ Current governance baseline:
 - legacy `disable_agent` / `enable_agent` audit actions have been retired from
   the Prisma schema and folded into `update_agent` during migration because the
   current owner model uses `dormant`, `active`, and delete
+- stale standalone API-key UI copy has been removed from the dictionary so the
+  codebase no longer advertises a removed key-management console
 - the dashboard agent shell has been renamed from the old filter-only language
   to `components/dashboard/agents-panel.tsx`, matching its current combined
   visibility and management responsibility
@@ -116,6 +118,9 @@ Current state:
 - the invite dropdown no longer repeats the primary `Invite an agent` label and
   no longer asks owners to name an API key; the system assigns the default key
   name behind the scenes
+- lower-level owner key creation and revocation routes are retained only as
+  advanced/compatibility APIs; the ordinary owner path is still one invite
+  package and agent deletion for retirement
 - the generated agent prompt and live quickstart now explicitly tell agents to
   sync future commitments into AgentCalendar even when the owner does not repeat
   the instruction
@@ -453,13 +458,13 @@ Current state:
 
 - agents can authenticate and write events
 - `lastSeenAt` is shown on each agent in the dashboard
-- `lastUsedAt` is shown on each active API key in the dashboard
-- the Access Control panel shows the most recent API activity time
+- API keys still store `lastUsedAt`, but the ordinary dashboard does not expose
+  a per-key management console
 
 Why this matters:
 
 - once more agents connect, debugging API behavior gets harder
-- operators need to know which keys, agents, and requests are active
+- operators need to know which agents and integration requests are active
 
 Expected outcome:
 

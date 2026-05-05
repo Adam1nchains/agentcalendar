@@ -219,24 +219,13 @@ const dictionaries = {
         "Copy the prompt with key and give it to the agent. The key is shown only once.",
       copyAgentInvitePrompt: "Copy prompt for agent",
       inviteDone: "Done",
-      newKeyFor: (name: string) => `New key for ${name}`,
-      copyNow: "Copy this key now.",
-      copyAction: "Copy",
       copied: "Copied",
-      keyNextStep:
-        "Next step: update the agent runtime with this new key, then revoke any older keys still in circulation.",
-      copyKeySetupPrompt: "Copy prompt with key",
-      issueApiKey: "Create API key",
-      issuing: "Creating...",
-      issueApiKeyError: "Unable to create API key.",
       deleteAgent: "Delete",
       deletingAgent: "Deleting...",
       deleteAgentError: "Unable to delete agent.",
       confirmDeleteAgent: (name: string) =>
         `Delete ${name}? Its API keys and calendar events will be removed from this workspace.`,
       saving: "Saving...",
-      revoking: "Revoking...",
-      revoke: "Revoke",
       agentMeta: (events: number, keys: number) =>
         `${events} events · ${keys} keys`,
       createdOn: (label: string) => label
@@ -550,23 +539,13 @@ const dictionaries = {
       invitePackageBody: "复制带 key 的提示词并交给 agent。出于安全考虑，这把 key 只显示一次。",
       copyAgentInvitePrompt: "复制给 agent 的提示词",
       inviteDone: "完成",
-      newKeyFor: (name: string) => `为 ${name} 生成新 API key`,
-      copyNow: "请立即复制这把 key。",
-      copyAction: "复制",
       copied: "已复制",
-      keyNextStep: "下一步：把这把新 key 更新到 agent runtime，然后撤销仍在流通的旧 key。",
-      copyKeySetupPrompt: "复制带 key 的提示词",
-      issueApiKey: "创建 API key",
-      issuing: "创建中...",
-      issueApiKeyError: "暂时无法创建 API key。",
       deleteAgent: "删除",
       deletingAgent: "删除中...",
       deleteAgentError: "暂时无法删除 agent。",
       confirmDeleteAgent: (name: string) =>
         `确定删除 ${name} 吗？它的 API key 和日程会从这个 workspace 中移除。`,
       saving: "保存中...",
-      revoking: "撤销中...",
-      revoke: "撤销",
       agentMeta: (events: number, keys: number) =>
         `${events} 条日程 · ${keys} 把 key`,
       createdOn: (label: string) => label

@@ -122,8 +122,9 @@ Important behavior:
 - the raw key is shown once when created
 - revoked keys must stop working immediately
 - the primary owner UI creates the first key through `Invite an agent`
-- lower-level owner API routes still support creating and revoking keys, but
-  the dashboard avoids presenting a broad key console to keep the MVP simple
+- lower-level owner API routes still support creating and revoking keys for
+  advanced recovery and compatibility, but the dashboard intentionally avoids a
+  broad key console
 
 Current key states:
 
@@ -267,6 +268,8 @@ The human owner can:
 - sign in to the web app
 - invite, rename, and delete agents
 - receive a generated API key during agent invite
+- use lower-level key creation/revocation owner APIs only for advanced recovery
+  and compatibility scenarios
 - view all events in the account
 - create, update, cancel, and delete owner-side events
 - review audit logs

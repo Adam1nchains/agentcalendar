@@ -153,6 +153,9 @@ Current state:
   API key visible for transparency, but ask owners to copy the complete prompt
   for agents instead of copying the key separately; the extra invite-another
   action has been removed to keep the completion state simple
+- lower-level owner key creation and revocation routes are retained only for
+  advanced recovery and compatibility; the ordinary dashboard avoids a separate
+  key-management console
 - agent calendar cards now avoid repeating the slug under the display name, and
   the hidden-agent checkbox model keeps owner-created personal events visible
   while each checkbox controls only that agent's events
@@ -457,15 +460,15 @@ Current state:
 
 - API keys store `lastUsedAt`
 - agents store `lastSeenAt`
-- the dashboard now shows owner-visible API activity signals for each agent and active key
+- the dashboard shows owner-visible agent activity through `lastSeenAt`
 - audit logs record event mutations
 - there is not yet a dedicated request-level API log view
 
 Recommended outcome:
 
-- show recent API usage per agent/key
+- show recent API usage per agent
 - make failed integration debugging easier
-- consider request-level logging later if needed
+- consider request-level or per-key logging later if needed
 
 ## Phase 6: Account Opening
 

@@ -47,8 +47,9 @@ their own scheduled work.
 - Registers and signs in to the web app
 - Invites, renames, and deletes agents in their workspace
 - Receives a one-time raw API key as part of the agent invite package
-- Can use owner API routes for key creation/revocation, but the ordinary UI
-  keeps key management behind the simpler invite-and-delete model
+- Uses the ordinary UI's invite-and-delete model for agent access; lower-level
+  key creation/revocation routes are retained as advanced owner APIs, not as the
+  main product path
 - Views all owner and agent events in the workspace calendar
 - Creates personal events or assigns owner-created events to an agent
 - Edits or deletes workspace events
@@ -217,7 +218,8 @@ their own scheduled work.
 - Bearer API key
 - Store only hashed keys in the database
 - Show raw keys only when created
-- Support key revocation at the API/model level
+- Support key revocation at the API/model level for advanced recovery and
+  compatibility
 - The ordinary owner UI emphasizes one generated primary key per invite package
   instead of exposing a broad key-management console
 - New agents start as `dormant`; the first successful API call moves them to
@@ -237,8 +239,6 @@ appropriate:
 - `POST /api/agents/invite`
 - `PATCH /api/agents/:agentId`
 - `DELETE /api/agents/:agentId`
-- `POST /api/agents/:agentId/keys`
-- `POST /api/agents/:agentId/keys/:keyId/revoke`
 - `GET /api/events`
 - `POST /api/events`
 - `PATCH /api/events/:eventId`
@@ -246,6 +246,12 @@ appropriate:
 - `PATCH /api/settings/profile`
 - `PATCH /api/settings/timezone`
 - `PATCH /api/settings/password`
+
+Advanced owner key routes are retained for compatibility and recovery tooling,
+but they are intentionally not the primary dashboard workflow:
+
+- `POST /api/agents/:agentId/keys`
+- `POST /api/agents/:agentId/keys/:keyId/revoke`
 
 ### Agent Routes
 
