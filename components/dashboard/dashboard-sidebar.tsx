@@ -1,20 +1,12 @@
 import { AgentInviteDisclosure } from "@/components/dashboard/agent-invite-disclosure";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentsPanel } from "@/components/dashboard/agents-panel";
+import type { CalendarEventDetail } from "@/components/dashboard/calendar-model";
 import { MiniCalendar } from "@/components/dashboard/mini-calendar";
+import { UpcomingEventsList } from "@/components/dashboard/upcoming-events-list";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
 type SidebarAgent = AgentManagementAgent;
-
-type SidebarEvent = {
-  id: string;
-  title: string;
-  startAt: Date;
-  timezone: string;
-  agent: {
-    name: string;
-  } | null;
-};
 
 type SidebarCalendarDay = {
   date: Date;
@@ -33,7 +25,7 @@ type DashboardSidebarProps = {
   agents: SidebarAgent[];
   hiddenAgentIds: string[];
   scheduledThisMonthCount: number;
-  upcomingEvents: SidebarEvent[];
+  upcomingEvents: CalendarEventDetail[];
 };
 
 export function DashboardSidebar({
@@ -93,30 +85,11 @@ export function DashboardSidebar({
           <span className="session-chip">{copy.dashboard.queued(upcomingEvents.length)}</span>
         </div>
         {upcomingEvents.length ? (
-          <ul className="event-list event-list-compact upcoming-list">
-            {upcomingEvents.map((event) => (
-              <li key={event.id} className="upcoming-row">
-                <span className="upcoming-time">
-                  {new Intl.DateTimeFormat(intlLocale, {
-                    month: "short",
-                    day: "numeric"
-                  }).format(event.startAt)}
-                  <small>
-                    {new Intl.DateTimeFormat(intlLocale, {
-                      hour: "2-digit",
-                      minute: "2-digit"
-                    }).format(event.startAt)}
-                  </small>
-                </span>
-                <div className="upcoming-summary">
-                  <strong>{event.title}</strong>
-                  <p className="upcoming-source">
-                    {event.agent?.name ?? ownerLabel} · {event.timezone}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <UpcomingEventsList
+            locale={locale}
+            ownerLabel={ownerLabel}
+            events={upcomingEvents}
+          />
         ) : (
           <p className="empty-state">{copy.dashboard.noUpcoming}</p>
         )}

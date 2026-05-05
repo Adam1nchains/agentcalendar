@@ -200,11 +200,17 @@ export async function loadDashboardData({
       select: {
         id: true,
         title: true,
+        description: true,
         startAt: true,
+        endAt: true,
         timezone: true,
+        externalRef: true,
+        metadataJson: true,
         agent: {
           select: {
-            name: true
+            id: true,
+            name: true,
+            slug: true
           }
         }
       }

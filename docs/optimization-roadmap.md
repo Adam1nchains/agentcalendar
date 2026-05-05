@@ -264,6 +264,10 @@ Current state:
   no longer follow page scroll
 - dashboard header polish completed: the large logo-led owner hero was reduced
   to a compact workspace header so the main calendar gets more vertical space
+- event-modal navigation polish completed: ordinary dashboard users now stay in
+  the inline event modal instead of being sent to a separate detail page, event
+  time state is shown as a compact uppercase badge, and upcoming-event rows open
+  the same modal as calendar event clicks
 
 Recommended outcome:
 

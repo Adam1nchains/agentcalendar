@@ -529,8 +529,33 @@
   padding: 10px 0;
 }
 
+.upcoming-button {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.upcoming-button:hover .upcoming-summary strong {
+  color: var(--accent-strong);
+}
+
+.upcoming-button:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 3px;
+}
+
 .upcoming-row:first-child {
   padding-top: 0;
+}
+
+.upcoming-list li + li .upcoming-button {
+  border-top: 1px solid var(--line);
 }
 
 .upcoming-time {
@@ -562,8 +587,13 @@
   min-width: 0;
 }
 
+.upcoming-summary strong {
+  transition: color 160ms ease;
+}
+
 .upcoming-source {
   font-size: 0.84rem;
+  color: var(--muted);
 }
 
 .event-list span {
@@ -1082,6 +1112,43 @@
   background: rgba(180, 83, 9, 0.12);
   color: var(--warning);
   border: 1px solid rgba(180, 83, 9, 0.14);
+}
+
+.event-modal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.event-state-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--accent-strong);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-state-badge.event-state-ongoing {
+  border-color: rgba(21, 128, 61, 0.16);
+  background: rgba(21, 128, 61, 0.09);
+  color: #15803d;
+}
+
+.event-state-badge.event-state-past {
+  border-color: rgba(100, 116, 139, 0.2);
+  background: rgba(100, 116, 139, 0.08);
+  color: #64748b;
 }
 
 .session-chip-muted {

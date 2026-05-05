@@ -373,6 +373,10 @@ Current state:
 - event time state has been clarified: upcoming, ongoing, and past are derived
   from `startAt`/`endAt`; there is no separate cancel state because ordinary
   calendar products treat unwanted events as deleted
+- event-modal navigation has been simplified: the dashboard no longer exposes a
+  separate full detail page in ordinary event editing, upcoming-event rows open
+  the same modal as calendar event clicks, and the derived time state appears as
+  a compact uppercase badge
 
 Why this matters:
 

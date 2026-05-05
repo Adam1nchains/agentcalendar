@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { CalendarDayAgenda } from "@/components/dashboard/calendar-day-agenda";
@@ -16,6 +16,7 @@ import {
   startEndDraftFromDate,
   toDateTimeLocalValue
 } from "@/components/dashboard/calendar-model";
+import { OPEN_DASHBOARD_EVENT } from "@/components/dashboard/upcoming-events-list";
 import { useCalendarEventActions } from "@/components/dashboard/use-calendar-event-actions";
 import { type Locale, getDictionary, getIntlLocale, translateEventState } from "@/lib/i18n";
 
@@ -93,6 +94,23 @@ export function CalendarWorkspace({
     setCreateDraft(null);
     setEditingEvent(event);
   }
+
+  useEffect(() => {
+    function handleOpenEvent(event: Event) {
+      const { detail } = event as CustomEvent<CalendarEventDetail>;
+
+      if (!detail?.id) {
+        return;
+      }
+
+      openEdit(detail);
+    }
+
+    window.addEventListener(OPEN_DASHBOARD_EVENT, handleOpenEvent);
+    return () => {
+      window.removeEventListener(OPEN_DASHBOARD_EVENT, handleOpenEvent);
+    };
+  });
 
   function openDayAgenda(dateKey: string, dayEvents: CalendarEventDetail[]) {
     resetActionState();
@@ -211,9 +229,12 @@ export function CalendarWorkspace({
       {editingEvent ? (
         <CalendarModal locale={locale} title={editingEvent.title} onClose={closeModal}>
           <form className="stack-form" onSubmit={handleEditSubmit}>
-            <p className="inline-note">
-              {editingEvent.agent?.name ?? ownerLabel} · {translateEventState(locale, editingEvent.displayState)}
-            </p>
+            <div className="event-modal-meta">
+              <span>{editingEvent.agent?.name ?? ownerLabel}</span>
+              <span className={`event-state-badge event-state-${editingEvent.displayState}`}>
+                {translateEventState(locale, editingEvent.displayState)}
+              </span>
+            </div>
             <CalendarEventFormFields
               locale={locale}
               values={{

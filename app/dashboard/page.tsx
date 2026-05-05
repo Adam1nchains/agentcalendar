@@ -55,6 +55,33 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const miniWeekDays = days.slice(0, 7).map((day) =>
     new Intl.DateTimeFormat(intlLocale, { weekday: "narrow" }).format(day.date)
   );
+  const mapEventForCalendar = (event: typeof calendarEvents[number]) => ({
+    id: event.id,
+    title: event.title,
+    description: event.description,
+    displayState: getCalendarEventDisplayState(
+      {
+        startAt: event.startAt.toISOString(),
+        endAt: event.endAt.toISOString()
+      },
+      now
+    ),
+    startAt: event.startAt.toISOString(),
+    endAt: event.endAt.toISOString(),
+    timezone: event.timezone,
+    externalRef: event.externalRef,
+    metadataJson:
+      event.metadataJson && typeof event.metadataJson === "object" && !Array.isArray(event.metadataJson)
+        ? (event.metadataJson as Record<string, unknown>)
+        : null,
+    agent: event.agent
+      ? {
+          id: event.agent.id,
+          name: event.agent.name,
+          slug: event.agent.slug
+        }
+      : null
+  });
   const makeDashboardHref = (
     overrides: Partial<Record<"month" | "motion", string>>
   ): Route => {
@@ -105,7 +132,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           agents={agents}
           hiddenAgentIds={hiddenAgentIds}
           scheduledThisMonthCount={scheduledThisMonthCount}
-          upcomingEvents={upcomingEvents}
+          upcomingEvents={upcomingEvents.map(mapEventForCalendar)}
         />
       }
     >
@@ -117,33 +144,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           inCurrentMonth: day.inCurrentMonth
         }))}
         weekDays={weekDays}
-        events={calendarEvents.map((event) => ({
-          id: event.id,
-          title: event.title,
-          description: event.description,
-          displayState: getCalendarEventDisplayState(
-            {
-              startAt: event.startAt.toISOString(),
-              endAt: event.endAt.toISOString()
-            },
-            now
-          ),
-          startAt: event.startAt.toISOString(),
-          endAt: event.endAt.toISOString(),
-          timezone: event.timezone,
-          externalRef: event.externalRef,
-          metadataJson:
-            event.metadataJson && typeof event.metadataJson === "object" && !Array.isArray(event.metadataJson)
-              ? (event.metadataJson as Record<string, unknown>)
-              : null,
-          agent: event.agent
-            ? {
-                id: event.agent.id,
-                name: event.agent.name,
-                slug: event.agent.slug
-              }
-            : null
-        }))}
+        events={calendarEvents.map(mapEventForCalendar)}
         agents={agents.map((agent) => ({
           id: agent.id,
           name: agent.name,
