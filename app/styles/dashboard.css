@@ -275,6 +275,7 @@
 .dashboard-topbar h1 {
   flex: 0 0 auto;
   font-size: clamp(1.45rem, 1.7vw, 1.9rem);
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
 }
