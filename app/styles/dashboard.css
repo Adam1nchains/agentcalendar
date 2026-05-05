@@ -541,7 +541,7 @@
   cursor: pointer;
 }
 
-.upcoming-button:hover .upcoming-summary strong {
+.upcoming-button:hover .upcoming-title {
   color: var(--accent-strong);
 }
 
@@ -569,7 +569,7 @@
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 650;
   line-height: 1.1;
   text-align: center;
 }
@@ -577,7 +577,7 @@
 .upcoming-time small {
   color: var(--ink);
   font-size: 0.82rem;
-  font-weight: 850;
+  font-weight: 500;
 }
 
 .upcoming-summary {
@@ -587,7 +587,11 @@
   min-width: 0;
 }
 
-.upcoming-summary strong {
+.upcoming-title {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
   transition: color 160ms ease;
 }
 
@@ -605,7 +609,7 @@
 .event-list .upcoming-time {
   min-width: 72px;
   color: var(--accent-strong);
-  font-weight: 900;
+  font-weight: 650;
 }
 
 .event-link {

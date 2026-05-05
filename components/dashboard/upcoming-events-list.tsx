@@ -51,10 +51,10 @@ export function UpcomingEventsList({
                 </small>
               </span>
               <span className="upcoming-summary">
-                <strong>{event.title}</strong>
-                <span className="upcoming-source">
+                <span className="upcoming-title">{event.title}</span>
+                <p className="upcoming-source">
                   {event.agent?.name ?? ownerLabel} · {event.timezone}
-                </span>
+                </p>
               </span>
             </button>
           </li>
