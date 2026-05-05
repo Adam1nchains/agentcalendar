@@ -34,7 +34,6 @@ type DashboardSidebarProps = {
   agents: SidebarAgent[];
   hiddenAgentIds: string[];
   scheduledThisMonthCount: number;
-  closedEventCount: number;
   upcomingEvents: SidebarEvent[];
 };
 
@@ -49,7 +48,6 @@ export function DashboardSidebar({
   agents,
   hiddenAgentIds,
   scheduledThisMonthCount,
-  closedEventCount,
   upcomingEvents
 }: DashboardSidebarProps) {
   const copy = getDictionary(locale);
@@ -77,10 +75,6 @@ export function DashboardSidebar({
           <div className="status-row compact">
             <span>{copy.dashboard.scheduledThisMonth}</span>
             <strong>{scheduledThisMonthCount}</strong>
-          </div>
-          <div className="status-row compact">
-            <span>{copy.dashboard.needsReview}</span>
-            <strong>{closedEventCount}</strong>
           </div>
         </div>
       </article>

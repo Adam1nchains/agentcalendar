@@ -361,6 +361,9 @@ Current state:
 - the left-rail agent section is labeled as `Agents`, agent names use lighter
   sizing, and the main calendar month controls now keep both arrows grouped
   before the month title so month-name length does not affect control placement
+- the ambiguous `Needs review` sidebar statistic has been removed because it
+  actually counted completed/cancelled records and did not match ordinary
+  calendar-user expectations
 - agent calendar filtering now uses a hidden-agent model: owner-created personal
   events always remain visible, every agent is checked by default, and unchecking
   an agent only hides that agent's own events
