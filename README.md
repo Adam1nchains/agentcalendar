@@ -14,16 +14,16 @@ This repository now includes:
   disable/restore, and temporary password reset
 - Owner settings page for account overview, timezone preference, password
   update, activity links, and Agent API reference
-- Agent creation, disable/enable, and API key revocation
+- One-step agent invite flow, agent rename/delete, and API-key-backed agent access
 - Agent event write APIs
 - Owner event editing and cancellation
 - Audit log page
 - User login success/failure history on the audit page
 - Graphical monthly calendar dashboard with month switching and agent filtering
-- Polished left management rail for agent and API key controls
+- Polished left management rail for agent visibility, rename, delete, and details
 - Owner-visible API activity signals for agent last-seen and key last-used time
 - Portable PostgreSQL setup through Docker Compose
-- Closed beta deployment with Cloudflare Access for human web traffic
+- Controlled beta deployment with Cloudflare Access for human web traffic
 - Separate agent API hostname for external agent HTTP access
 - Public agent quickstart endpoint and dashboard copy handoff
 - One-step `Invite an agent` flow that creates an agent identity, creates its
@@ -50,7 +50,7 @@ Avoid broad feature expansion on `main` without first checking
 
 ## Current Deployment Status
 
-This project now has a working closed beta deployment:
+This project now has a working controlled beta deployment:
 
 - Human web: `https://beta.agentcalendar.net`
 - Agent API: `https://api.agentcalendar.net`
@@ -121,10 +121,12 @@ Use the task-specific docs when needed:
 - Super admin operations: [docs/admin-ops.md](docs/admin-ops.md)
 - Account security: [docs/account-security.md](docs/account-security.md)
 - SC6105 / beta demo flow: [docs/demo-script.md](docs/demo-script.md)
+- Live beta validation: [docs/live-beta-validation.md](docs/live-beta-validation.md)
 - Product and engineering optimization sequence: [docs/optimization-roadmap.md](docs/optimization-roadmap.md)
 - Migration preparation: [docs/migration-readiness.md](docs/migration-readiness.md)
-- Closed beta security: [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md)
+- Controlled beta security: [docs/closed-beta-security-checklist.md](docs/closed-beta-security-checklist.md)
 - External agent API quickstart: [docs/agent-api-quickstart.md](docs/agent-api-quickstart.md)
+- Internal repository CLI reference: [docs/agent-cli.md](docs/agent-cli.md)
 - Testing framework notes: [docs/testing.md](docs/testing.md)
 
 Pushes to `main` automatically deploy the beta environment, so treat `main` as

@@ -154,8 +154,8 @@ Current state:
   for agents instead of copying the key separately; the extra invite-another
   action has been removed to keep the completion state simple
 - agent calendar cards now avoid repeating the slug under the display name, and
-  clicking an agent from the default all-agents state focuses that agent instead
-  of behaving like an accidental exclusion
+  the hidden-agent checkbox model keeps owner-created personal events visible
+  while each checkbox controls only that agent's events
 
 Recommended outcome:
 

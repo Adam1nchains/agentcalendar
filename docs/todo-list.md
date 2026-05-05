@@ -48,6 +48,11 @@ Current governance baseline:
 - `docs/mvp-spec.md`, `docs/system-model.md`, and `docs/demo-script.md` have
   been realigned with the current invite-first flow, `dormant`/`active` agent
   states, configurable registration, and hidden-agent calendar visibility model
+- README and the architecture map now distinguish current owner/agent product
+  paths from internal repository tools such as the local CLI
+- live beta validation now reflects the current checkbox-based hidden-agent
+  visibility model: owner-created personal events remain visible, while each
+  agent checkbox controls only that agent's events
 - the dashboard agent shell has been renamed from the old filter-only language
   to `components/dashboard/agents-panel.tsx`, matching its current combined
   visibility and management responsibility

@@ -171,7 +171,19 @@ Use this quick guide before editing:
 | `docs/mvp-spec.md` | Current product scope and user flows |
 | `docs/system-model.md` | Entities, relationships, runtime entry points, permissions |
 | `docs/agent-api-quickstart.md` | Human-readable external agent API usage |
+| `docs/agent-cli.md` | Internal repository CLI reference for development and manual testing |
 | `docs/agent-interface.json` | Machine-readable agent interface summary |
+| `docs/account-security.md` | Human account, registration switch, password, and login security baseline |
+| `docs/admin-ops.md` | Super admin operations and safe recovery procedures |
+| `docs/live-beta-validation.md` | Production-path smoke and end-to-end validation record |
+| `docs/closed-beta-security-checklist.md` | Controlled beta exposure and security checklist |
+| `docs/demo-script.md` | SC6105 and beta product demonstration walkthrough |
+| `docs/local-demo.md` | Local demo boot and acceptance path |
+| `docs/collaboration-rules.md` | Lightweight team workflow rules |
+| `docs/git-basics.md` | Intro Git operations and recovery notes |
+| `docs/tencent-cloud-deploy.md` | Tencent Cloud manual deployment and server setup notes |
+| `docs/migration-readiness.md` | Portability, backup, and migration preparation |
+| `docs/optimization-roadmap.md` | Product, UI, and engineering optimization sequence |
 | `docs/testing.md` | Test categories and validation expectations |
 | `docs/github-actions-deploy.md` | Automated beta deployment |
 | `docs/todo-list.md` | Current priorities and stabilization notes |

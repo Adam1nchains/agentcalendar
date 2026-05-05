@@ -55,8 +55,9 @@ Current UI validation targets:
   primary owner action is copying the complete prompt for the agent
 - copying the agent prompt keeps the invite package visible until the owner
   explicitly clicks `Done`
-- clicking an agent from the default all-agents calendar view focuses that
-  single agent, while `Show all` restores the combined schedule
+- each agent checkbox controls visibility for that agent's own events only
+- owner-created personal events remain visible regardless of agent filters
+- `Show all` restores the combined schedule for every agent
 
 ## Why This Matters
 

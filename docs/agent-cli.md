@@ -5,8 +5,10 @@ This CLI is an internal development and testing tool.
 It is only appropriate for environments that already have a local copy of this
 repository.
 
-For arbitrary remote agents, the official integration method is the HTTP API in
-[docs/agent-api-quickstart.md](/Users/fengjiahao/Documents/New%20project/docs/agent-api-quickstart.md).
+Do not give this document to arbitrary remote agents as their primary onboarding
+path. For external agents, use the live quickstart endpoint at
+`https://api.agentcalendar.net/api/agent/quickstart` or the HTTP API guide in
+[Agent API Quickstart](agent-api-quickstart.md).
 
 ## Command Shape
 
