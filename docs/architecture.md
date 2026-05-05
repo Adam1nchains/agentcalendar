@@ -135,8 +135,12 @@ The detailed testing baseline is in `docs/testing.md`.
 
 Use this quick guide before editing:
 
-- Change the month calendar UI: start in `components/dashboard/calendar-ops.tsx`
-  and `components/dashboard/calendar-grid.tsx`.
+- Change the main month calendar UI: start in
+  `components/dashboard/calendar-ops.tsx` and
+  `components/dashboard/calendar-grid.tsx`.
+- Change the synchronized left-rail mini calendar: start in
+  `components/dashboard/mini-calendar.tsx` and
+  `components/dashboard/dashboard-sidebar.tsx`.
 - Change left-rail agent visibility or management: start in
   `components/dashboard/agents-panel.tsx`,
   `components/dashboard/agent-management-card.tsx`, and `lib/agents.ts`.

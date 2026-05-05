@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AgentInviteDisclosure } from "@/components/dashboard/agent-invite-disclosure";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentsPanel } from "@/components/dashboard/agents-panel";
+import { MiniCalendar } from "@/components/dashboard/mini-calendar";
 import { type Locale, getDictionary, getIntlLocale } from "@/lib/i18n";
 
 type SidebarAgent = AgentManagementAgent;
@@ -84,7 +85,7 @@ export function DashboardSidebar({
         </div>
       </article>
 
-      <article className="panel panel-rail agent-calendar-card">
+      <article className="panel panel-rail agents-card">
         <AgentsPanel
           locale={locale}
           agents={agents}
@@ -132,53 +133,5 @@ export function DashboardSidebar({
         )}
       </article>
     </aside>
-  );
-}
-
-function MiniCalendar({
-  days,
-  weekDays,
-  todayKey,
-  intlLocale
-}: {
-  days: SidebarCalendarDay[];
-  weekDays: string[];
-  todayKey: string;
-  intlLocale: string;
-}) {
-  return (
-    <div className="mini-calendar" aria-label="Mini month calendar">
-      <div className="mini-calendar-weekdays">
-        {weekDays.map((label, index) => (
-          <span key={`${label}-${index}`}>{label}</span>
-        ))}
-      </div>
-      <div className="mini-calendar-grid">
-        {days.map((day) => {
-          const date = day.date;
-          const isToday = day.key === todayKey;
-
-          return (
-            <span
-              key={day.key}
-              className={[
-                "mini-calendar-day",
-                day.inCurrentMonth ? "" : "is-muted",
-                isToday ? "is-today" : ""
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              title={new Intl.DateTimeFormat(intlLocale, {
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-              }).format(date)}
-            >
-              {date.getDate()}
-            </span>
-          );
-        })}
-      </div>
-    </div>
   );
 }

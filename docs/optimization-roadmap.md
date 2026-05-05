@@ -288,6 +288,9 @@ Current state:
 - second split completed: the owner summary, mini calendar, agent manager, and
   upcoming queue now live in
   `components/dashboard/dashboard-sidebar.tsx`
+- sidebar refinement completed: the synchronized mini month calendar now lives
+  in `components/dashboard/mini-calendar.tsx`, keeping the sidebar component as
+  a section composer instead of a mixed composer/view file
 - third split completed: agent status, rename/delete actions, metadata details,
   and calendar visibility controls now live through the combined
   `components/dashboard/agents-panel.tsx` and
@@ -314,6 +317,7 @@ Completed split:
 
 - `components/dashboard/dashboard-header.tsx` completed
 - `components/dashboard/dashboard-sidebar.tsx` completed
+- `components/dashboard/mini-calendar.tsx` completed
 - `components/dashboard/agents-panel.tsx` completed as the combined agent
   visibility and management shell
 - `components/dashboard/agent-management-card.tsx` completed

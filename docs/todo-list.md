@@ -335,6 +335,9 @@ Current state:
   calendar board while preserving reduced-motion accessibility
 - the owner snapshot card now includes a synchronized mini month calendar above
   the existing agent and schedule counts
+- the synchronized mini month calendar now lives in
+  `components/dashboard/mini-calendar.tsx`, keeping
+  `dashboard-sidebar.tsx` focused on composing left-rail sections
 - the left-rail agent section is labeled as `Agents`, agent names use lighter
   sizing, and the main calendar month controls now keep both arrows grouped
   before the month title so month-name length does not affect control placement

@@ -52,7 +52,7 @@ export function AgentsPanel({
   }
 
   return (
-    <div className="agents-panel agent-calendar-list">
+    <div className="agents-panel agents-list">
       <div className="agents-panel-summary">
         <h2>{copy.dashboard.agentCalendars}</h2>
         <span className="session-chip">
