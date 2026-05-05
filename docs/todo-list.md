@@ -11,7 +11,7 @@ are implemented and should be preserved during the next round of work:
 - owner sign-in and self-service account creation
 - graphical monthly calendar with owner-created and agent-created events
 - one-step `Invite an agent` handoff with API key and agent-readable prompt
-- agent HTTP API for event create/list/update/cancel/upsert
+- agent HTTP API for event create/list/update/delete/upsert
 - owner audit log and login history
 - merged `Agents` panel for filtering, renaming, deleting, and inspecting
   agent details

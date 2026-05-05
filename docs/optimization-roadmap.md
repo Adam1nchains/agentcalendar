@@ -14,7 +14,7 @@ AgentCalendar is already a working live beta:
 
 - human owners can sign in and manage agents
 - owners can create, edit, and delete calendar events
-- agents can create, update, cancel, list, and upsert events through HTTP API
+- agents can create, update, delete, list, and upsert events through HTTP API
 - agent-created events are visible to the owning human account
 - the beta site is deployed through GitHub Actions
 - the human site and agent API are separated by hostname

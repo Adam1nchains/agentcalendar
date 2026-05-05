@@ -95,7 +95,7 @@ When changing schema:
 |---|---|---|
 | Public visitor | View landing, sign in, register when enabled, read public agent quickstart | Access dashboard, owner events, admin, or protected agent event APIs |
 | Owner | Manage own account, invite agents, rename/delete agents, create/edit/delete own workspace events, view own audit/login history | Manage other owners, use admin console, access another owner's workspace |
-| Agent | Use Bearer API key to list/create/update/cancel/upsert its own events | Access owner web UI, manage users, manage other agents, issue keys, read another agent's events |
+| Agent | Use Bearer API key to list/create/update/delete/upsert its own events | Access owner web UI, manage users, manage other agents, issue keys, read another agent's events |
 | Super admin | View beta platform totals, recent users, login activity, disable/restore users, issue temporary passwords | Browse full owner workspaces or delete users in the current beta |
 | GitHub Actions deploy key | Copy repository to Tencent Cloud and run deployment script | Act as an application user or read production secrets from the repo |
 

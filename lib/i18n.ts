@@ -25,8 +25,7 @@ const dictionaries = {
       past: "past",
       working: "Working...",
       saveChanges: "Save changes",
-      deleteEvent: "Delete event",
-      openFullDetailPage: "Open full detail page"
+      deleteEvent: "Delete event"
     },
     authTabs: {
       label: "Account access",
@@ -53,7 +52,7 @@ const dictionaries = {
         },
         {
           title: "Visual oversight",
-          body: "A graphical calendar, event detail pages, and a full audit trail keep the owner aware of what the runtime intends to do next."
+          body: "A graphical calendar, focused event modals, and an audit trail keep the owner aware of what the runtime intends to do next."
         }
       ],
       checkpoints: [
@@ -352,8 +351,7 @@ const dictionaries = {
       past: "过去",
       working: "处理中...",
       saveChanges: "保存修改",
-      deleteEvent: "删除日程",
-      openFullDetailPage: "打开完整详情页"
+      deleteEvent: "删除日程"
     },
     authTabs: {
       label: "账户入口",
@@ -380,7 +378,7 @@ const dictionaries = {
         },
         {
           title: "可视化监督",
-          body: "图形化日历、事件详情和审计轨迹让主人能够随时看到 agent 接下来准备做什么。"
+          body: "图形化日历、聚焦的事件弹窗和审计轨迹让主人能够随时看到 agent 接下来准备做什么。"
         }
       ],
       checkpoints: [

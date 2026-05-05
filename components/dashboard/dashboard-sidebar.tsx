@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { AgentInviteDisclosure } from "@/components/dashboard/agent-invite-disclosure";
 import { type AgentManagementAgent } from "@/components/dashboard/agent-management-model";
 import { AgentsPanel } from "@/components/dashboard/agents-panel";
@@ -110,11 +109,7 @@ export function DashboardSidebar({
                   </small>
                 </span>
                 <div className="upcoming-summary">
-                  <strong>
-                    <Link href={`/events/${event.id}`} className="event-link">
-                      {event.title}
-                    </Link>
-                  </strong>
+                  <strong>{event.title}</strong>
                   <p className="upcoming-source">
                     {event.agent?.name ?? ownerLabel} · {event.timezone}
                   </p>

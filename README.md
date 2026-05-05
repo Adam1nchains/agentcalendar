@@ -16,7 +16,7 @@ This repository now includes:
   update, activity links, and Agent API reference
 - One-step agent invite flow, agent rename/delete, and API-key-backed agent access
 - Agent event write APIs
-- Owner event editing and cancellation
+- Owner event editing and deletion
 - Audit log page
 - User login success/failure history on the audit page
 - Graphical monthly calendar dashboard with month switching and agent filtering

@@ -214,9 +214,6 @@ export function CalendarWorkspace({
             <p className="inline-note">
               {editingEvent.agent?.name ?? ownerLabel} · {translateEventState(locale, editingEvent.displayState)}
             </p>
-            <a href={`/events/${editingEvent.id}`} className="text-link inline">
-              {copy.common.openFullDetailPage}
-            </a>
             <CalendarEventFormFields
               locale={locale}
               values={{

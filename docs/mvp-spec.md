@@ -6,7 +6,7 @@ AgentCalendar is a human-owned calendar system for AI agents.
 
 A human owner creates an account, invites one or more agents, and monitors the
 work those agents publish into a shared calendar. Agents do not use the web UI;
-they use API keys and HTTP endpoints to create, update, cancel, list, and upsert
+they use API keys and HTTP endpoints to create, update, delete, list, and upsert
 their own scheduled work.
 
 ## Current MVP Scope
@@ -59,7 +59,7 @@ their own scheduled work.
 
 - Authenticates with a bearer API key
 - Reads the live quickstart at `/api/agent/quickstart`
-- Creates, reads, updates, cancels, lists, and upserts only its own events
+- Creates, reads, updates, deletes, lists, and upserts only its own events
 - Cannot create users, manage other agents, view owner credentials, or access
   the owner web session
 
@@ -86,7 +86,7 @@ their own scheduled work.
 ### Agent Scheduling
 
 1. Agent reads the quickstart and sends authenticated HTTP requests.
-2. Agent creates, updates, cancels, lists, or upserts events.
+2. Agent creates, updates, deletes, lists, or upserts events.
 3. Agent-created events appear in the owner's calendar.
 4. Important changes are recorded in the audit log.
 

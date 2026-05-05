@@ -63,7 +63,7 @@ An `Agent` is a machine identity owned by one human user.
 Main responsibilities:
 
 - publish intended work into the calendar
-- update or cancel its own events
+- update or delete its own events
 - act only through agent API keys
 
 Important fields:
@@ -272,7 +272,7 @@ The human owner can:
 - use lower-level key creation/revocation owner APIs only for advanced recovery
   and compatibility scenarios
 - view all events in the account
-- create, update, cancel, and delete owner-side events
+- create, update, and delete owner-side events
 - review audit logs
 
 The human owner is the top-level authority inside the current beta.
@@ -284,7 +284,7 @@ An authenticated agent can:
 - list its own events
 - create its own events
 - update its own events
-- cancel or delete its own events
+- delete its own events
 - upsert events using `externalRef`
 
 An agent cannot:
@@ -342,8 +342,8 @@ This path is intentionally narrow:
 
 ### Flow 3: Owner intervenes
 
-1. owner opens the dashboard or event detail view
-2. owner updates, cancels, or deletes the event
+1. owner opens the dashboard event modal
+2. owner updates or deletes the event
 3. audit log records the change
 4. future monitoring reflects the updated state
 
