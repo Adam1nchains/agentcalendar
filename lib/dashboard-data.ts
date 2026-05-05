@@ -177,6 +177,7 @@ export async function loadDashboardData({
         timezone: true,
         externalRef: true,
         metadataJson: true,
+        reminderMinutesBefore: true,
         agent: {
           select: {
             id: true,
@@ -206,6 +207,7 @@ export async function loadDashboardData({
         timezone: true,
         externalRef: true,
         metadataJson: true,
+        reminderMinutesBefore: true,
         agent: {
           select: {
             id: true,

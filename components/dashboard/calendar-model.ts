@@ -32,6 +32,7 @@ export type CalendarEventDetail = CalendarEventSummary & {
   timezone: string;
   externalRef: string | null;
   metadataJson: Record<string, unknown> | null;
+  reminderMinutesBefore: number | null;
 };
 
 export type CalendarCreateDraft = {
@@ -43,6 +44,7 @@ export type CalendarCreateDraft = {
   endAt: string;
   timezone: string;
   externalRef: string;
+  reminderMinutesBefore: number | null;
 };
 
 export function getCalendarEventDisplayState(

@@ -70,6 +70,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     endAt: event.endAt.toISOString(),
     timezone: event.timezone,
     externalRef: event.externalRef,
+    reminderMinutesBefore: event.reminderMinutesBefore,
     metadataJson:
       event.metadataJson && typeof event.metadataJson === "object" && !Array.isArray(event.metadataJson)
         ? (event.metadataJson as Record<string, unknown>)

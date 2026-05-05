@@ -23,6 +23,7 @@ their own scheduled work.
 - Human dashboard for viewing and managing owner events and agent events
 - Month calendar view with agent filtering
 - Owner event creation, editing, deletion, and optional assignment to an agent
+- Optional owner-side in-app reminders for events
 - Audit log for important workspace actions
 - Login history for owner account monitoring
 - Minimal super admin console for beta operations
@@ -34,6 +35,7 @@ their own scheduled work.
 - Public shared calendars
 - External Google/Apple/Outlook calendar sync
 - Email notifications
+- Agent-authored reminder settings
 - Approval workflows
 - Natural-language scheduling inside AgentCalendar
 - Billing and subscriptions
@@ -155,9 +157,22 @@ their own scheduled work.
 - `source`: `agent` or `human`
 - `externalRef` nullable
 - `metadataJson` nullable
+- `reminderMinutesBefore` nullable
 - `createdAt`
 - `updatedAt`
 - `deletedAt` nullable for soft delete
+
+### Notification
+
+- `id`
+- `userId` foreign key
+- `eventId` nullable foreign key
+- `title`
+- `body` nullable
+- `dueAt`
+- `readAt` nullable
+- `deletedAt` nullable for soft delete
+- `createdAt`
 
 ### AuditLog
 
@@ -202,6 +217,22 @@ their own scheduled work.
 - Scheduling conflicts are allowed in the MVP.
 - Soft-deleted events are hidden from normal calendar queries but preserved for
   audit history.
+- Owner-created or owner-edited events may choose an in-app reminder, defaulting
+  to no reminder.
+- Reminder notifications are due relative to `startAt`, for example 15 minutes
+  before the event starts.
+- Deleting an event soft-deletes its related notifications.
+- Agent API writes do not set reminders in the MVP; this keeps the agent surface
+  focused on calendar CRUD.
+
+## Notification Rules
+
+- Notifications are in-app only in the MVP.
+- The dashboard bell materializes due reminders and shows unread/read messages.
+- Clicking an event reminder opens the same event modal used by calendar cells
+  and the upcoming-events queue.
+- `npm run cleanup:deleted` hard-deletes soft-deleted events and notifications
+  older than `DELETE_RETENTION_DAYS`, defaulting to 90 days.
 
 ## Auth Model
 

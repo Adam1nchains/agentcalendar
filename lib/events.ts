@@ -12,6 +12,14 @@ const agentEventCreateShape = z.object({
   metadata: z.record(z.string(), z.unknown()).optional().nullable()
 });
 
+const reminderMinutesBeforeSchema = z
+  .union([z.number().int().min(0).max(10080), z.null()])
+  .optional()
+  .refine(
+    (value) => value === undefined || value === null || [0, 5, 15, 60, 1440].includes(value),
+    "Unsupported reminder option"
+  );
+
 function validateDateRange(
   value: { startAt?: string; endAt?: string },
   ctx: z.RefinementCtx
@@ -44,7 +52,8 @@ function validateListDateRange(
 
 export const ownerEventCreateSchema = agentEventCreateShape
   .extend({
-    agentId: z.string().trim().max(191).optional().nullable()
+    agentId: z.string().trim().max(191).optional().nullable(),
+    reminderMinutesBefore: reminderMinutesBeforeSchema
   })
   .superRefine(validateDateRange);
 
@@ -64,5 +73,8 @@ export const agentEventUpdateSchema = agentEventCreateShape
   .superRefine(validateDateRange);
 
 export const ownerEventUpdateSchema = agentEventCreateShape
+  .extend({
+    reminderMinutesBefore: reminderMinutesBeforeSchema
+  })
   .partial()
   .superRefine(validateDateRange);

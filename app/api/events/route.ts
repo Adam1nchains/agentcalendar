@@ -96,6 +96,7 @@ export async function POST(request: Request) {
       endAt: new Date(parsed.data.endAt),
       timezone: parsed.data.timezone ?? session.user.timezone,
       externalRef: parsed.data.externalRef,
+      reminderMinutesBefore: parsed.data.reminderMinutesBefore ?? null,
       metadataJson:
         (parsed.data.metadata as Prisma.InputJsonValue | undefined) ?? undefined,
       source: "human"

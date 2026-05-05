@@ -315,6 +315,9 @@ Current state:
 - event display state was normalized so upcoming, ongoing, and past are derived
   from event time; cancellation was removed from the event model in favor of
   direct event deletion
+- in-app reminder MVP completed: owner event forms can set optional reminders,
+  the topbar bell shows due reminders, notification clicks open the shared event
+  modal, and soft-deleted events also soft-delete related notifications
 
 Why this matters:
 

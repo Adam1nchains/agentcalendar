@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NotificationBell } from "@/components/dashboard/notification-bell";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { type Locale, getDictionary } from "@/lib/i18n";
 
@@ -52,6 +53,7 @@ export function DashboardHeader({
           </Link>
         ) : null}
         <div className="dashboard-user-label">{displayName}</div>
+        <NotificationBell locale={locale} />
         <Link
           href="/settings"
           className="button secondary button-compact topbar-icon-button"

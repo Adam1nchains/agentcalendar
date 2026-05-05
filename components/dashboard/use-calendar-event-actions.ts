@@ -13,13 +13,17 @@ type ApiErrorPayload = {
 };
 
 function formDataToEventPayload(formData: FormData, defaultTimezone: string) {
+  const reminderMinutesBefore = String(formData.get("reminderMinutesBefore") ?? "");
+
   return {
     title: String(formData.get("title") ?? ""),
     description: String(formData.get("description") ?? "") || null,
     startAt: new Date(String(formData.get("startAt") ?? "")).toISOString(),
     endAt: new Date(String(formData.get("endAt") ?? "")).toISOString(),
     timezone: String(formData.get("timezone") ?? defaultTimezone),
-    externalRef: String(formData.get("externalRef") ?? "") || null
+    externalRef: String(formData.get("externalRef") ?? "") || null,
+    reminderMinutesBefore:
+      reminderMinutesBefore === "" ? null : Number(reminderMinutesBefore)
   };
 }
 

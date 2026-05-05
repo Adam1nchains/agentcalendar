@@ -13,6 +13,7 @@ type EventFormValues = {
   endAt: string;
   timezone: string;
   externalRef: string;
+  reminderMinutesBefore: number | null;
   metadataJson?: Record<string, unknown> | null;
 };
 
@@ -61,6 +62,24 @@ export function CalendarEventFormFields({
       <label>
         {copy.eventForms.endTime}
         <input type="datetime-local" name="endAt" defaultValue={values.endAt} required />
+      </label>
+      <label>
+        {copy.eventForms.reminder}
+        <select
+          name="reminderMinutesBefore"
+          defaultValue={
+            values.reminderMinutesBefore === null
+              ? ""
+              : String(values.reminderMinutesBefore)
+          }
+        >
+          <option value="">{copy.eventForms.reminderNone}</option>
+          <option value="0">{copy.eventForms.reminderAtStart}</option>
+          <option value="5">{copy.eventForms.reminderFiveMinutes}</option>
+          <option value="15">{copy.eventForms.reminderFifteenMinutes}</option>
+          <option value="60">{copy.eventForms.reminderOneHour}</option>
+          <option value="1440">{copy.eventForms.reminderOneDay}</option>
+        </select>
       </label>
       <details className="advanced-fields">
         <summary>{copy.dashboard.advancedEventOptions}</summary>

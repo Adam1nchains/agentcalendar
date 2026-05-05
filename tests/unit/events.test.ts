@@ -52,6 +52,24 @@ describe("event schemas", () => {
     expect(result.success).toBe(false);
   });
 
+  it("allows supported owner reminder options and rejects arbitrary values", () => {
+    expect(
+      ownerEventCreateSchema.safeParse({
+        ...validEvent,
+        agentId: null,
+        reminderMinutesBefore: 15
+      }).success
+    ).toBe(true);
+
+    expect(
+      ownerEventCreateSchema.safeParse({
+        ...validEvent,
+        agentId: null,
+        reminderMinutesBefore: 7
+      }).success
+    ).toBe(false);
+  });
+
   it("allows partial updates but validates the range when both dates are present", () => {
     expect(agentEventUpdateSchema.safeParse({ title: "Retitled" }).success).toBe(true);
     expect(

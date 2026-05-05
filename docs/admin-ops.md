@@ -98,3 +98,22 @@ an agreed secure channel.
 
 This is a beta recovery tool, not the long-term public-account reset flow. A
 future mature implementation should use verified email-based password reset.
+
+## Deleted Record Cleanup
+
+Events and reminder notifications are soft-deleted first so ordinary dashboard
+queries can hide them while the audit trail still explains what happened. To
+prevent old deleted rows from growing forever, run the cleanup command on the
+server when needed:
+
+```bash
+cd /root/apps/agentcalendar/current
+COMPOSE_PROJECT_NAME=agentcalendar docker compose run --rm --no-deps app npm run cleanup:deleted
+```
+
+By default, the command hard-deletes soft-deleted events and notifications older
+than 90 days. Override the retention window if needed:
+
+```bash
+DELETE_RETENTION_DAYS=30 COMPOSE_PROJECT_NAME=agentcalendar docker compose run --rm --no-deps app npm run cleanup:deleted
+```

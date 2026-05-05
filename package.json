@@ -16,6 +16,7 @@
     "demo:seed": "node scripts/seed-demo.cjs",
     "beta:seed-users": "node scripts/seed-closed-beta-users.cjs",
     "admin:promote": "node scripts/promote-super-admin.cjs",
+    "cleanup:deleted": "node scripts/cleanup-deleted-records.cjs",
     "demo:run": "./scripts/run-local-demo.sh",
     "cli": "node ./bin/agentcalendar.mjs",
     "test": "vitest run",

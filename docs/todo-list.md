@@ -380,6 +380,9 @@ Current state:
   separate full detail page in ordinary event editing, upcoming-event rows open
   the same modal as calendar event clicks, and the derived time state appears as
   a compact uppercase badge
+- in-app reminder MVP completed: owner event forms can set optional reminders,
+  the topbar bell shows due reminders, notification clicks open the shared event
+  modal, and soft-deleted events also soft-delete related notifications
 
 Why this matters:
 

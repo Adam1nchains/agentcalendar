@@ -25,7 +25,8 @@ const dictionaries = {
       past: "past",
       working: "Working...",
       saveChanges: "Save changes",
-      deleteEvent: "Delete event"
+      deleteEvent: "Delete event",
+      notifications: "Notifications"
     },
     authTabs: {
       label: "Account access",
@@ -311,12 +312,19 @@ const dictionaries = {
       noPayload: "no payload",
       noAuditForEvent: "No audit entries found for this event."
     },
-    eventForms: {
+      eventForms: {
       agentOwner: "Agent owner",
       title: "Title",
       description: "Description",
       startTime: "Start time",
       endTime: "End time",
+      reminder: "Reminder",
+      reminderNone: "No reminder",
+      reminderAtStart: "At start time",
+      reminderFiveMinutes: "5 minutes before",
+      reminderFifteenMinutes: "15 minutes before",
+      reminderOneHour: "1 hour before",
+      reminderOneDay: "1 day before",
       timezone: "Timezone",
       externalRef: "External ref",
       ownerEventTitlePlaceholder: "Owner scheduled checkpoint",
@@ -327,6 +335,14 @@ const dictionaries = {
       createError: "Unable to create event.",
       saveError: "Unable to update event.",
       deleteError: "Unable to delete event."
+    },
+    notifications: {
+      title: "Notifications",
+      markAllRead: "Mark all read",
+      empty: "No notifications yet.",
+      unread: (count: number) => `${count} unread`,
+      openEvent: "Open event",
+      reminder: "Reminder"
     }
   },
   zh: {
@@ -351,7 +367,8 @@ const dictionaries = {
       past: "过去",
       working: "处理中...",
       saveChanges: "保存修改",
-      deleteEvent: "删除日程"
+      deleteEvent: "删除日程",
+      notifications: "通知"
     },
     authTabs: {
       label: "账户入口",
@@ -628,6 +645,13 @@ const dictionaries = {
       description: "说明",
       startTime: "开始时间",
       endTime: "结束时间",
+      reminder: "提醒",
+      reminderNone: "不提醒",
+      reminderAtStart: "开始时提醒",
+      reminderFiveMinutes: "提前 5 分钟",
+      reminderFifteenMinutes: "提前 15 分钟",
+      reminderOneHour: "提前 1 小时",
+      reminderOneDay: "提前 1 天",
       timezone: "时区",
       externalRef: "外部引用",
       ownerEventTitlePlaceholder: "主人安排的检查点",
@@ -638,6 +662,14 @@ const dictionaries = {
       createError: "暂时无法创建日程。",
       saveError: "暂时无法更新日程。",
       deleteError: "暂时无法删除日程。"
+    },
+    notifications: {
+      title: "通知",
+      markAllRead: "全部标为已读",
+      empty: "暂无通知。",
+      unread: (count: number) => `${count} 条未读`,
+      openEvent: "打开日程",
+      reminder: "提醒"
     }
   }
 } as const;

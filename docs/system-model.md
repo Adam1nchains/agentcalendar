@@ -152,6 +152,7 @@ Important fields:
 - `source`
 - `externalRef`
 - `metadataJson`
+- `reminderMinutesBefore`
 - `deletedAt`
 
 Relations:
@@ -183,6 +184,34 @@ Important behavior:
   unchecked agents
 - deleted events are hidden from the calendar and preserved for traceability
   through audit history
+
+### Notification
+
+A `Notification` is an in-app message for a human owner.
+
+Important fields:
+
+- `title`
+- `body`
+- `dueAt`
+- `readAt`
+- `deletedAt`
+
+Relations:
+
+- each notification belongs to one `user`
+- a notification may reference one `event`
+
+Current behavior:
+
+- event reminders are optional and default to no reminder
+- reminder due time is calculated from event start time minus
+  `reminderMinutesBefore`
+- due reminders are materialized when the owner dashboard notification API is
+  read
+- deleting an event also soft-deletes its related notifications
+- old soft-deleted events and notifications can be hard-deleted with
+  `npm run cleanup:deleted`
 
 ### Audit Log
 

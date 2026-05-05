@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { getUserSession } from "@/lib/auth";
 import { ownerEventUpdateSchema } from "@/lib/events";
+import { softDeleteEventNotifications } from "@/lib/notifications";
 
 type RouteContext = {
   params: Promise<{
@@ -74,6 +75,9 @@ export async function PATCH(request: Request, context: RouteContext) {
       ...(parsed.data.externalRef !== undefined
         ? { externalRef: parsed.data.externalRef }
         : {}),
+      ...(parsed.data.reminderMinutesBefore !== undefined
+        ? { reminderMinutesBefore: parsed.data.reminderMinutesBefore }
+        : {}),
       ...(parsed.data.metadata !== undefined
         ? {
             metadataJson:
@@ -83,6 +87,14 @@ export async function PATCH(request: Request, context: RouteContext) {
         : {})
     }
   });
+
+  if (
+    parsed.data.startAt !== undefined ||
+    parsed.data.endAt !== undefined ||
+    parsed.data.reminderMinutesBefore !== undefined
+  ) {
+    await softDeleteEventNotifications(event.id, session.user.id);
+  }
 
   await createAuditLog({
     userId: session.user.id,
@@ -116,14 +128,28 @@ export async function DELETE(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Event not found." }, { status: 404 });
   }
 
-  await prisma.event.update({
-    where: {
-      id: existing.id
-    },
-    data: {
-      deletedAt: new Date()
-    }
-  });
+  const deletedAt = new Date();
+
+  await prisma.$transaction([
+    prisma.event.update({
+      where: {
+        id: existing.id
+      },
+      data: {
+        deletedAt
+      }
+    }),
+    prisma.notification.updateMany({
+      where: {
+        eventId: existing.id,
+        userId: session.user.id,
+        deletedAt: null
+      },
+      data: {
+        deletedAt
+      }
+    })
+  ]);
 
   await createAuditLog({
     userId: session.user.id,

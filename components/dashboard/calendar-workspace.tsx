@@ -85,6 +85,7 @@ export function CalendarWorkspace({
       endAt,
       timezone: defaultTimezone,
       externalRef: "",
+      reminderMinutesBefore: null
     });
   }
 
@@ -244,6 +245,7 @@ export function CalendarWorkspace({
                 endAt: toDateTimeLocalValue(new Date(editingEvent.endAt)),
                 timezone: editingEvent.timezone,
                 externalRef: editingEvent.externalRef ?? "",
+                reminderMinutesBefore: editingEvent.reminderMinutesBefore,
                 metadataJson: editingEvent.metadataJson
               }}
             />

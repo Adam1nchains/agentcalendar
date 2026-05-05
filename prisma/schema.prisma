@@ -23,6 +23,7 @@ model User {
   sessions      Session[]
   agents        Agent[]
   events        Event[]
+  notifications Notification[]
   auditLogs     AuditLog[]
   loginLogs     LoginLog[]
 
@@ -111,14 +112,35 @@ model Event {
   source      EventSource  @default(agent)
   externalRef String?
   metadataJson Json?
+  reminderMinutesBefore Int?
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   deletedAt   DateTime?
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   agent       Agent?       @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  notifications Notification[]
 
   @@index([userId, startAt])
   @@index([agentId, startAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  eventId   String?
+  title     String
+  body      String?
+  dueAt     DateTime
+  readAt    DateTime?
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, dueAt])
+  @@index([userId, dueAt])
+  @@index([userId, readAt, deletedAt])
+  @@index([eventId])
 }
 
 model AuditLog {
