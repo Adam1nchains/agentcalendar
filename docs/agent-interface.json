@@ -50,7 +50,8 @@
         "endAt": "ISO-8601 datetime with timezone or Z",
         "timezone": "IANA timezone string",
         "externalRef": "string|null",
-        "status": "scheduled|completed|cancelled",
+        "status": "legacy optional request field: scheduled|cancelled; omit for normal scheduling",
+        "cancelledAt": "ISO-8601 datetime|null; response field only",
         "metadata": "object|null"
       },
       "queryFields": {

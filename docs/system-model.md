@@ -153,6 +153,7 @@ Important fields:
 - `source`
 - `externalRef`
 - `metadataJson`
+- `cancelledAt`
 - `deletedAt`
 
 Relations:
@@ -165,11 +166,14 @@ Current event sources:
 - `agent`
 - `human`
 
-Current event states:
+Current user-facing event time states:
 
-- `scheduled`
-- `completed`
-- `cancelled`
+- `future`
+- `ongoing`
+- `past`
+
+These are derived from `startAt` and `endAt`, not manually stored. Cancellation
+is a separate event attribute represented by `cancelledAt`.
 
 Important behavior:
 
@@ -179,7 +183,6 @@ Important behavior:
 - agent-created and agent-assigned events are visible by default; the left-rail
   agent checklist stores hidden agent IDs and hides only events belonging to
   unchecked agents
-- cancelled events remain available as event records unless deleted
 - deleted events are hidden from the calendar and preserved for traceability
   through audit history
 

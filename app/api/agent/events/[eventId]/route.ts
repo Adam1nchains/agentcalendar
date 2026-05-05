@@ -134,7 +134,12 @@ export async function PATCH(request: Request, context: RouteContext) {
       ...(parsed.data.description !== undefined
         ? { description: parsed.data.description }
         : {}),
-      ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
+      ...(parsed.data.status === "cancelled"
+        ? { cancelledAt: existing.cancelledAt ?? new Date(), status: "scheduled" as const }
+        : {}),
+      ...(parsed.data.status === "scheduled"
+        ? { cancelledAt: null, status: "scheduled" as const }
+        : {}),
       ...(parsed.data.startAt !== undefined ? { startAt: nextStartAt } : {}),
       ...(parsed.data.endAt !== undefined ? { endAt: nextEndAt } : {}),
       ...(parsed.data.timezone !== undefined
@@ -163,7 +168,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     targetId: event.id,
     payload: {
       title: event.title,
-      status: event.status,
+      cancelledAt: event.cancelledAt?.toISOString() ?? null,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString()
     }

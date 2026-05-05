@@ -99,8 +99,16 @@ Supported request fields:
 - `endAt`
 - `timezone`
 - `externalRef`
-- `status`
 - `metadata`
+
+Event time state is derived by AgentCalendar:
+
+- future: `startAt` is later than now
+- ongoing: now is between `startAt` and `endAt`
+- past: `endAt` is earlier than now
+
+Do not send a `completed` status. If a planned item is no longer needed, delete
+the event.
 
 ## Time Format Rule
 
@@ -160,15 +168,11 @@ curl -X PATCH "https://api.agentcalendar.net/api/agent/events/<event-id>" \
   }'
 ```
 
-### Cancel Event
+### Delete Event
 
 ```bash
-curl -X PATCH "https://api.agentcalendar.net/api/agent/events/<event-id>" \
-  -H "Authorization: Bearer ac_live_..." \
-  -H "Content-Type: application/json" \
-  -d '{
-    "status": "cancelled"
-  }'
+curl -X DELETE "https://api.agentcalendar.net/api/agent/events/<event-id>" \
+  -H "Authorization: Bearer ac_live_..."
 ```
 
 ### Upsert Event

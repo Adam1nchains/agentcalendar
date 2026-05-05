@@ -30,7 +30,6 @@ const commandReference = {
         "--external-ref",
         "--metadata",
         "--metadata-file",
-        "--status",
         "--stdin",
         "--json"
       ]
@@ -47,7 +46,6 @@ const commandReference = {
         "--external-ref",
         "--metadata",
         "--metadata-file",
-        "--status",
         "--stdin",
         "--json"
       ]
@@ -57,13 +55,8 @@ const commandReference = {
       arguments: ["eventId"],
       options: ["--json"]
     },
-    "events complete": {
-      description: "Mark an event as completed.",
-      arguments: ["eventId"],
-      options: ["--json"]
-    },
     "events cancel": {
-      description: "Mark an event as cancelled.",
+      description: "Legacy alias for deleting an event.",
       arguments: ["eventId"],
       options: ["--json"]
     },
@@ -79,7 +72,6 @@ const commandReference = {
         "--external-ref",
         "--metadata",
         "--metadata-file",
-        "--status",
         "--stdin",
         "--json"
       ]
@@ -100,8 +92,7 @@ Usage:
   agentcalendar events create --title TEXT --start ISO --end ISO [options]
   agentcalendar events update <event-id> [options]
   agentcalendar events delete <event-id> [--json]
-  agentcalendar events complete <event-id> [--json]
-  agentcalendar events cancel <event-id> [--json]
+  agentcalendar events cancel <event-id> [--json]  # legacy alias for delete
   agentcalendar events upsert --external-ref REF --title TEXT --start ISO --end ISO [options]
 
 Global options:
@@ -117,7 +108,6 @@ Create/update/upsert options:
   --description TEXT
   --timezone TZ
   --external-ref REF
-  --status STATUS    scheduled | completed | cancelled
   --metadata JSON
   --metadata-file FILE
   --stdin            Read JSON body from stdin
@@ -365,9 +355,13 @@ async function main() {
     return;
   }
 
-  if (command === "delete") {
+  if (command === "complete") {
+    throw new Error("Event completion is derived from endAt. Use update to change time, or delete to remove the event.");
+  }
+
+  if (command === "delete" || command === "cancel") {
     if (!maybeEventId) {
-      throw new Error("Usage: agentcalendar events delete <event-id>");
+      throw new Error(`Usage: agentcalendar events ${command} <event-id>`);
     }
     const payload = await request(config, `/api/agent/events/${maybeEventId}`, {
       method: "DELETE"
@@ -377,24 +371,6 @@ async function main() {
       return;
     }
     console.log(`Deleted event ${maybeEventId}.`);
-    return;
-  }
-
-  if (command === "complete" || command === "cancel") {
-    if (!maybeEventId) {
-      throw new Error(`Usage: agentcalendar events ${command} <event-id>`);
-    }
-    const status = command === "complete" ? "completed" : "cancelled";
-    const payload = await request(config, `/api/agent/events/${maybeEventId}`, {
-      method: "PATCH",
-      body: JSON.stringify({ status })
-    });
-    if (config.json) {
-      console.log(JSON.stringify(payload, null, 2));
-      return;
-    }
-    console.log(`${command === "complete" ? "Completed" : "Cancelled"} event:`);
-    printEvent(payload.event);
     return;
   }
 

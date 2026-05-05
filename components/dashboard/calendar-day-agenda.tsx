@@ -1,7 +1,7 @@
 "use client";
 
 import { type CalendarEventSummary } from "@/components/dashboard/calendar-model";
-import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
+import { type Locale, getDictionary, getIntlLocale, translateEventState } from "@/lib/i18n";
 
 type CalendarDayAgendaProps<TEvent extends CalendarEventSummary> = {
   locale: Locale;
@@ -37,7 +37,7 @@ export function CalendarDayAgenda<TEvent extends CalendarEventSummary>({
             <button
               key={event.id}
               type="button"
-              className={`day-agenda-item status-${event.status}`}
+              className={`day-agenda-item event-state-${event.displayState}`}
               onClick={() => onEdit(event)}
             >
               <span className="day-agenda-time">
@@ -49,7 +49,7 @@ export function CalendarDayAgenda<TEvent extends CalendarEventSummary>({
               <span className="day-agenda-body">
                 <strong>{event.title}</strong>
                 <small>
-                  {event.agent?.name ?? ownerLabel} · {translateStatus(locale, event.status)}
+                  {event.agent?.name ?? ownerLabel} · {translateEventState(locale, event.displayState)}
                 </small>
               </span>
             </button>

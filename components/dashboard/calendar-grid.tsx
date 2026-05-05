@@ -7,7 +7,7 @@ import {
   type Locale,
   getDictionary,
   getIntlLocale,
-  translateStatus
+  translateEventState
 } from "@/lib/i18n";
 import {
   type CalendarEventSummary,
@@ -147,8 +147,8 @@ export function CalendarGrid<TEvent extends CalendarEventSummary>({
                       <button
                         key={event.id}
                         type="button"
-                        className={`calendar-event-pill status-${event.status}`}
-                        aria-label={`${event.title}, ${translateStatus(locale, event.status)}`}
+                        className={`calendar-event-pill event-state-${event.displayState}`}
+                        aria-label={`${event.title}, ${translateEventState(locale, event.displayState)}`}
                         onDoubleClick={(mouseEvent) => {
                           mouseEvent.stopPropagation();
                           onEdit(event);

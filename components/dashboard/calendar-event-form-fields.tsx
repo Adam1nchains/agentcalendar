@@ -1,10 +1,9 @@
 "use client";
 
 import {
-  type CalendarAgentOption,
-  type CalendarEventStatus
+  type CalendarAgentOption
 } from "@/components/dashboard/calendar-model";
-import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type EventFormValues = {
   agentId?: string;
@@ -14,7 +13,6 @@ type EventFormValues = {
   endAt: string;
   timezone: string;
   externalRef: string;
-  status: CalendarEventStatus;
   metadataJson?: Record<string, unknown> | null;
 };
 
@@ -70,14 +68,6 @@ export function CalendarEventFormFields({
         <label>
           {copy.eventForms.timezone}
           <input type="text" name="timezone" defaultValue={values.timezone} required />
-        </label>
-        <label>
-          {copy.eventForms.status}
-          <select name="status" defaultValue={values.status}>
-            <option value="scheduled">{translateStatus(locale, "scheduled")}</option>
-            <option value="completed">{translateStatus(locale, "completed")}</option>
-            <option value="cancelled">{translateStatus(locale, "cancelled")}</option>
-          </select>
         </label>
         <label>
           {copy.eventForms.externalRef}

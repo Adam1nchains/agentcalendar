@@ -20,13 +20,13 @@ const dictionaries = {
       personalOnly: "Personal only",
       dormant: "dormant",
       active: "active",
-      scheduled: "scheduled",
-      completed: "completed",
       cancelled: "cancelled",
+      future: "future",
+      ongoing: "ongoing",
+      past: "past",
       working: "Working...",
       saveChanges: "Save changes",
       deleteEvent: "Delete event",
-      cancelEvent: "Cancel event",
       openFullDetailPage: "Open full detail page"
     },
     authTabs: {
@@ -202,7 +202,7 @@ const dictionaries = {
       noDayEvents: "No events on this day.",
       advancedEventOptions: "Advanced options",
       advancedEventHelp:
-        "Timezone, status, and external reference are useful for agents and integrations.",
+        "Timezone and external reference are useful for agents and integrations.",
       monthNavPrevious: "Previous month",
       monthNavNext: "Next month",
       agentName: "Agent name",
@@ -320,7 +320,6 @@ const dictionaries = {
       startTime: "Start time",
       endTime: "End time",
       timezone: "Timezone",
-      status: "Status",
       externalRef: "External ref",
       ownerEventTitlePlaceholder: "Owner scheduled checkpoint",
       ownerEventDescriptionPlaceholder: "Optional note for the agent and owner.",
@@ -329,7 +328,6 @@ const dictionaries = {
       creating: "Creating...",
       createError: "Unable to create event.",
       saveError: "Unable to update event.",
-      cancelError: "Unable to cancel event.",
       deleteError: "Unable to delete event."
     }
   },
@@ -350,13 +348,13 @@ const dictionaries = {
       personalOnly: "仅自己查看",
       dormant: "休眠",
       active: "活跃",
-      scheduled: "已安排",
-      completed: "已完成",
       cancelled: "已取消",
+      future: "未来",
+      ongoing: "进行中",
+      past: "过去",
       working: "处理中...",
       saveChanges: "保存修改",
       deleteEvent: "删除日程",
-      cancelEvent: "取消日程",
       openFullDetailPage: "打开完整详情页"
     },
     authTabs: {
@@ -522,7 +520,7 @@ const dictionaries = {
       openDayEvents: "查看全部日程",
       noDayEvents: "这一天还没有日程。",
       advancedEventOptions: "高级选项",
-      advancedEventHelp: "时区、状态和 external reference 主要用于 agent 与集成场景。",
+      advancedEventHelp: "时区和 external reference 主要用于 agent 与集成场景。",
       monthNavPrevious: "上个月",
       monthNavNext: "下个月",
       agentName: "Agent 名称",
@@ -635,7 +633,6 @@ const dictionaries = {
       startTime: "开始时间",
       endTime: "结束时间",
       timezone: "时区",
-      status: "状态",
       externalRef: "外部引用",
       ownerEventTitlePlaceholder: "主人安排的检查点",
       ownerEventDescriptionPlaceholder: "给主人或 agent 的备注，可留空。",
@@ -644,7 +641,6 @@ const dictionaries = {
       creating: "创建中...",
       createError: "暂时无法创建日程。",
       saveError: "暂时无法更新日程。",
-      cancelError: "暂时无法取消日程。",
       deleteError: "暂时无法删除日程。"
     }
   }
@@ -662,7 +658,12 @@ export function getIntlLocale(locale: Locale) {
   return locale === "zh" ? "zh-CN" : "en-SG";
 }
 
-export function translateStatus(locale: Locale, status: "dormant" | "active" | "scheduled" | "completed" | "cancelled") {
+export function translateStatus(locale: Locale, status: "dormant" | "active") {
   const common = getDictionary(locale).common;
   return common[status];
+}
+
+export function translateEventState(locale: Locale, state: "future" | "ongoing" | "past" | "cancelled") {
+  const common = getDictionary(locale).common;
+  return common[state];
 }

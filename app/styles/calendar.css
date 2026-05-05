@@ -276,26 +276,30 @@
   transform: translateY(-1px);
 }
 
-.calendar-event-pill.status-cancelled {
+.calendar-event-pill.event-state-cancelled {
   border-color: rgba(180, 83, 9, 0.16);
   color: #78350f;
   background: #fffbeb;
   box-shadow: none;
 }
 
-.calendar-event-pill.status-cancelled::before {
+.calendar-event-pill.event-state-cancelled::before {
   background: #d97706;
 }
 
-.calendar-event-pill.status-completed {
+.calendar-event-pill.event-state-past {
   border-color: rgba(75, 85, 99, 0.16);
   color: #1f2937;
   background: #f3f4f6;
   box-shadow: none;
 }
 
-.calendar-event-pill.status-completed::before {
+.calendar-event-pill.event-state-past::before {
   background: #6b7280;
+}
+
+.calendar-event-pill.event-state-ongoing::before {
+  background: #16a34a;
 }
 
 .calendar-event-main {
@@ -421,12 +425,16 @@
   transform: translateY(-1px);
 }
 
-.day-agenda-item.status-cancelled::before {
+.day-agenda-item.event-state-cancelled::before {
   background: #d97706;
 }
 
-.day-agenda-item.status-completed::before {
+.day-agenda-item.event-state-past::before {
   background: #6b7280;
+}
+
+.day-agenda-item.event-state-ongoing::before {
+  background: #16a34a;
 }
 
 .day-agenda-time {

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { type Locale, getDictionary, translateStatus } from "@/lib/i18n";
+import { type Locale, getDictionary } from "@/lib/i18n";
 
 type EditEventFormProps = {
   locale: Locale;
@@ -14,7 +14,6 @@ type EditEventFormProps = {
     endAt: string;
     timezone: string;
     externalRef: string | null;
-    status: "scheduled" | "completed" | "cancelled";
   };
 };
 
@@ -32,7 +31,6 @@ export function EditEventForm({ locale, event }: EditEventFormProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isCancelling, setIsCancelling] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const copy = getDictionary(locale);
 
@@ -78,22 +76,6 @@ export function EditEventForm({ locale, event }: EditEventFormProps) {
       );
     } finally {
       setIsSubmitting(false);
-    }
-  }
-
-  async function handleCancel() {
-    setError(null);
-    setIsCancelling(true);
-
-    try {
-      await patchEvent({ status: "cancelled" });
-      router.refresh();
-    } catch (caughtError) {
-      setError(
-        caughtError instanceof Error ? caughtError.message : copy.eventForms.cancelError
-      );
-    } finally {
-      setIsCancelling(false);
     }
   }
 
@@ -173,16 +155,6 @@ export function EditEventForm({ locale, event }: EditEventFormProps) {
         <button type="submit" className="button primary" disabled={isSubmitting}>
           {isSubmitting ? copy.dashboard.saving : copy.common.saveChanges}
         </button>
-        {event.status !== "cancelled" ? (
-          <button
-            type="button"
-            className="button ghost"
-            onClick={handleCancel}
-            disabled={isCancelling}
-          >
-            {isCancelling ? copy.common.working : copy.common.cancelEvent}
-          </button>
-        ) : null}
         <button
           type="button"
           className="button ghost"

@@ -5,6 +5,8 @@ export type CalendarAgentOption = {
 };
 
 export type CalendarEventStatus = "scheduled" | "completed" | "cancelled";
+export type CalendarEventTimeState = "future" | "ongoing" | "past";
+export type CalendarEventDisplayState = CalendarEventTimeState | "cancelled";
 
 export type CalendarGridDay = {
   date: string;
@@ -22,13 +24,15 @@ export type CalendarEventSummary = {
   id: string;
   title: string;
   status: CalendarEventStatus;
+  displayState: CalendarEventDisplayState;
   startAt: string;
+  endAt: string;
+  cancelledAt: string | null;
   agent: CalendarEventAgent | null;
 };
 
 export type CalendarEventDetail = CalendarEventSummary & {
   description: string | null;
-  endAt: string;
   timezone: string;
   externalRef: string | null;
   metadataJson: Record<string, unknown> | null;
@@ -43,8 +47,29 @@ export type CalendarCreateDraft = {
   endAt: string;
   timezone: string;
   externalRef: string;
-  status: CalendarEventStatus;
 };
+
+export function getCalendarEventDisplayState(
+  event: Pick<CalendarEventSummary, "startAt" | "endAt" | "cancelledAt" | "status">,
+  now = new Date()
+): CalendarEventDisplayState {
+  if (event.cancelledAt || event.status === "cancelled") {
+    return "cancelled";
+  }
+
+  const startAt = new Date(event.startAt);
+  const endAt = new Date(event.endAt);
+
+  if (now < startAt) {
+    return "future";
+  }
+
+  if (now >= endAt) {
+    return "past";
+  }
+
+  return "ongoing";
+}
 
 export function toDateTimeLocalValue(date: Date) {
   const year = date.getFullYear();

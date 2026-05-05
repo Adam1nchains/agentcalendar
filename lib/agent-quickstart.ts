@@ -63,10 +63,17 @@ POST   /api/agent/events/upsert
 - \`endAt\`: ISO-8601 datetime with timezone or Z
 - \`timezone\`: IANA timezone string, for example \`Asia/Singapore\`
 - \`externalRef\`: string or null
-- \`status\`: \`scheduled\`, \`completed\`, or \`cancelled\`
 - \`metadata\`: object or null
 
 Always send full ISO-8601 datetimes.
+
+Event time state is derived automatically:
+
+- future: \`startAt\` is later than now
+- ongoing: now is between \`startAt\` and \`endAt\`
+- past: \`endAt\` is earlier than now
+
+Do not send a "completed" status. If a plan is no longer needed, delete it.
 
 Good examples:
 
@@ -142,15 +149,11 @@ curl -X PATCH "${AGENT_API_BASE_URL}/api/agent/events/<event-id>" \\
   }'
 \`\`\`
 
-## Cancel Event
+## Delete Event
 
 \`\`\`bash
-curl -X PATCH "${AGENT_API_BASE_URL}/api/agent/events/<event-id>" \\
-  -H "Authorization: Bearer ac_live_..." \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "status": "cancelled"
-  }'
+curl -X DELETE "${AGENT_API_BASE_URL}/api/agent/events/<event-id>" \\
+  -H "Authorization: Bearer ac_live_..."
 \`\`\`
 
 ## Error Meaning

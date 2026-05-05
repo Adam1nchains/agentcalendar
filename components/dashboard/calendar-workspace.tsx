@@ -17,7 +17,7 @@ import {
   toDateTimeLocalValue
 } from "@/components/dashboard/calendar-model";
 import { useCalendarEventActions } from "@/components/dashboard/use-calendar-event-actions";
-import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
+import { type Locale, getDictionary, getIntlLocale, translateEventState } from "@/lib/i18n";
 
 type CalendarWorkspaceProps = {
   locale: Locale;
@@ -84,7 +84,6 @@ export function CalendarWorkspace({
       endAt,
       timezone: defaultTimezone,
       externalRef: "",
-      status: "scheduled"
     });
   }
 
@@ -213,7 +212,7 @@ export function CalendarWorkspace({
         <CalendarModal locale={locale} title={editingEvent.title} onClose={closeModal}>
           <form className="stack-form" onSubmit={handleEditSubmit}>
             <p className="inline-note">
-              {editingEvent.agent?.name ?? ownerLabel} · {translateStatus(locale, editingEvent.status)}
+              {editingEvent.agent?.name ?? ownerLabel} · {translateEventState(locale, editingEvent.displayState)}
             </p>
             <a href={`/events/${editingEvent.id}`} className="text-link inline">
               {copy.common.openFullDetailPage}
@@ -227,7 +226,6 @@ export function CalendarWorkspace({
                 endAt: toDateTimeLocalValue(new Date(editingEvent.endAt)),
                 timezone: editingEvent.timezone,
                 externalRef: editingEvent.externalRef ?? "",
-                status: editingEvent.status,
                 metadataJson: editingEvent.metadataJson
               }}
             />

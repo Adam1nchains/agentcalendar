@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUserSession } from "@/lib/auth";
 import { EditEventForm } from "@/components/events/edit-event-form";
+import { getCalendarEventDisplayState } from "@/components/dashboard/calendar-model";
 import { getCurrentLocale } from "@/lib/i18n-server";
-import { getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
+import { getDictionary, getIntlLocale, translateEventState } from "@/lib/i18n";
 
 type EventDetailPageProps = {
   params: Promise<{
@@ -58,6 +59,13 @@ export default async function EventDetailPage({
     notFound();
   }
 
+  const displayState = getCalendarEventDisplayState({
+    status: event.status,
+    startAt: event.startAt.toISOString(),
+    endAt: event.endAt.toISOString(),
+    cancelledAt: event.cancelledAt?.toISOString() ?? null
+  });
+
   const auditLogs = await prisma.auditLog.findMany({
     where: {
       userId: session.user.id,
@@ -109,10 +117,10 @@ export default async function EventDetailPage({
               <dd>
                 <span
                   className={
-                    event.status === "scheduled" ? "badge" : "badge warning"
+                    displayState === "future" ? "badge" : "badge warning"
                   }
                 >
-                  {translateStatus(locale, event.status)}
+                  {translateEventState(locale, displayState)}
                 </span>
               </dd>
             </div>
@@ -164,8 +172,7 @@ export default async function EventDetailPage({
               startAt: event.startAt.toISOString(),
               endAt: event.endAt.toISOString(),
               timezone: event.timezone,
-              externalRef: event.externalRef,
-              status: event.status
+              externalRef: event.externalRef
             }}
           />
 

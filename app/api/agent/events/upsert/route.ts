@@ -68,7 +68,11 @@ export async function POST(request: Request) {
         startAt: new Date(parsed.data.startAt),
         endAt: new Date(parsed.data.endAt),
         timezone: parsed.data.timezone ?? agentContext.timezone,
-        status: parsed.data.status ?? "scheduled",
+        status: "scheduled",
+        cancelledAt:
+          parsed.data.status === "cancelled"
+            ? existing.cancelledAt ?? new Date()
+            : null,
         externalRef: parsed.data.externalRef,
         metadataJson:
           (parsed.data.metadata as Prisma.InputJsonValue | undefined) ?? undefined
@@ -86,7 +90,7 @@ export async function POST(request: Request) {
       payload: {
         mode: "upsert-update",
         title: event.title,
-        status: event.status,
+        cancelledAt: event.cancelledAt?.toISOString() ?? null,
         externalRef: event.externalRef,
         startAt: event.startAt.toISOString(),
         endAt: event.endAt.toISOString()
@@ -108,7 +112,8 @@ export async function POST(request: Request) {
       startAt: new Date(parsed.data.startAt),
       endAt: new Date(parsed.data.endAt),
       timezone: parsed.data.timezone ?? agentContext.timezone,
-      status: parsed.data.status ?? "scheduled",
+      status: "scheduled",
+      cancelledAt: parsed.data.status === "cancelled" ? new Date() : null,
       externalRef: parsed.data.externalRef,
       metadataJson:
         (parsed.data.metadata as Prisma.InputJsonValue | undefined) ?? undefined,
@@ -127,7 +132,7 @@ export async function POST(request: Request) {
     payload: {
       mode: "upsert-create",
       title: event.title,
-      status: event.status,
+      cancelledAt: event.cancelledAt?.toISOString() ?? null,
       externalRef: event.externalRef,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString()

@@ -370,6 +370,9 @@ Current state:
 - the dashboard no longer renders separate `Recent movement` and
   `Completed trail` panels, keeping the main surface closer to conventional
   calendar products such as Google Calendar and Outlook Calendar
+- event time state has been clarified: future, ongoing, and past are derived
+  from `startAt`/`endAt`, while cancellation is tracked separately through
+  `cancelledAt` for compatibility and audit clarity
 
 Why this matters:
 

@@ -16,7 +16,6 @@ export async function GET(request: Request) {
   const agentId = searchParams.get("agentId");
   const from = searchParams.get("from");
   const to = searchParams.get("to");
-  const status = searchParams.get("status");
 
   const events = await prisma.event.findMany({
     where: {
@@ -27,7 +26,6 @@ export async function GET(request: Request) {
         : agentId
           ? { agentId }
           : {}),
-      ...(status ? { status: status as "scheduled" | "completed" | "cancelled" } : {}),
       ...(from || to
         ? {
             startAt: {
@@ -94,7 +92,8 @@ export async function POST(request: Request) {
       agentId: agent?.id,
       title: parsed.data.title,
       description: parsed.data.description,
-      status: parsed.data.status ?? "scheduled",
+      status: "scheduled",
+      cancelledAt: parsed.data.status === "cancelled" ? new Date() : null,
       startAt: new Date(parsed.data.startAt),
       endAt: new Date(parsed.data.endAt),
       timezone: parsed.data.timezone ?? session.user.timezone,
@@ -124,7 +123,7 @@ export async function POST(request: Request) {
     targetId: event.id,
     payload: {
       title: event.title,
-      status: event.status,
+      cancelledAt: event.cancelledAt?.toISOString() ?? null,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString(),
       source: event.source

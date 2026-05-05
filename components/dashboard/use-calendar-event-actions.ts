@@ -19,8 +19,7 @@ function formDataToEventPayload(formData: FormData, defaultTimezone: string) {
     startAt: new Date(String(formData.get("startAt") ?? "")).toISOString(),
     endAt: new Date(String(formData.get("endAt") ?? "")).toISOString(),
     timezone: String(formData.get("timezone") ?? defaultTimezone),
-    externalRef: String(formData.get("externalRef") ?? "") || null,
-    status: String(formData.get("status") ?? "scheduled")
+    externalRef: String(formData.get("externalRef") ?? "") || null
   };
 }
 

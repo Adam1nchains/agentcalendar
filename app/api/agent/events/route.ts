@@ -115,7 +115,8 @@ export async function POST(request: Request) {
       startAt: new Date(parsed.data.startAt),
       endAt: new Date(parsed.data.endAt),
       timezone: parsed.data.timezone ?? agentContext.timezone,
-      status: parsed.data.status ?? "scheduled",
+      status: "scheduled",
+      cancelledAt: parsed.data.status === "cancelled" ? new Date() : null,
       externalRef: parsed.data.externalRef,
       metadataJson:
         (parsed.data.metadata as Prisma.InputJsonValue | undefined) ?? undefined,
@@ -133,7 +134,7 @@ export async function POST(request: Request) {
     targetId: event.id,
     payload: {
       title: event.title,
-      status: event.status,
+      cancelledAt: event.cancelledAt?.toISOString() ?? null,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString()
     }
