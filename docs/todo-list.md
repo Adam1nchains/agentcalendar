@@ -53,6 +53,9 @@ Current governance baseline:
 - live beta validation now reflects the current checkbox-based hidden-agent
   visibility model: owner-created personal events remain visible, while each
   agent checkbox controls only that agent's events
+- legacy `disable_agent` / `enable_agent` audit actions have been retired from
+  the Prisma schema and folded into `update_agent` during migration because the
+  current owner model uses `dormant`, `active`, and delete
 - the dashboard agent shell has been renamed from the old filter-only language
   to `components/dashboard/agents-panel.tsx`, matching its current combined
   visibility and management responsibility

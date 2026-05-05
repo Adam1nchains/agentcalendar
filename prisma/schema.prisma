@@ -203,8 +203,6 @@ enum AuditAction {
   delete_event
   create_agent
   update_agent
-  disable_agent
-  enable_agent
   delete_agent
   rotate_key
   revoke_key

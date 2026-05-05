@@ -218,15 +218,13 @@ Current audit actions include:
 - `delete_event`
 - `create_agent`
 - `update_agent`
-- `disable_agent`
-- `enable_agent`
 - `delete_agent`
 - `rotate_key`
 - `revoke_key`
 
-`disable_agent` and `enable_agent` remain in the database enum for compatibility
-with earlier beta iterations. The current owner UI uses `dormant`, `active`, and
-delete instead of exposing a separate disable/enable control.
+Earlier beta iterations used separate disable/enable agent audit actions. The
+current model has retired those actions: agents use `dormant` or `active`, and
+deleting an agent is the owner-facing retirement path.
 
 ## Login Logs
 

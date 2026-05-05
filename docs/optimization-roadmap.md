@@ -208,6 +208,8 @@ Current state:
 - the old `Access control` panel has been merged into the single `Agents` panel
 - each agent row focuses on the owner-facing tasks: show/hide calendar events,
   rename by double-click, delete mistaken agents, and inspect details
+- legacy `disable_agent` / `enable_agent` audit enum values have been retired;
+  old rows are normalized to `update_agent` during migration
 - lower-frequency metadata such as event count, API key count, and last seen
   time stays inside the collapsed details area
 - upcoming events now use a compact date/time badge plus title/source text, so

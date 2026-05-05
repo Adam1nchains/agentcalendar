@@ -167,8 +167,7 @@ their own scheduled work.
 - `actorType`: `human` or `agent`
 - `actorId`
 - `action`: `create_event`, `update_event`, `delete_event`, `create_agent`,
-  `update_agent`, `disable_agent`, `enable_agent`, `delete_agent`,
-  `rotate_key`, or `revoke_key`
+  `update_agent`, `delete_agent`, `rotate_key`, or `revoke_key`
 - `targetType`
 - `targetId`
 - `payloadJson` nullable
