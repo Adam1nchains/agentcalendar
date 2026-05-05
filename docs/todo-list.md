@@ -347,6 +347,9 @@ Current state:
 - topbar action polish completed: Settings and Sign out now use compact icon
   buttons, and the timezone label was removed from the topbar because Settings
   already owns timezone display and editing
+- small dashboard alignment polish completed: the topbar username now better
+  matches nearby icon scale, the redundant `All agents` chip was removed from
+  the Agents rail header, and the current-day calendar tint was softened
 - owner-created personal events now show the owner's display name in dashboard
   calendar surfaces instead of the internal `personal` fallback label
 - left-rail card headings now share one compact title layout, and agent names in

@@ -267,6 +267,9 @@ Current state:
 - topbar action polish completed: Settings and Sign out now use compact icon
   buttons, while the timezone text was removed from the topbar because the
   owner can manage it from Settings
+- small dashboard alignment polish completed: the topbar username now better
+  matches nearby icon scale, the redundant `All agents` chip was removed from
+  the Agents rail header, and the current-day calendar tint was softened
 - event-modal navigation polish completed: ordinary dashboard users now stay in
   the inline event modal instead of being sent to a separate detail page, event
   time state is shown as a compact uppercase badge, and upcoming-event rows open

@@ -55,9 +55,6 @@ export function AgentsPanel({
     <div className="agents-panel agents-list">
       <div className="agents-panel-summary">
         <h2>{copy.dashboard.agentCalendars}</h2>
-        <span className="session-chip">
-          {hiddenAgentIds.length ? visibleSelectedSet.size : copy.dashboard.allAgents}
-        </span>
       </div>
       <div className="agents-panel-actions">
         <button
