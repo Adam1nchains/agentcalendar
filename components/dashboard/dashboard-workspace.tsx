@@ -60,7 +60,6 @@ export function DashboardWorkspace({
       <DashboardHeader
         locale={locale}
         displayName={displayName}
-        timezone={timezone}
         role={role}
         isSidebarCollapsed={isSidebarCollapsed}
         onToggleSidebar={toggleSidebar}

@@ -264,6 +264,9 @@ Current state:
   no longer follow page scroll
 - dashboard header polish completed: the large logo-led owner hero was reduced
   to a compact workspace header so the main calendar gets more vertical space
+- topbar action polish completed: Settings and Sign out now use compact icon
+  buttons, while the timezone text was removed from the topbar because the
+  owner can manage it from Settings
 - event-modal navigation polish completed: ordinary dashboard users now stay in
   the inline event modal instead of being sent to a separate detail page, event
   time state is shown as a compact uppercase badge, and upcoming-event rows open

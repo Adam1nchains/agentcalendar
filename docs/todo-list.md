@@ -344,6 +344,9 @@ Current state:
   instead of following scroll
 - dashboard header polish completed: the large circular logo and oversized
   owner-area hero were removed in favor of a compact workspace header
+- topbar action polish completed: Settings and Sign out now use compact icon
+  buttons, and the timezone label was removed from the topbar because Settings
+  already owns timezone display and editing
 - owner-created personal events now show the owner's display name in dashboard
   calendar surfaces instead of the internal `personal` fallback label
 - left-rail card headings now share one compact title layout, and agent names in
