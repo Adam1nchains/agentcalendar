@@ -136,7 +136,7 @@ The detailed testing baseline is in `docs/testing.md`.
 Use this quick guide before editing:
 
 - Change the main month calendar UI: start in
-  `components/dashboard/calendar-ops.tsx` and
+  `components/dashboard/calendar-workspace.tsx` and
   `components/dashboard/calendar-grid.tsx`.
 - Change shared dashboard calendar event/day/agent types or local date helpers:
   start in `components/dashboard/calendar-model.ts`.

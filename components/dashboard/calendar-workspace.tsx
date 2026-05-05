@@ -19,7 +19,7 @@ import {
 import { useCalendarEventActions } from "@/components/dashboard/use-calendar-event-actions";
 import { type Locale, getDictionary, getIntlLocale, translateStatus } from "@/lib/i18n";
 
-type CalendarOpsProps = {
+type CalendarWorkspaceProps = {
   locale: Locale;
   ownerLabel: string;
   days: CalendarGridDay[];
@@ -40,7 +40,7 @@ type DayAgenda = {
   events: CalendarEventDetail[];
 };
 
-export function CalendarOps({
+export function CalendarWorkspace({
   locale,
   ownerLabel,
   days,
@@ -54,7 +54,7 @@ export function CalendarOps({
   nextMonthHref,
   currentMonthHref,
   monthMotion
-}: CalendarOpsProps) {
+}: CalendarWorkspaceProps) {
   const router = useRouter();
   const copy = getDictionary(locale);
   const intlLocale = getIntlLocale(locale);

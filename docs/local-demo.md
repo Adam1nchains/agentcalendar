@@ -37,7 +37,7 @@ Use this seeded owner account:
 4. Left rail shows the invite flow and agent calendar controls
 5. Event detail pages open from the calendar
 6. Settings is reachable and links to the activity log
-7. Agent filter and month switching work
+7. Agent checklist visibility and month switching work
 
 ## Optional Manual Flow
 

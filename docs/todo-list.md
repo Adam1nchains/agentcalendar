@@ -61,6 +61,10 @@ Current governance baseline:
 - the dashboard agent shell has been renamed from the old filter-only language
   to `components/dashboard/agents-panel.tsx`, matching its current combined
   visibility and management responsibility
+- the dashboard calendar coordinator has been renamed from the old
+  `calendar-ops.tsx` internal label to
+  `components/dashboard/calendar-workspace.tsx`, matching its owner-facing
+  workspace responsibility
 - agent event list queries now share explicit validation for `from`, `to`, and
   `externalRef`, keeping malformed external-agent requests on the safe `400`
   path instead of leaking into route-specific date handling

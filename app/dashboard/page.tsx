@@ -2,7 +2,7 @@ import type { Route } from "next";
 import { requireUserSession } from "@/lib/auth";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace";
-import { CalendarOps } from "@/components/dashboard/calendar-ops";
+import { CalendarWorkspace } from "@/components/dashboard/calendar-workspace";
 import {
   addMonths,
   formatDayKey,
@@ -110,7 +110,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         />
       }
     >
-      <CalendarOps
+      <CalendarWorkspace
         ownerLabel={ownerLabel}
         days={days.map((day) => ({
           date: day.date.toISOString(),
