@@ -330,6 +330,12 @@ main {
 
 .turnstile-box {
   min-height: 65px;
+  width: 100%;
+}
+
+.turnstile-box .cf-turnstile,
+.turnstile-box iframe {
+  width: 100% !important;
 }
 
 .stack-form.compact {

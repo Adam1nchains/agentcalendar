@@ -127,6 +127,7 @@ export function RegisterForm({
               className="cf-turnstile"
               data-sitekey={turnstileSiteKey}
               data-theme="light"
+              data-size="flexible"
             />
           </div>
         ) : null}
