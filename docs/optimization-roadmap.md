@@ -510,9 +510,14 @@ Current state:
   the browser and sent as a hidden field
 - registration still respects `ALLOW_PUBLIC_REGISTRATION="false"` as an
   operational kill switch
+- registration now supports optional Cloudflare Turnstile: beta can enforce it
+  with `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, while local
+  development can leave those values empty
+- registration now has a separate default rate limit of 5 attempts per 10
+  minutes, configurable independently from sign-in
 - registration errors now use API-level error codes and localized UI messages
-  for duplicate email, weak password, rate limiting, invalid fields, and
-  temporary creation failure
+  for duplicate email, weak password, Turnstile failure, rate limiting, invalid
+  fields, and temporary creation failure
 - sign-in and registration input placeholders use lighter visual styling so the
   hint text reads like hint text rather than real input
 

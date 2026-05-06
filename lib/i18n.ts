@@ -102,6 +102,7 @@ const dictionaries = {
         registration_unavailable: "Account creation is temporarily unavailable.",
         invalid_fields: "Please enter a valid email and password.",
         duplicate_email: "An account with this email already exists. Try signing in instead.",
+        turnstile_failed: "Please complete the security check and try again.",
         create_failed: "Unable to create account right now. Please try again shortly."
       },
       passwordViolations: {
@@ -442,6 +443,7 @@ const dictionaries = {
         registration_unavailable: "当前暂时无法创建账户。",
         invalid_fields: "请输入有效的邮箱和密码。",
         duplicate_email: "这个邮箱已经注册过，请直接登录。",
+        turnstile_failed: "请先完成安全验证，然后再试一次。",
         create_failed: "暂时无法创建账户，请稍后再试。"
       },
       passwordViolations: {

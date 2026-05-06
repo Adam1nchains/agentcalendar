@@ -3,8 +3,12 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
-import { getLoginRateLimitConfig, isPublicRegistrationEnabled } from "@/lib/config";
+import {
+  getRegistrationRateLimitConfig,
+  isPublicRegistrationEnabled
+} from "@/lib/config";
 import { applyRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 import {
   passwordPolicySummary,
   validatePasswordPolicy
@@ -13,14 +17,15 @@ import {
 const registerSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   password: z.string().min(1).max(256),
-  timezone: z.string().min(1).max(100)
+  timezone: z.string().min(1).max(100),
+  turnstileToken: z.string().optional()
 });
 
 export async function POST(request: Request) {
   const rateLimit = applyRateLimit({
     key: "register",
     request,
-    ...getLoginRateLimitConfig()
+    ...getRegistrationRateLimitConfig()
   });
 
   if (!rateLimit.ok) {
@@ -57,6 +62,21 @@ export async function POST(request: Request) {
       {
         code: "invalid_fields",
         error: "Please provide a valid email, password, and timezone."
+      },
+      {
+        status: 400,
+        headers: rateLimitHeaders(rateLimit)
+      }
+    );
+  }
+
+  const turnstile = await verifyTurnstileToken(parsed.data.turnstileToken);
+
+  if (!turnstile.ok) {
+    return NextResponse.json(
+      {
+        code: "turnstile_failed",
+        error: "Please complete the security check and try again."
       },
       {
         status: 400,

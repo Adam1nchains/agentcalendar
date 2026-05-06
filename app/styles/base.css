@@ -328,6 +328,10 @@ main {
   opacity: 1;
 }
 
+.turnstile-box {
+  min-height: 65px;
+}
+
 .stack-form.compact {
   margin-top: 18px;
 }

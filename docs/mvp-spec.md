@@ -242,6 +242,9 @@ their own scheduled work.
 - Secure session cookie
 - Registration page exists for demo and beta use
 - Public registration is controlled by `ALLOW_PUBLIC_REGISTRATION`
+- Public registration can be protected with Cloudflare Turnstile when
+  `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are configured
+- Registration uses its own rate limit separate from sign-in
 - Google/email-provider sign-in is deferred
 - Public password reset by email is deferred; beta recovery uses super admin
   temporary password reset

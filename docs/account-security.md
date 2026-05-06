@@ -20,6 +20,28 @@ ALLOW_PUBLIC_REGISTRATION="false"
 This disables account creation at the API layer without removing the underlying
 registration implementation.
 
+## Registration Bot Protection
+
+Self-service registration supports Cloudflare Turnstile. It is optional in
+local development and enforced automatically when the server secret is present.
+
+```env
+NEXT_PUBLIC_TURNSTILE_SITE_KEY="..."
+TURNSTILE_SECRET_KEY="..."
+```
+
+Behavior:
+
+- if `TURNSTILE_SECRET_KEY` is empty, registration skips the Turnstile check
+- if `TURNSTILE_SECRET_KEY` is set, `/api/register` rejects missing or invalid
+  Turnstile responses
+- the client widget is shown when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set
+- the token is verified server-side against Cloudflare before an account is
+  created
+
+This keeps the local demo simple while allowing the live beta to add a standard
+bot challenge without changing code.
+
 ## Password Policy
 
 The shared password policy lives in:
@@ -50,10 +72,12 @@ Current production path:
 - signed httpOnly session cookie
 - login rate limiting
 - login success/failure logging
-- registration rate limiting
+- dedicated registration rate limiting
+- optional Cloudflare Turnstile verification for public registration
 - self-service registration with a shared password policy
 - stable registration error codes with user-friendly UI copy for common failure
-  cases such as duplicate email, weak password, invalid fields, and rate limits
+  cases such as duplicate email, weak password, invalid fields, Turnstile
+  failure, and rate limits
 - super-admin account disabling for beta safety and support
 - super-admin temporary password reset for account recovery
 - Cloudflare Access on the human-facing beta hostname
@@ -83,6 +107,6 @@ intended for controlled beta recovery, not for broad public launch.
 2. Replace temporary admin-issued passwords with email-based password reset
    after outbound email is configured.
 3. Add email verification before broad public registration.
-4. Add stronger abuse controls, such as lockouts or CAPTCHA, if public
-   registration creates noisy traffic.
+4. Consider invite codes if public registration creates noisy traffic despite
+   Turnstile and rate limiting.
 5. Revisit Google sign-in after the core credentials flow is operationally safe.

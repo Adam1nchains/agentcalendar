@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { type Locale, getDictionary } from "@/lib/i18n";
@@ -12,6 +13,8 @@ type RegisterFormProps = {
 
 export function RegisterForm({ locale }: RegisterFormProps) {
   const router = useRouter();
+  const turnstileSiteKey =
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
   const [timezone, setTimezone] = useState("Asia/Singapore");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,6 +56,7 @@ export function RegisterForm({ locale }: RegisterFormProps) {
     const email = String(formData.get("email") ?? "");
     const password = String(formData.get("password") ?? "");
     const timezone = String(formData.get("timezone") ?? "Asia/Singapore");
+    const turnstileToken = String(formData.get("cf-turnstile-response") ?? "");
 
     const response = await fetch("/api/register", {
       method: "POST",
@@ -62,7 +66,8 @@ export function RegisterForm({ locale }: RegisterFormProps) {
       body: JSON.stringify({
         email,
         password,
-        timezone
+        timezone,
+        turnstileToken
       })
     });
 
@@ -108,6 +113,21 @@ export function RegisterForm({ locale }: RegisterFormProps) {
           <span className="field-help">{copy.register.passwordHelp}</span>
         </label>
         <input type="hidden" name="timezone" value={timezone} />
+        {turnstileSiteKey ? (
+          <div className="turnstile-box">
+            <Script
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+              strategy="afterInteractive"
+              async
+              defer
+            />
+            <div
+              className="cf-turnstile"
+              data-sitekey={turnstileSiteKey}
+              data-theme="light"
+            />
+          </div>
+        ) : null}
         <button type="submit" className="button primary" disabled={isSubmitting}>
           {isSubmitting ? copy.register.submitLoading : copy.register.submit}
         </button>
@@ -128,6 +148,7 @@ type RegisterErrorCode =
   | "registration_unavailable"
   | "invalid_fields"
   | "weak_password"
+  | "turnstile_failed"
   | "duplicate_email"
   | "create_failed";
 

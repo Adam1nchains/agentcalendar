@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   getLoginRateLimitConfig,
+  getRegistrationRateLimitConfig,
   isPublicRegistrationEnabled
 } from "@/lib/config";
 
@@ -24,6 +25,26 @@ describe("account access configuration", () => {
     expect(getLoginRateLimitConfig()).toEqual({
       limit: 10,
       windowMs: 60_000
+    });
+  });
+
+  it("uses stricter registration rate-limit defaults", () => {
+    vi.stubEnv("REGISTRATION_RATE_LIMIT_MAX", undefined);
+    vi.stubEnv("REGISTRATION_RATE_LIMIT_WINDOW_MS", undefined);
+
+    expect(getRegistrationRateLimitConfig()).toEqual({
+      limit: 5,
+      windowMs: 600_000
+    });
+  });
+
+  it("accepts explicit registration rate-limit settings", () => {
+    vi.stubEnv("REGISTRATION_RATE_LIMIT_MAX", "3");
+    vi.stubEnv("REGISTRATION_RATE_LIMIT_WINDOW_MS", "120000");
+
+    expect(getRegistrationRateLimitConfig()).toEqual({
+      limit: 3,
+      windowMs: 120_000
     });
   });
 });

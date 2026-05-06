@@ -227,15 +227,23 @@ Current state:
   closed-beta language in the ordinary user path
 - registration can still be disabled operationally with
   `ALLOW_PUBLIC_REGISTRATION="false"` if abuse or testing constraints require it
+- registration has optional Cloudflare Turnstile protection: local development
+  can leave the keys empty, while beta can enforce the challenge by setting
+  `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`
+- registration now has a separate default limit of 5 attempts per 10 minutes,
+  configurable with `REGISTRATION_RATE_LIMIT_MAX` and
+  `REGISTRATION_RATE_LIMIT_WINDOW_MS`
 - the registration form creates real owner accounts and automatically captures
   the browser timezone instead of asking the user to type one
 - registration failures now return stable error codes and the UI maps them to
-  friendlier messages for duplicate emails, weak passwords, rate limits, and
-  temporary account-creation failures
+  friendlier messages for duplicate emails, weak passwords, Turnstile failures,
+  rate limits, and temporary account-creation failures
 - sign-in and registration placeholders now use lighter placeholder styling
   instead of inheriting the heavier input weight
 - password policy is centralized in `lib/password-policy.json`
 - the registration API enforces the shared password policy
+- the registration API verifies Turnstile tokens when the server-side secret is
+  configured
 - the closed-beta user generator reads the same policy
 
 Why this matters:

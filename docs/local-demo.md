@@ -46,3 +46,7 @@ If you want to test self-registration instead of using the seeded account:
 1. Open `http://localhost:3000/register`
 2. Register a new owner account
 3. Sign in and repeat the dashboard checks
+
+Cloudflare Turnstile is optional locally. If
+`NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are empty, the local
+registration flow skips the bot challenge.
