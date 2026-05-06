@@ -9,12 +9,14 @@ import { type PasswordPolicyViolation } from "@/lib/password-policy";
 
 type RegisterFormProps = {
   locale: Locale;
+  turnstileSiteKey?: string;
 };
 
-export function RegisterForm({ locale }: RegisterFormProps) {
+export function RegisterForm({
+  locale,
+  turnstileSiteKey = ""
+}: RegisterFormProps) {
   const router = useRouter();
-  const turnstileSiteKey =
-    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
   const [timezone, setTimezone] = useState("Asia/Singapore");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
