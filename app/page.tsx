@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getUserSession } from "@/lib/auth";
 import { getCurrentLocale } from "@/lib/i18n-server";
@@ -44,10 +45,13 @@ export default async function HomePage() {
         </div>
 
         <div className="hero-preview">
-          <img
+          <Image
             className="hero-illustration"
             src="/hero-agent-calendar.svg"
             alt="AI agents coordinating schedule cards on a shared calendar"
+            width={720}
+            height={560}
+            priority
           />
         </div>
       </section>

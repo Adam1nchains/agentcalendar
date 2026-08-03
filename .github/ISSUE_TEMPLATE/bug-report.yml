@@ -42,7 +42,7 @@ body:
       label: Environment
       options:
         - Local development
-        - Offline demo
+        - Local demo
         - beta.agentcalendar.net
         - api.agentcalendar.net
         - GitHub Actions deployment

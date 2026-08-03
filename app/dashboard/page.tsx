@@ -10,7 +10,7 @@ import {
   formatMonthKey,
   loadDashboardData
 } from "@/lib/dashboard-data";
-import { getDictionary, getIntlLocale } from "@/lib/i18n";
+import { getIntlLocale } from "@/lib/i18n";
 import { getCurrentLocale } from "@/lib/i18n-server";
 
 type DashboardPageProps = {
@@ -27,7 +27,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const session = await requireUserSession();
   const params = await searchParams;
   const locale = await getCurrentLocale();
-  const copy = getDictionary(locale);
   const intlLocale = getIntlLocale(locale);
   const {
     now,
@@ -119,7 +118,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     <DashboardWorkspace
       locale={locale}
       displayName={ownerLabel}
-      timezone={session.user.timezone}
       role={session.user.role}
       sidebar={
         <DashboardSidebar

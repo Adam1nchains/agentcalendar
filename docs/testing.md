@@ -3,6 +3,9 @@
 AgentCalendar uses a lightweight automated testing baseline to support the
 Design and Testing phase without adding heavy infrastructure too early.
 
+Every push to `main` and every pull request runs the same quality gates through
+GitHub Actions: ESLint, Vitest, and the production build.
+
 ## Test Runner
 
 - Runner: Vitest
@@ -107,6 +110,11 @@ Verifies that:
 - failed database checks produce a `degraded` payload
 - the response shape remains minimal and safe for deployment smoke checks
 
+## Lint Validation
+
+`npm run lint` uses ESLint with the Next.js and TypeScript rulesets. It is a
+non-interactive check suitable for local development and CI.
+
 ## Build Validation
 
 `npm run build` remains the production build check. It verifies that:
@@ -121,6 +129,7 @@ Verifies that:
 Before pushing application changes, run:
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```

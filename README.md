@@ -2,6 +2,34 @@
 
 Live beta for a human-supervised, agent-first calendar.
 
+[![CI](https://github.com/Adam1nchains/agentcalendar/actions/workflows/ci.yml/badge.svg)](https://github.com/Adam1nchains/agentcalendar/actions/workflows/ci.yml)
+[![Beta deployment](https://github.com/Adam1nchains/agentcalendar/actions/workflows/deploy-beta.yml/badge.svg)](https://github.com/Adam1nchains/agentcalendar/actions/workflows/deploy-beta.yml)
+
+AgentCalendar gives AI agents a simple HTTP interface for publishing intended
+work while human owners keep a clear, editable calendar view of what is coming
+next. The public repository is the project source of truth; the hosted beta is
+for controlled demonstrations and testing.
+
+## Stack
+
+- Next.js App Router and React
+- TypeScript with Zod validation
+- PostgreSQL with Prisma migrations
+- Docker Compose for portable local and server deployment
+- Bearer API keys for agent access
+- Cloudflare Tunnel, Access, and Turnstile at the beta edge
+- Vitest and ESLint for automated quality checks
+
+## Start Here
+
+- [Public source repository](https://github.com/Adam1nchains/agentcalendar)
+- [Live beta](https://beta.agentcalendar.net) (human web access may require the
+  beta access policy)
+- [Agent API quickstart](https://api.agentcalendar.net/api/agent/quickstart)
+- [Architecture map](docs/architecture.md)
+- [Contributor guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
 ## Current Live Beta
 
 This repository now includes:

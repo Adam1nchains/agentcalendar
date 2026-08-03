@@ -59,7 +59,7 @@ npm run demo:seed
 npm run dev
 ```
 
-For offline MVP acceptance, use:
+For local demo acceptance, use:
 
 ```bash
 npm run demo:run
@@ -77,13 +77,14 @@ For docs-only changes:
 For UI-only changes:
 
 ```bash
-npx tsc --noEmit
+npm run lint
 npm run build
 ```
 
 For API, auth, database, agent key, event validation, or rate-limit changes:
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```
